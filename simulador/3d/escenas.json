@@ -1,0 +1,534 @@
+{
+ "SC_LL": {
+  "nombre": "Santa Cruz y La Laguna",
+  "ruta": "",
+  "municipios": [
+   "38023",
+   "38038"
+  ],
+  "relieve": true,
+  "suelo": true
+ },
+ "38001": {
+  "nombre": "Adeje",
+  "corto": "Adeje",
+  "ruta": "3d/38001/",
+  "municipios": [
+   "38001"
+  ],
+  "edificios": 5879,
+  "mb": 1.2,
+  "origen_lonlat": [
+   -16.742452,
+   28.11477
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Adeje",
+  "siose": true
+ },
+ "38004": {
+  "nombre": "Arafo",
+  "corto": "Arafo",
+  "ruta": "3d/38004/",
+  "municipios": [
+   "38004"
+  ],
+  "edificios": 3115,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -16.412586,
+   28.339582
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de la Villa de Arafo por COTMAC 26/01/2005",
+  "siose": true
+ },
+ "38005": {
+  "nombre": "Arico",
+  "corto": "Arico",
+  "ruta": "3d/38005/",
+  "municipios": [
+   "38005"
+  ],
+  "edificios": 5809,
+  "mb": 0.8,
+  "origen_lonlat": [
+   -16.473965,
+   28.157254
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Normas Subsidiarias de Arico por Pleno COTMAC el 12/08/1997",
+  "siose": true
+ },
+ "38006": {
+  "nombre": "Arona",
+  "corto": "Arona",
+  "ruta": "3d/38006/",
+  "municipios": [
+   "38006"
+  ],
+  "edificios": 9699,
+  "mb": 1.6,
+  "origen_lonlat": [
+   -16.675726,
+   28.057572
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Arona, publicado el 03/08/1994 en el BOC 095/94",
+  "siose": true
+ },
+ "38010": {
+  "nombre": "Buenavista del Norte",
+  "corto": "Buenavista",
+  "ruta": "3d/38010/",
+  "municipios": [
+   "38010"
+  ],
+  "edificios": 2674,
+  "mb": 0.4,
+  "origen_lonlat": [
+   -16.851137,
+   28.35763
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Buenavista del Norte",
+  "siose": true
+ },
+ "38011": {
+  "nombre": "Candelaria",
+  "corto": "Candelaria",
+  "ruta": "3d/38011/",
+  "municipios": [
+   "38011"
+  ],
+  "edificios": 5327,
+  "mb": 0.8,
+  "origen_lonlat": [
+   -16.373916,
+   28.36983
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Texto Refundido de Aprobación Definitiva de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de Candelaria",
+  "siose": true
+ },
+ "38012": {
+  "nombre": "Fasnia",
+  "corto": "Fasnia",
+  "ruta": "3d/38012/",
+  "municipios": [
+   "38012"
+  ],
+  "edificios": 2064,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -16.444964,
+   28.232408
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Fasnia",
+  "siose": true
+ },
+ "38015": {
+  "nombre": "Garachico",
+  "corto": "Garachico",
+  "ruta": "3d/38015/",
+  "municipios": [
+   "38015"
+  ],
+  "edificios": 2184,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -16.762422,
+   28.366963
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación definitiva de Plan General de Ordenación de Garachico",
+  "siose": true
+ },
+ "38017": {
+  "nombre": "Granadilla de Abona",
+  "corto": "Granadilla",
+  "ruta": "3d/38017/",
+  "municipios": [
+   "38017"
+  ],
+  "edificios": 8431,
+  "mb": 1.3,
+  "origen_lonlat": [
+   -16.56578,
+   28.093528
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva Parcial de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de Granadilla de Abona",
+  "siose": true
+ },
+ "38018": {
+  "nombre": "La Guancha",
+  "corto": "La Guancha",
+  "ruta": "3d/38018/",
+  "municipios": [
+   "38018"
+  ],
+  "edificios": 2292,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -16.658764,
+   28.379277
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Adaptación al D.L. 1/2000 de Plan General de Ordenación de La Guancha",
+  "siose": true
+ },
+ "38019": {
+  "nombre": "Guía de Isora",
+  "corto": "Guía de Isora",
+  "ruta": "3d/38019/",
+  "municipios": [
+   "38019"
+  ],
+  "edificios": 6434,
+  "mb": 0.9,
+  "origen_lonlat": [
+   -16.792101,
+   28.204267
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Guía de Isora",
+  "siose": true
+ },
+ "38020": {
+  "nombre": "Güímar",
+  "corto": "Güímar",
+  "ruta": "3d/38020/",
+  "municipios": [
+   "38020"
+  ],
+  "edificios": 8088,
+  "mb": 1.2,
+  "origen_lonlat": [
+   -16.40893,
+   28.302715
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Modo Parcial de Plan General de Ordenación de Güímar",
+  "siose": true
+ },
+ "38022": {
+  "nombre": "Icod de los Vinos",
+  "corto": "Icod de los Vinos",
+  "ruta": "3d/38022/",
+  "municipios": [
+   "38022"
+  ],
+  "edificios": 9149,
+  "mb": 1.3,
+  "origen_lonlat": [
+   -16.707045,
+   28.365441
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Icod de Los Vinos",
+  "siose": true
+ },
+ "38025": {
+  "nombre": "La Matanza de Acentejo",
+  "corto": "La Matanza",
+  "ruta": "3d/38025/",
+  "municipios": [
+   "38025"
+  ],
+  "edificios": 2772,
+  "mb": 0.4,
+  "origen_lonlat": [
+   -16.452475,
+   28.44877
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de La Matanza de Acentejo, publicado el 20/04/2004 en el BOC 075/04",
+  "siose": true
+ },
+ "38026": {
+  "nombre": "La Orotava",
+  "corto": "La Orotava",
+  "ruta": "3d/38026/",
+  "municipios": [
+   "38026"
+  ],
+  "edificios": 12456,
+  "mb": 1.8,
+  "origen_lonlat": [
+   -16.525947,
+   28.384729
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Modo Parcial de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de La Orotava",
+  "siose": true
+ },
+ "38028": {
+  "nombre": "Puerto de la Cruz",
+  "corto": "Puerto de la Cruz",
+  "ruta": "3d/38028/",
+  "municipios": [
+   "38028"
+  ],
+  "edificios": 4302,
+  "mb": 0.7,
+  "origen_lonlat": [
+   -16.549877,
+   28.40826
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Puerto de la Cruz",
+  "siose": true
+ },
+ "38031": {
+  "nombre": "Los Realejos",
+  "corto": "Los Realejos",
+  "ruta": "3d/38031/",
+  "municipios": [
+   "38031"
+  ],
+  "edificios": 9744,
+  "mb": 1.4,
+  "origen_lonlat": [
+   -16.582654,
+   28.382053
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Los Realejos, publicado el 05/12/2025 en el BOC 242/25 y el 28/11/2025 en el BOP 144/25",
+  "siose": true
+ },
+ "38032": {
+  "nombre": "El Rosario",
+  "corto": "El Rosario",
+  "ruta": "3d/38032/",
+  "municipios": [
+   "38032"
+  ],
+  "edificios": 4613,
+  "mb": 0.8,
+  "origen_lonlat": [
+   -16.348554,
+   28.43159
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Texto Refundido de las Normas Subsidiarias de El Rosario publicada el 10/01/1992 en el BOC 005/92",
+  "siose": true
+ },
+ "38034": {
+  "nombre": "San Juan de la Rambla",
+  "corto": "S. Juan de la Rambla",
+  "ruta": "3d/38034/",
+  "municipios": [
+   "38034"
+  ],
+  "edificios": 2014,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -16.641189,
+   28.383374
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Modo Parcial de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de San Juan de La Rambla",
+  "siose": true
+ },
+ "38035": {
+  "nombre": "San Miguel de Abona",
+  "corto": "San Miguel",
+  "ruta": "3d/38035/",
+  "municipios": [
+   "38035"
+  ],
+  "edificios": 3470,
+  "mb": 0.6,
+  "origen_lonlat": [
+   -16.619937,
+   28.071584
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General Supletorio de San Miguel de Abona, publicado el 13/01/2026 en el BOC 007/26 y el 07/01/2026 en el BOP003/26",
+  "siose": true
+ },
+ "38039": {
+  "nombre": "Santa Úrsula",
+  "corto": "Santa Úrsula",
+  "ruta": "3d/38039/",
+  "municipios": [
+   "38039"
+  ],
+  "edificios": 3784,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -16.492685,
+   28.420225
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva Parcial de Plan General de Ordenación de Santa Úrsula",
+  "siose": true
+ },
+ "38040": {
+  "nombre": "Santiago del Teide",
+  "corto": "Santiago del Teide",
+  "ruta": "3d/38040/",
+  "municipios": [
+   "38040"
+  ],
+  "edificios": 2164,
+  "mb": 0.4,
+  "origen_lonlat": [
+   -16.825546,
+   28.258586
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Modo Parcial de Adaptación Plena de Plan General de Ordenación de Santiago del Teide",
+  "siose": true
+ },
+ "38041": {
+  "nombre": "El Sauzal",
+  "corto": "El Sauzal",
+  "ruta": "3d/38041/",
+  "municipios": [
+   "38041"
+  ],
+  "edificios": 3106,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -16.432157,
+   28.467112
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de El Sauzal por Pleno COTMAC el 01/10/2010",
+  "siose": true
+ },
+ "38042": {
+  "nombre": "Los Silos",
+  "corto": "Los Silos",
+  "ruta": "3d/38042/",
+  "municipios": [
+   "38042"
+  ],
+  "edificios": 2160,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -16.814661,
+   28.366792
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Los Silos por Acuerdo COTMAC 30/06/2004",
+  "siose": true
+ },
+ "38043": {
+  "nombre": "Tacoronte",
+  "corto": "Tacoronte",
+  "ruta": "3d/38043/",
+  "municipios": [
+   "38043"
+  ],
+  "edificios": 8026,
+  "mb": 1.2,
+  "origen_lonlat": [
+   -16.402899,
+   28.484508
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Adaptación Básica al D.L. 1/2000 del Plan General de Ordenación de Tacoronte, publicado el 23/08/2004 en el BOC 162/04 y el 27/08/2004 en el BOP 121/04",
+  "siose": true
+ },
+ "38044": {
+  "nombre": "El Tanque",
+  "corto": "El Tanque",
+  "ruta": "3d/38044/",
+  "municipios": [
+   "38044"
+  ],
+  "edificios": 1486,
+  "mb": 0.2,
+  "origen_lonlat": [
+   -16.784097,
+   28.346784
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Normas Subsidiarias de Planeamiento de El Tanque",
+  "siose": true
+ },
+ "38046": {
+  "nombre": "Tegueste",
+  "corto": "Tegueste",
+  "ruta": "3d/38046/",
+  "municipios": [
+   "38046"
+  ],
+  "edificios": 3513,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -16.342366,
+   28.516573
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Plan General de Ordenación de Tegueste, publicado el 03/12/2014 en el BOP 158/14",
+  "siose": true
+ },
+ "38051": {
+  "nombre": "La Victoria de Acentejo",
+  "corto": "La Victoria",
+  "ruta": "3d/38051/",
+  "municipios": [
+   "38051"
+  ],
+  "edificios": 2953,
+  "mb": 0.4,
+  "origen_lonlat": [
+   -16.468152,
+   28.431908
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación definitiva de Normas Subsidiarias de La Victoria",
+  "siose": true
+ },
+ "38052": {
+  "nombre": "Vilaflor de Chasna",
+  "corto": "Vilaflor",
+  "ruta": "3d/38052/",
+  "municipios": [
+   "38052"
+  ],
+  "edificios": 1280,
+  "mb": 0.2,
+  "origen_lonlat": [
+   -16.650319,
+   28.138912
+  ],
+  "relieve": true,
+  "suelo": true,
+  "plan": "Aprobación Definitiva de Normas Subsidiarias de Vilaflor",
+  "siose": true
+ }
+}

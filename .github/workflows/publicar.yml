@@ -1,0 +1,87 @@
+# Sombra digital y publicación del gemelo en GitHub Pages.
+#  - Dos veces al día (07:43 y 19:43 UTC; en Canarias 7:43/19:43 en invierno, 8:43/20:43 en verano) descarga los
+#    avisos de AEMET, y los lunes por la mañana también el censo y la renta del INE (solo cambian una vez al año).
+#  - Guarda los brutos nuevos (datos/sombra, con SHA256SUMS y 00_REGISTRO_DESCARGAS.csv), actualiza
+#    simulador/sombra.json y lo deja registrado en el historial del repositorio (nada se borra).
+#  - Publica la carpeta simulador/ en <usuario>.github.io/<repositorio>/gemelo/.
+# También se publica cada vez que se sube un cambio a main, y se puede lanzar a mano desde la pestaña Actions.
+name: Sombra digital y publicación
+
+on:
+  schedule:
+    - cron: "43 7,19 * * *"
+  workflow_dispatch:
+    inputs:
+      fuentes:
+        description: "Fuentes a actualizar, separadas por espacios (avisos censo renta). Vacío = todas"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  sombra:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt
+      - name: Actualizar la sombra digital
+        env:
+          FUENTES: ${{ github.event.inputs.fuentes }}
+        run: |
+          F="$FUENTES"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            F="avisos"
+            if [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" -lt 12 ]; then F="avisos censo renta"; fi
+          fi
+          echo "Fuentes: ${F:-todas}"
+          python scripts/sombra_digital.py $F || echo "::warning::Alguna fuente ha fallado; queda anotado en sombra.json"
+      - name: Guardar en el historial
+        run: |
+          git config user.name "sombra-digital[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add simulador/sombra.json datos/sombra processed 00_REGISTRO_DESCARGAS.csv
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Sombra digital $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
+
+  publicar:
+    needs: sombra
+    if: always() && (needs.sombra.result == 'success' || needs.sombra.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}gemelo/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Montar la web
+        run: |
+          mkdir -p _site/gemelo
+          cp -r simulador/. _site/gemelo/
+          cp web/index.html _site/index.html
+          touch _site/.nojekyll
+          du -sh _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: despliegue
+        uses: actions/deploy-pages@v4

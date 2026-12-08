@@ -1,0 +1,1 @@
+{"origen_lonlat": [-16.299434, 28.478088], "e0": -11225.0, "n0": -7925.0, "paso": 25.0, "nx": 1167, "ny": 823, "escala": 0.1, "orden": "int16 little-endian; fila 0 al sur, columna 0 al oeste; cota = valor * escala (m)", "fuente": "MDT25-cob2 2015-2021 CC-BY 4.0 scne.es (136_MDT25_TF.tif); muestreo bilineal; 20261207"}
