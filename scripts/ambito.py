@@ -32,9 +32,43 @@ CORTO = dict(NOMBRES, **{"38023": "La Laguna", "38038": "Santa Cruz", "38017": "
 # códigos de Catastro cuando difieren del INE (en los nombres de fichero de ANALISIS_8ISLAS)
 CATASTRO = {"38038": "38900"}
 
+# v21: toda Canarias (88 municipios, 1.388 secciones). La Graciosa (1 seccion de Teguise) se cuenta con Lanzarote.
+ISLAS = {  # isla -> municipios (codigo INE)
+    "Tenerife": AMBITOS["TF"],
+    "Gran Canaria": ["35001", "35002", "35005", "35006", "35008", "35009", "35011", "35012", "35013", "35016", "35019",
+                     "35020", "35021", "35022", "35023", "35025", "35026", "35027", "35031", "35032", "35033"],
+    "Lanzarote": ["35004", "35010", "35018", "35024", "35028", "35029", "35034"],
+    "Fuerteventura": ["35003", "35007", "35014", "35015", "35017", "35030"],
+    "La Palma": ["38007", "38008", "38009", "38014", "38016", "38024", "38027", "38029", "38030", "38033", "38037",
+                 "38045", "38047", "38053"],
+    "La Gomera": ["38002", "38003", "38021", "38036", "38049", "38050"],
+    "El Hierro": ["38013", "38048", "38901"],
+}
+ISLA_DE = {m: i for i, ms in ISLAS.items() for m in ms}
+NOMBRES.update({
+    "35001": "Agaete", "35002": "Agüimes", "35005": "Artenara", "35006": "Arucas", "35008": "Firgas", "35009": "Gáldar",
+    "35011": "Ingenio", "35012": "Mogán", "35013": "Moya", "35016": "Las Palmas de Gran Canaria",
+    "35019": "San Bartolomé de Tirajana", "35020": "La Aldea de San Nicolás", "35021": "Santa Brígida",
+    "35022": "Santa Lucía de Tirajana", "35023": "Santa María de Guía de Gran Canaria", "35025": "Tejeda", "35026": "Telde",
+    "35027": "Teror", "35031": "Valsequillo de Gran Canaria", "35032": "Valleseco", "35033": "Vega de San Mateo",
+    "35004": "Arrecife", "35010": "Haría", "35018": "San Bartolomé", "35024": "Teguise", "35028": "Tías", "35029": "Tinajo",
+    "35034": "Yaiza", "35003": "Antigua", "35007": "Betancuria", "35014": "La Oliva", "35015": "Pájara",
+    "35017": "Puerto del Rosario", "35030": "Tuineje", "38007": "Barlovento", "38008": "Breña Alta", "38009": "Breña Baja",
+    "38014": "Fuencaliente de La Palma", "38016": "Garafía", "38024": "Los Llanos de Aridane", "38027": "El Paso",
+    "38029": "Puntagorda", "38030": "Puntallana", "38033": "San Andrés y Sauces", "38037": "Santa Cruz de La Palma",
+    "38045": "Tazacorte", "38047": "Tijarafe", "38053": "Villa de Mazo", "38002": "Agulo", "38003": "Alajeró",
+    "38021": "Hermigua", "38036": "San Sebastián de La Gomera", "38049": "Valle Gran Rey", "38050": "Vallehermoso",
+    "38013": "Frontera", "38048": "Valverde", "38901": "El Pinar de El Hierro"})
+CORTO.update({c: NOMBRES[c] for c in NOMBRES if c not in CORTO})
+CORTO.update({"35016": "Las Palmas de G. C.", "35019": "S. Bartolomé de Tirajana", "35022": "Santa Lucía",
+              "35023": "Guía (G. C.)", "35031": "Valsequillo", "35033": "San Mateo", "35020": "La Aldea",
+              "38014": "Fuencaliente", "38024": "Los Llanos", "38036": "San Sebastián", "38037": "S. C. de La Palma",
+              "38901": "El Pinar", "38053": "Mazo"})
+AMBITOS["CAN"] = [m for ms in ISLAS.values() for m in ms]
+
 ETQ = os.environ.get("GEMELO_AMBITO", "TF")
 if ETQ not in AMBITOS:
     raise SystemExit(f"GEMELO_AMBITO={ETQ!r} no existe; opciones: {', '.join(AMBITOS)}")
 CODIGOS = AMBITOS[ETQ]
 MUNIS = {c: NOMBRES[c] for c in CODIGOS}
-ISLA = "Tenerife"
+ISLA = "Canarias" if ETQ == "CAN" else "Tenerife"

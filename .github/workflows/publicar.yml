@@ -44,6 +44,7 @@ jobs:
       - name: Actualizar la sombra digital
         env:
           FUENTES: ${{ github.event.inputs.fuentes }}
+          GEMELO_AMBITO: CAN   # v21: toda Canarias (tablas del INE de las provincias 35 y 38)
         run: |
           F="$FUENTES"
           if [ "${{ github.event_name }}" = "schedule" ]; then

@@ -55,7 +55,7 @@ for s in S:
             s[k] = v
 t = pd.DataFrame(filas)
 hoy = dt.date.today().strftime("%Y%m%d")
-out = BASE / f"processed/aire_por_seccion_TF_v1_{hoy}.csv"
+out = BASE / f"processed/aire_por_seccion_{D.get('ambito', 'TF')}_v1_{hoy}.csv"
 t.to_csv(out, index=False)
 txt = " Calidad del aire: estación de la EEA más cercana, media 2019-2023 (EEA Air Quality, E1a validado)."
 if txt.strip() not in D.get("fuente", ""):
