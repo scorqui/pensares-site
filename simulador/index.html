@@ -287,7 +287,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <div><div class="row"><label for="c3h">Hora oficial canaria</label><output id="o_c3h"></output></div><input type="range" id="c3h" min="5" max="21.5" step="0.0833333" value="17"><p class="sol3" id="sol3"></p></div>
             <div><label class="chk"><input type="checkbox" id="c3uso" checked>Usos del suelo entre edificios (planeamiento)</label></div>
             <div><label class="chk"><input type="checkbox" id="c3cob" checked>Cobertura del suelo fuera de la ciudad (SIOSE 2020)</label></div>
-            <div id="c3lidw" hidden><label class="chk"><input type="checkbox" id="c3lid" checked>Suelo LiDAR de 2 m con sombras reales de edificios, árboles y relieve (al elegir una sección)</label></div>
+            <div id="c3lidw" hidden><label class="chk"><input type="checkbox" id="c3lid" checked>Suelo LiDAR de 2 m con sombras reales de edificios, árboles y relieve (al elegir una sección)</label><label class="chk"><input type="checkbox" id="c3mds">Superficie LiDAR en bruto junto a la sección (en vez de los volúmenes de Catastro): árboles, pretiles y cubiertas a 2 m; de cerca se ve escalonada</label></div>
             <div><label for="c3smod">Sombras</label><select id="c3smod"><option value="inst">En un instante</option><option value="dia">Acumuladas en el día (más oscuro, más horas de sombra)</option><option value="no">Sin sombras</option></select><button type="button" id="c3play">▶ Animar el día</button></div>
           </div>
           <p class="n3" id="n3cob">La ciudad 3D tiene, por ahora, los edificios de los 31 municipios de Tenerife (Catastro); las otras islas llegarán. Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
@@ -856,6 +856,8 @@ function lim3(){const i=sec3();if(LIM.i===i)return LIM.p;const out=[];
       for(let t=0;t<n;t++){const x=a[0]+(b[0]-a[0])*t/n,y=a[1]+(b[1]-a[1])*t/n;path.push([x,y,zT(x,y)+3])}}
     path.push(path[0]);out.push(path)}
   LIM={i,p:out};return out}
+function bldV(){const B=bld3();if(!mdsOn())return B;const k=B3k+'|'+LP.k;if(LP.vk!==k){LP.vk=k;const[a,b,c,d]=LP.r,m=6;
+  LP.vb=B.filter(e=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of e.p){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return!(x0>a+m&&x1<c-m&&y0>b+m&&y1<d-m)})}return LP.vb}
 function bld3(){const k=modo3()+sec3();if(k!==B3k){B3k=k;const i=sec3();B3v=modo3()==='sola'?BLD.filter(b=>b.s===i):BLD}return B3v}
 // vista de conjunto de la escena: la fija de siempre en SC-LL; en los demas, encuadre de la caja de sus edificios
 function todo3(){if(ESC3==='SC_LL'||!M3.caja_m)return{longitude:-16.268,latitude:28.465,zoom:14.2,pitch:58,bearing:-20};
@@ -942,9 +944,60 @@ function lidTex(){const{alt,az}=sol3(),m=$('c3smod').value,[me,di]=dia3(),tk=m==
   else{const dia=alt>0,sx=Math.sin(az)*Math.cos(alt*R),sy=Math.cos(az)*Math.cos(alt*R),sz=Math.sin(alt*R),SH=dia&&m==='inst'&&alt>=1?lidSombra(alt*R,az):null;
     for(let q=0;q<W*H;q++){if(!dia){col(q,0,0);continue}const lam=Math.max(0,nx[q]*sx+ny[q]*sy+nz[q]*sz),lit=lam>0&&!(SH&&SH[q]);col(q,lit?110*Math.max(0,.62-lam):140,!lit)}}
   g.putImageData(im,0,0);LP.tex=cv}
-function lid3(){if(!lidOk())return[];const L=LID[ESC3],r=lidRect(),k=ESC3+'|'+r.join();
+// v29: «volumen real LiDAR». Dentro de la ventana LiDAR la ciudad se dibuja con la superficie MDS02 de 2 m en 3D (como el
+// portal SOMBRAS: cada tejado con su altura, escalones, patios, pretiles y arboles), coloreada con las huellas de Catastro
+// (color de la variable elegida), con luz del sol y sombras reales calculadas sobre el propio LiDAR. Fuera, los prismas.
+const mdsOn=()=>$('c3mds').checked&&!!lidAct();
+// huecos sin dato del LiDAR (costuras de las ventanas de origen): se rellenan con la celda valida mas cercana en la columna o la fila (hasta 12)
+function mdsZ(){if(LP.Zf)return LP.Zf;const{W,H,Z,M}=LP,Zf=Float32Array.from(Z),V=Uint8Array.from(M,t=>t===2?1:0);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=j*W+i;if(M[q]!==0)continue;
+    for(let t=1;t<=12;t++){const c=[[i,j-t],[i,j+t],[i-t,j],[i+t,j]].find(([x,y])=>x>=0&&y>=0&&x<W&&y<H&&M[y*W+x]===2);if(c){Zf[q]=Z[c[1]*W+c[0]];V[q]=1;break}}}
+  LP.V=V;return LP.Zf=Zf}
+// malla: cada celda de 2 m es una losa plana (de 0,2 a 1,8 m dentro de la celda) y el paso a la vecina, una pared de 0,4 m: tejados planos,
+// fachadas casi verticales y patios. Sin normales: deck sombrea cada cara (flatShading) con la luz del sol. Ventanas grandes: malla simple.
+function mdsMesh(){if(LP.mesh2)return LP.mesh2;const{W,H,r}=LP,Zf=mdsZ(),V=LP.V,[a,,,d]=r,P=LID[ESC3].idx.paso;let Po,Uv,Ix=[];
+  // cota de cada esquina de la losa: interpolada hacia las vecinas si el salto es menor de 1,5 m (cubiertas inclinadas, calles en
+  // cuesta, relieve); si es mayor, la losa queda plana y el salto es pared (fachada, patio, alero)
+  const T=1.5,zg=(i,j)=>Zf[Math.min(H-1,Math.max(0,j))*W+Math.min(W-1,Math.max(0,i))],
+    zv=(i,j,sx,sy)=>{const c=zg(i,j),x=zg(i+sx,j)-c,y=zg(i,j+sy)-c,xy=zg(i+sx,j+sy)-c,ox=Math.abs(x)<T,oy=Math.abs(y)<T;
+      return c+.4*(ox?x:0)+.4*(oy?y:0)+(ox&&oy&&Math.abs(xy)<T?.16*(xy-x-y):0)};
+  if(W*H<=450000){const GW=2*W,GH=2*H,o=[.1,.9];Po=new Float32Array(GW*GH*3);Uv=new Float32Array(GW*GH*2);
+    for(let v=0;v<GH;v++){const j=v>>1,y=d-(j+o[v&1])*P;for(let u=0;u<GW;u++){const i=u>>1,g=v*GW+u;Po[3*g]=a+(i+o[u&1])*P;Po[3*g+1]=y;Po[3*g+2]=zv(i,j,u&1?1:-1,v&1?1:-1);Uv[2*g]=(i+.5)/W;Uv[2*g+1]=(j+.5)/H}}
+    for(let v=0;v<GH-1;v++)for(let u=0;u<GW-1;u++){if(!(V[(v>>1)*W+(u>>1)]&&V[(v>>1)*W+((u+1)>>1)]&&V[((v+1)>>1)*W+(u>>1)]&&V[((v+1)>>1)*W+((u+1)>>1)]))continue;
+      const g=v*GW+u;Ix.push(g,g+GW,g+1,g+1,g+GW,g+GW+1)}}
+  else{const S=W*H>1.6e6?2:1,mx=Math.floor((W-1)/S)+1,my=Math.floor((H-1)/S)+1;Po=new Float32Array(mx*my*3);Uv=new Float32Array(mx*my*2);
+    for(let J=0;J<my;J++)for(let I=0;I<mx;I++){const i=I*S,j=J*S,v=J*mx+I;Po[3*v]=a+(i+.5)*P;Po[3*v+1]=d-(j+.5)*P;Po[3*v+2]=Zf[j*W+i];Uv[2*v]=(i+.5)/W;Uv[2*v+1]=(j+.5)/H}
+    const m=(I,J)=>V[J*S*W+I*S];for(let J=0;J<my-1;J++)for(let I=0;I<mx-1;I++)if(m(I,J)&&m(I+1,J)&&m(I,J+1)&&m(I+1,J+1)){const v=J*mx+I;Ix.push(v,v+mx,v+1,v+1,v+mx,v+mx+1)}}
+  return LP.mesh2={attributes:{positions:{value:Po,size:3},texCoords:{value:Uv,size:2}},indices:{value:new Uint32Array(Ix),size:1}}}
+// edificios de Catastro que tocan la ventana (para colorear la superficie y para el tooltip)
+function mdsBld(){if(LP.bi)return LP.bi;const[a,b,c,d]=LP.r;LP.bi=BLD.filter(e=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of e.p){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}e.bb=[x0,y0,x1,y1];return x1>a&&x0<c&&y1>b&&y0<d});return LP.bi}
+const colB=b=>modo3()!=='todo'&&b.s!==sec3()?[208,212,217]:color3(b);
+function mdsTex(ck){const{alt,az}=sol3(),m=$('c3smod').value,[me,di]=dia3(),tk=(m==='dia'?'d'+me+'-'+di:m+'|'+Math.round(alt*20)+'|'+Math.round(az*500))+'|'+ck;if(LP.tk2===tk)return;LP.tk2=tk;
+  const{W,H,M,Z,nx,ny,nz,r}=LP,[a,,,d]=r,P=LID[ESC3].idx.paso,R=Math.PI/180;
+  if(LP.fk!==ck){LP.fk=ck;const cf=document.createElement('canvas');cf.width=W;cf.height=H;const g=cf.getContext('2d');
+    for(const b of mdsBld()){const c=colB(b);g.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;g.beginPath();
+      for(const ring of b.hp?[b.p,...b.hp]:[b.p]){ring.forEach(([x,y],i)=>{const u=(x-a)/P,w=(d-y)/P;i?g.lineTo(u,w):g.moveTo(u,w)});g.closePath()}g.fill('evenodd');g.lineWidth=1.5;g.strokeStyle=g.fillStyle;g.stroke()}
+    LP.F=g.getImageData(0,0,W,H).data;
+    if(!LP.ag){const A=new Float32Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=j*W+i;A[q]=M[q]===2?Z[q]-zT(a+(i+.5)*P,d-(j+.5)*P):0}LP.ag=A}}
+  const F=LP.F,A=LP.ag,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),im=g.createImageData(W,H),D=im.data;
+  // f: luz (0..1); s: 1 si en sombra. Colores: huella de Catastro con su color; fuera de huella, arbolado o volumen sin catastro (verde) o suelo (crema)
+  const V=LP.V||(mdsZ(),LP.V),px=(q,f,s)=>{const o=4*q;if(!V[q]){D[o+3]=0;return}let c;if(F[o+3]>127)c=[F[o],F[o+1],F[o+2]];else c=A[q]>2.5?[118,150,96]:[232,226,212];
+    D[o]=c[0]*f*(s?.7:1)+(s?10:0);D[o+1]=c[1]*f*(s?.76:1)+(s?16:0);D[o+2]=c[2]*f*(s?.92:1)+(s?40:0);D[o+3]=255};
+  if(m==='dia'){const L=new Uint8Array(W*H);let n=0;for(let h=6;h<=21;h+=.5){const s=sol3(h);if(s.alt<4)continue;n++;const SH=lidSombra(s.alt*R,s.az);for(let q=0;q<W*H;q++)if(!SH[q])L[q]++}
+    for(let q=0;q<W*H;q++){const fr=n?L[q]/n:0;px(q,.55+.45*fr,fr<.35)}}
+  else{const SH=alt>=1&&m==='inst'?lidSombra(alt*R,az):null;for(let q=0;q<W*H;q++)px(q,SH&&SH[q]?.62:1,SH&&SH[q])}
+  g.putImageData(im,0,0);LP.tex2=cv}
+// tooltip y clic sobre la superficie LiDAR: el edificio de Catastro bajo el punto
+function bAt(co){if(!co||!LP?.bi)return null;const[lo0,la0]=M3.origen_lonlat,k=6378137*Math.PI/180,x=(co[0]-lo0)*k*Math.cos(la0*Math.PI/180),y=(co[1]-la0)*k;
+  const den=(R,x,y)=>{let c=false;for(let i=0,j=R.length-1;i<R.length;j=i++){const[xi,yi]=R[i],[xj,yj]=R[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+  for(const b of LP.bi){const q=b.bb;if(x<q[0]-1||x>q[2]+1||y<q[1]-1||y>q[3]+1)continue;if(den(b.p,x,y)&&!(b.hp||[]).some(h=>den(h,x,y)))return b}return null}
+const pick3=i=>i&&i.layer&&i.layer.id==='lidar'?{...i,object:bAt(i.coordinate)}:i;
+function lid3(ck){if(!lidOk())return[];const L=LID[ESC3],r=lidRect(),k=ESC3+'|'+r.join();
   if(!LP||LP.k!==k){LP={k,carga:1};cargaLid(L,r,k);return[]}
-  if(LP.carga)return[];lidTex();
+  if(LP.carga)return[];
+  if($('c3mds').checked){mdsTex(ck);return[new deck.SimpleMeshLayer({id:'lidar',data:[0],mesh:mdsMesh(),texture:LP.tex2,getPosition:[0,0,0],getColor:[255,255,255],coordinateSystem:deck.COORDINATE_SYSTEM.METER_OFFSETS,
+    coordinateOrigin:M3.origen_lonlat,material:{ambient:.5,diffuse:.62,shininess:1,specularColor:[0,0,0]},pickable:true,textureParameters:{minFilter:'linear',magFilter:'nearest',mipmapFilter:'linear'}})]}
+  lidTex();
   return[new deck.SimpleMeshLayer({id:'lidar',data:[0],mesh:LP.mesh,texture:LP.tex,getPosition:[0,0,0],getColor:[255,255,255],coordinateSystem:deck.COORDINATE_SYSTEM.METER_OFFSETS,coordinateOrigin:M3.origen_lonlat,
     material:false,textureParameters:{minFilter:'linear',magFilter:'linear',mipmapFilter:'linear'},parameters:{depthWriteEnabled:false,depthBias:-40,depthBiasSlopeScale:-4}})]}
 function casco(P){P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),L=[],U=[];
@@ -985,9 +1038,9 @@ function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSE
       material:{ambient:.55,diffuse:.6,shininess:1,specularColor:[0,0,0]}})]:[]),
     ...(MESH&&USO3&&$('c3uso').checked?[new deck.SolidPolygonLayer({id:'usos3',data:USO3,getPolygon:u=>u.r,getFillColor:u=>UCOL[u.c],coordinateSystem:CS,coordinateOrigin:O,material:false,
       parameters:{depthWriteEnabled:false,depthBias:-40,depthBiasSlopeScale:-4}})]:[]),
-    ...lid3(),
+    ...lid3(v+modo3()+sec3()),
     new deck.SolidPolygonLayer({id:'sombra',data:SOMB,getPolygon:d=>d,parameters:{depthWriteEnabled:false},updateTriggers:{getFillColor:SALPHA},coordinateSystem:CS,coordinateOrigin:O,getFillColor:$('c3smod').value==='dia'?[38,50,72,SALPHA]:[146,156,170]}),
-    new deck.PolygonLayer({id:'edif',data:bld3(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
+    new deck.PolygonLayer({id:'edif',data:bldV(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
       material:{ambient:.45,diffuse:.55,shininess:8,specularColor:[40,40,40]},updateTriggers:{getFillColor:v+modo3()+sec3()}}),
     ...(FI<0?[]:[new deck.PathLayer({id:'limite',data:lim3(),getPath:d=>d,getColor:[255,196,0],getWidth:3,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})])]}
 // v22: la luz viene del sol de la fecha y hora elegidas; en «En un instante», sombras reales (mapa de sombras de deck.gl):
@@ -1005,7 +1058,7 @@ function luz3(){const alt=sombras3(),noche=alt<=0;if(DK)DK.setProps({effects:[ef
   $('o_c3d').textContent=new Date(Date.UTC(2026,me,di)).toLocaleDateString('es-ES',{day:'numeric',month:'long',timeZone:'UTC'});
   for(const q of document.querySelectorAll('.q3 button'))q.setAttribute('aria-pressed',q.dataset.q===me+'-'+di);
   $('sol3').textContent=sa==null?'':`Sale el sol a las ${hm(sa)} y se pone a las ${hm(pu)}`+(alt>0?` · ahora a ${alt.toFixed(0)}° de altura, rumbo ${(az*180/Math.PI).toFixed(0)}°`:'');
-  $('n3').textContent=dia?`Sombra acumulada del ${$('o_c3d').textContent}: se superponen las sombras de cada ${modo3()==='sola'?'media hora':'hora'} con el sol a más de 4°; cuanto más oscuro, más horas de sombra (el control de hora no cuenta en este modo). `+(TER?'Edificios apoyados en el relieve (MDT25 del IGN); las sombras siguen la pendiente local. ':'Suelo plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.':(noche?'El sol está bajo el horizonte a esta hora. ':alt<4?`Sol a ${alt.toFixed(0)}° (casi en el horizonte): sombras no dibujadas. `:`Sol a ${alt.toFixed(0)}° sobre el horizonte. `)+'Sombras sobre el suelo, calculadas con la posición del sol; no se dibujan las que caen sobre otros edificios. '+(TER?'Edificios apoyados en el relieve (MDT25 del IGN, malla de 25 m); cada sombra sigue la pendiente del terreno junto a su edificio, y el relieve no proyecta sombra propia (Anaga al atardecer, por ejemplo). ':'El suelo es plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.';
+  $('n3').textContent=dia?`Sombra acumulada del ${$('o_c3d').textContent}: se superponen las sombras de cada ${modo3()==='sola'?'media hora':'hora'} con el sol a más de 4°; cuanto más oscuro, más horas de sombra (el control de hora no cuenta en este modo). `+(TER?'Edificios apoyados en el relieve (MDT25 del IGN); las sombras siguen la pendiente local. ':'Suelo plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.':(noche?'El sol está bajo el horizonte a esta hora. ':alt<4?`Sol a ${alt.toFixed(0)}° (casi en el horizonte): sombras no dibujadas. `:`Sol a ${alt.toFixed(0)}° sobre el horizonte. `)+'Sombras sobre el suelo, calculadas con la posición del sol; no se dibujan las que caen sobre otros edificios. '+'Huellas de Catastro; cada edificio, partido en sus cuerpos de distinta altura y con sus patios según el LiDAR de 2 m. '+(TER?'Edificios apoyados en el relieve (MDT25 del IGN, malla de 25 m); cada sombra sigue la pendiente del terreno junto a su edificio, y el relieve no proyecta sombra propia (Anaga al atardecer, por ejemplo). ':'El suelo es plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.';
   if(lidAct())$('n3').textContent+=` Alrededor de la sección (${((LP.r[2]-LP.r[0])/1000).toFixed(1).replace('.',',')} × ${((LP.r[3]-LP.r[1])/1000).toFixed(1).replace('.',',')} km), el suelo es la superficie LiDAR de 2 m (MDS02 del PNOA, 2ª cobertura): ${dia?'las horas de sombra':'la sombra'} de edificios, árboles, muros y relieve se calcula${dia?'n':''} sobre ella, también la que cae sobre tejados y patios; los edificios dibujados son los del Catastro.`;
   if(COB&&TER&&$('c3cob').checked)$('n3').textContent+=' Fuera de la ciudad, cobertura del suelo del SIOSE de alta resolución 2020 (IGN): bosque, matorral, cultivos, lava; en cada polígono, la cobertura que ocupa más superficie.';
   if(USO&&$('c3uso').checked)$('n3').textContent+=ESC3==='SC_LL'?' Suelo entre edificios: calificación del planeamiento vigente (PGO de Santa Cruz y de La Laguna, SIPU). El gris es viario; lo que no cubre ningún plan (Anaga, fuera del PGO de Santa Cruz) queda con '+(COB&&$('c3cob').checked?'la cobertura del SIOSE.':'el color del terreno.'):` Suelo entre edificios: calificación del planeamiento vigente, sistematizado en el SIPU (${ESCS?.[ESC3]?.plan||'plan general'}). El gris es suelo urbano sin zona asignada, en la práctica calle; lo que no cubre el plan queda con ${COB&&$('c3cob').checked?'la cobertura del SIOSE (también el suelo rústico)':'el color del terreno'}.`}
@@ -1026,7 +1079,7 @@ function leyenda3(){const m=$('c3col').value;let h='';$('c3varb').hidden=m!=='va
   $('leg3').innerHTML=h}
 let rafp=0;function pinta3(){if(!DK||rafp||cargando3)return;if(esc3(sec3())!==ESC3){cambia3();return}nota3();rafp=requestAnimationFrame(()=>{rafp=0;luz3();DK.setProps({layers:capas3()});leyenda3()})}
 function tip3({object:b}){if(!b)return null;const s=S[b.s];
-  return{html:`<b>${esc(s?nombre(b.s):'')}</b><br>${esc(s?s.CUSEC:'')} · ${s?MUN[s.CUSEC.slice(0,5)]:''} · toca para elegir esta sección<br>${b.res?fmt(b.viv)+' viviendas':'No residencial'} · ${b.anio??'año s. d.'}<br>Altura ${b.h.toFixed(0)} m${TER?' · suelo a '+b.z0.toFixed(0)+' m':''}${b.af===0?' (LiDAR)':b.af===2?' (plantas × 3 m)':''}<br>Sol de tarde en fachada: ${b.sol==null?'s. d.':b.sol.toFixed(1).replace('.',',')+' h'} · SVF: ${b.svf==null?'s. d.':b.svf.toFixed(2).replace('.',',')}`,
+  return{html:`<b>${esc(s?nombre(b.s):'')}</b><br>${esc(s?s.CUSEC:'')} · ${s?MUN[s.CUSEC.slice(0,5)]:''} · toca para elegir esta sección<br>${b.pt?'Otro cuerpo del mismo edificio (altura distinta, según el LiDAR)':b.res?fmt(b.viv)+' viviendas':'No residencial'} · ${b.anio??'año s. d.'}<br>Altura ${b.h.toFixed(0)} m${TER?' · suelo a '+b.z0.toFixed(0)+' m':''}${b.af===0?' (LiDAR)':b.af===2?' (plantas × 3 m)':''}<br>Sol de tarde en fachada: ${b.sol==null?'s. d.':b.sol.toFixed(1).replace('.',',')+' h'} · SVF: ${b.svf==null?'s. d.':b.svf.toFixed(2).replace('.',',')}`,
     style:{background:'#fff',color:'#1B1B24',borderRadius:'8px',fontSize:'13px',padding:'8px 10px',fontFamily:'Hanken Grotesk,sans-serif'}}}
 // --- escenas 3D: SC-LL (ficheros en la raiz, con relieve y planeamiento) y una por municipio en 3d/<INE>/ ---
 let ESC3=null,ESCS=null;const ESCC={};
@@ -1080,7 +1133,7 @@ async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3
   try{await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='deck.gl-9.3.11.min.js';sc.onload=ok;sc.onerror=ko;document.head.append(sc)});
     try{const re=await fetch('3d/escenas.json');ESCS=re.ok?await re.json():null}catch(e){ESCS=null}
     await escena3(esc3(sec3()));
-    DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,getTooltip:tip3,onClick:({object:b})=>{if(!b)return;elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
+    DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,getTooltip:i=>tip3(pick3(i)),onClick:i=>{const b=pick3(i).object;if(!b)return;elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
       effects:[efecto3()]});
     cargando3=false;leyenda3();if(modo3()!=='todo')enfoca3();window.camara3=v=>DK.setProps({initialViewState:{maxPitch:80,...v}});
     if(esc3(sec3())!==ESC3||fuera3(sec3()))cambia3();
@@ -1088,7 +1141,7 @@ async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3
 function vista(v){const tres=v==='3d';$('v2d').setAttribute('aria-selected',!tres);$('v3d').setAttribute('aria-selected',tres);$('p2d').hidden=tres;$('p3d').hidden=!tres;
   try{history.replaceState(null,'',tres?'#ciudad-3d':location.pathname+location.search)}catch(e){}if(tres){abrir3d();loc3()}}
 $('v2d').addEventListener('click',()=>vista('2d'));$('v3d').addEventListener('click',()=>vista('3d'));
-for(const id of ['c3col','c3mes','c3d','c3h','c3smod','c3uso','c3cob','c3lid'])$(id).addEventListener('input',pinta3);
+for(const id of ['c3col','c3mes','c3d','c3h','c3smod','c3uso','c3cob','c3lid','c3mds'])$(id).addEventListener('input',pinta3);
 for(const q of document.querySelectorAll('.q3 button'))q.addEventListener('click',()=>{const[m,d]=q.dataset.q.split('-');$('c3mes').value=m;$('c3d').value=d;pinta3()});
 $('c3amb').addEventListener('input',()=>{pinta3();enfoca3()});
 $('loc3svg').addEventListener('click',e=>{const p=e.target.closest('path');if(p)elige(p.dataset.i)});
