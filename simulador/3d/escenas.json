@@ -577,7 +577,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35002": {
   "nombre": "Agüimes",
@@ -595,7 +596,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35003": {
   "nombre": "Antigua",
@@ -613,7 +615,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35004": {
   "nombre": "Arrecife",
@@ -631,7 +634,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35005": {
   "nombre": "Artenara",
@@ -649,7 +653,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35006": {
   "nombre": "Arucas",
@@ -667,7 +672,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35007": {
   "nombre": "Betancuria",
@@ -685,7 +691,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35008": {
   "nombre": "Firgas",
@@ -703,7 +710,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35009": {
   "nombre": "Gáldar",
@@ -721,7 +729,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35010": {
   "nombre": "Haría",
@@ -739,7 +748,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35011": {
   "nombre": "Ingenio",
@@ -757,7 +767,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35012": {
   "nombre": "Mogán",
@@ -775,7 +786,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35013": {
   "nombre": "Moya",
@@ -793,7 +805,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35014": {
   "nombre": "La Oliva",
@@ -811,7 +824,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35015": {
   "nombre": "Pájara",
@@ -829,7 +843,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35016": {
   "nombre": "Las Palmas de Gran Canaria",
@@ -847,7 +862,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35017": {
   "nombre": "Puerto del Rosario",
@@ -865,7 +881,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35018": {
   "nombre": "San Bartolomé",
@@ -883,7 +900,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35019": {
   "nombre": "San Bartolomé de Tirajana",
@@ -901,7 +919,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35020": {
   "nombre": "La Aldea de San Nicolás",
@@ -919,7 +938,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35021": {
   "nombre": "Santa Brígida",
@@ -937,7 +957,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35022": {
   "nombre": "Santa Lucía de Tirajana",
@@ -955,7 +976,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35023": {
   "nombre": "Santa María de Guía de Gran Canaria",
@@ -973,7 +995,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35024": {
   "nombre": "Teguise",
@@ -991,7 +1014,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35025": {
   "nombre": "Tejeda",
@@ -1009,7 +1033,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35026": {
   "nombre": "Telde",
@@ -1027,7 +1052,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35027": {
   "nombre": "Teror",
@@ -1045,7 +1071,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35028": {
   "nombre": "Tías",
@@ -1063,7 +1090,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35029": {
   "nombre": "Tinajo",
@@ -1081,7 +1109,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35030": {
   "nombre": "Tuineje",
@@ -1099,7 +1128,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35031": {
   "nombre": "Valsequillo de Gran Canaria",
@@ -1117,7 +1147,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35032": {
   "nombre": "Valleseco",
@@ -1135,7 +1166,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35033": {
   "nombre": "Vega de San Mateo",
@@ -1153,7 +1185,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "35034": {
   "nombre": "Yaiza",
@@ -1171,7 +1204,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38002": {
   "nombre": "Agulo",
@@ -1189,7 +1223,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38003": {
   "nombre": "Alajeró",
@@ -1207,7 +1242,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38007": {
   "nombre": "Barlovento",
@@ -1225,7 +1261,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38008": {
   "nombre": "Breña Alta",
@@ -1243,7 +1280,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38009": {
   "nombre": "Breña Baja",
@@ -1261,7 +1299,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38013": {
   "nombre": "Frontera",
@@ -1279,7 +1318,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38014": {
   "nombre": "Fuencaliente de La Palma",
@@ -1297,7 +1337,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38016": {
   "nombre": "Garafía",
@@ -1315,7 +1356,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38021": {
   "nombre": "Hermigua",
@@ -1333,7 +1375,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38024": {
   "nombre": "Los Llanos de Aridane",
@@ -1351,7 +1394,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38027": {
   "nombre": "El Paso",
@@ -1369,7 +1413,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38029": {
   "nombre": "Puntagorda",
@@ -1387,7 +1432,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38030": {
   "nombre": "Puntallana",
@@ -1405,7 +1451,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38033": {
   "nombre": "San Andrés y Sauces",
@@ -1423,7 +1470,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38036": {
   "nombre": "San Sebastián de La Gomera",
@@ -1441,7 +1489,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38037": {
   "nombre": "Santa Cruz de La Palma",
@@ -1459,7 +1508,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38045": {
   "nombre": "Tazacorte",
@@ -1477,7 +1527,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38047": {
   "nombre": "Tijarafe",
@@ -1495,7 +1546,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38048": {
   "nombre": "Valverde",
@@ -1513,7 +1565,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38049": {
   "nombre": "Valle Gran Rey",
@@ -1531,7 +1584,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38050": {
   "nombre": "Vallehermoso",
@@ -1549,7 +1603,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38053": {
   "nombre": "Villa de Mazo",
@@ -1567,7 +1622,8 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  },
  "38901": {
   "nombre": "El Pinar de El Hierro",
@@ -1585,6 +1641,7 @@
   ],
   "relieve": true,
   "suelo": false,
-  "siose": true
+  "siose": true,
+  "lidar": true
  }
 }
