@@ -328,6 +328,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div>
 <script>
 {
+// v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
+const VD='20261209b',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -741,13 +743,13 @@ function csvInd(){const vs=VS,cab=['CUSEC','municipio','zona','prioridad',...vs.
   return ['# Gemelo digital PENSARes de Canarias: indicadores por sección censal ('+ambNom()+'). Prioridad del escenario: '+resumen(par()),cab.map(q).join(';'),
     ...S.map((s,i)=>IN[i]?[s.CUSEC,MUN[s.CUSEC.slice(0,5)],zona(i),res[i]?.q,...vs.map(v=>{const x=vval(v,s);return x==null?'':String(+x.toFixed(4)).replace('.',',')})].map(q).join(';'):null).filter(Boolean)].join('\n')}
 function csv(){const h='CUSEC;municipio;prioridad;pob16;vulnerabilidad;peligros;infraestructuras;prioridad_A;pob16_A;peligros_A;cambio';return ['# Ámbito: '+ambNom()+(par().vref==='amb'?' (umbral de vulnerabilidad del ámbito)':par().vref==='can'?' (umbral de vulnerabilidad de toda Canarias)':' (umbral de vulnerabilidad de cada isla)'),'# Vulnerabilidad medida con: '+vmedNom(par())+(par().vmed==='comp'?'':' (puntuación 0-1: media de percentiles orientados)'),'# B: '+resumen(par()),'# A: '+refNom()+' - '+resumen(refO()),h,...res.flatMap((r,i)=>IN[i]?[[r.s.CUSEC,MUN[r.s.CUSEC.slice(0,5)],r.q,Math.round(r.pob),r.comp==null?'':r.comp.toFixed(4),r.h.join('|'),r.ni,resA[i].q,Math.round(resA[i].pob),resA[i].h.join('|'),CH.find(x=>x.k===cambio(i)).t].join(';')]:[])].join('\n')}
-fetch('datos.json').then(r=>r.json()).then(d=>{
+fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
   D=d;S=d.secciones;P=d.pgi||(d.pgi_tenerife||[]).map(r=>({...r,isla:'Tenerife'}));I=d.infra||[];if(d.municipios)MUN=d.municipios;
   {const IS=d.islas||{Tenerife:Object.keys(MUN)},MI={};for(const[n,ms]of Object.entries(IS))for(const m of ms)MI[m]=n;ISN=Object.keys(IS);ISL=S.map(s=>MI[s.CUSEC.slice(0,5)]||'Tenerife')}
   $('c3sec').innerHTML=S.map((x,i)=>[x.CUSEC,i]).sort().map(([c,i])=>`<option value="${i}">${c} · ${MUN[c.slice(0,5)]}</option>`).join('');
   $('fsinf').hidden=!I.length;$('fsec').innerHTML=$('c3sec').innerHTML;
   PK=[picker('fpick',i=>elige(i,{zoom:false})),picker('c3pick',i=>elige(i))];
-  fetch('nombres.json').then(r=>r.ok?r.json():null).then(n=>{if(n){NOM=n;LOCD=null;upd();if(FI>=0)for(const p of PK)p.set(FI)}}).catch(()=>{});
+  fetch(vq('nombres.json')).then(r=>r.ok?r.json():null).then(n=>{if(n){NOM=n;LOCD=null;upd();if(FI>=0)for(const p of PK)p.set(FI)}}).catch(()=>{});
   $('cats').innerHTML=Object.entries(CAT).filter(([k])=>I.some(p=>p[2]===k)).map(([k,[l,c]])=>`<label class="chk"><input type="checkbox" id="c_${k}"${CDEF.includes(k)?' checked':''}><span class="dot" style="background:${c}"></span>${l} · ${I.filter(p=>p[2]===k).length}</label>`).join('');setBase('2024');
   const cods=Object.keys(MUN).sort((a,b)=>MUN[a].localeCompare(MUN[b],'es'));
   $('amb').innerHTML=d.islas?`<option value="CAN">Toda Canarias (${cods.length} municipios)</option><optgroup label="Una isla">`+ISN.map(n=>`<option value="${ICR[n]}">${esc(n)} (${d.islas[n].length} municipios)</option>`).join('')+'</optgroup><option value="SC_LL">Santa Cruz y La Laguna (Tenerife)</option>'
@@ -770,7 +772,7 @@ fetch('datos.json').then(r=>r.json()).then(d=>{
   try{const sv=JSON.parse(localStorage.getItem('gemeloSCLL')||'null');if(sv&&sv.pol==='base'&&!sv.hor){sv.hor='hoy';sv.pol='Tendencial'}if(sv){if(sv.cats)for(const k of Object.keys(CAT))if($('c_'+k))$('c_'+k).checked=sv.cats.includes(k);}if(sv&&typeof sv.vmix==='string'&&sv.vmix){const m=sv.vmix.split(',');for(const x of document.querySelectorAll('#vmix input'))x.checked=m.includes(x.value)}if(sv)for(const[k,v]of Object.entries(sv)){const el=$(k);if(k==='vmix')continue;if(!el)continue;if(el.type==='checkbox')el.checked=v;else if([...(el.options||[])].some(o=>o.value===String(v))||el.type==='range')el.value=v}}catch(e){}
   $('fuente').textContent=d.fuente+'. Umbrales y puente: hipótesis de trabajo, no resultados validados.';
   $('load').hidden=true;$('app').hidden=false;
-  fetch('sombra.json').then(r=>r.ok?r.json():null).then(sb=>{if(sb){sombra(sb);upd()}}).catch(()=>{});
+  fetch(vq('sombra.json')).then(r=>r.ok?r.json():null).then(sb=>{if(sb){sombra(sb);upd()}}).catch(()=>{});
   $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
   for(const b of document.querySelectorAll('[data-hor]'))b.addEventListener('click',()=>{$('hor').value=b.dataset.hor;upd()});
   for(const b of document.querySelectorAll('#mapm button'))b.addEventListener('click',()=>{MAPM=b.dataset.m;paint();upd()});
@@ -887,7 +889,7 @@ function malla3(){const{e0,n0,paso,nx,ny,z,escala}=TER,P=new Float32Array(nx*ny*
 // fecha y hora y proyecta sombras exactas (barrido a lo largo del acimut, como el portal), tambien las del relieve (MDT25).
 let LID={},LP=null,LTZ=null;window.__lid=()=>LP&&{k:LP.k,carga:LP.carga,W:LP.W,H:LP.H,tierra:LP.tierra,tk:LP.tk};const LMAX=3000,LMARG=250;
 async function lidIdx(k){if(LID[k])return;LID[k]={idx:null};const b=k==='SC_LL'?'':ESCS?.[k]?.ruta;if(b==null||!TER||!ESCS?.[k]?.lidar)return;
-  try{const r=await fetch(b+'lidar/indice.json');if(!r.ok)return;const x=await r.json();
+  try{const r=await fetch(vq(b+'lidar/indice.json'));if(!r.ok)return;const x=await r.json();
     if(String(x.origen_lonlat)!==String(ESCC[k]?.M3?.origen_lonlat??M3.origen_lonlat))throw new Error('el LiDAR no tiene el origen de los edificios');
     LID[k]={idx:x,b,T:{},has:new Set(x.teselas.map(t=>t.join('_')))}}catch(e){console.warn('Sin LiDAR:',e.message)}}
 const lidOk=()=>!!(DK&&TER&&$('c3lid').checked&&modo3()!=='todo'&&LID[ESC3]?.idx);
@@ -900,11 +902,11 @@ async function cargaLid(L,r,k){const[a,b,c,d]=r,{paso:P,km:KM,tam:TAM}=L.idx,W=M
   const Ld=$('load3');Ld.style.display='';Ld.textContent='Cargando el suelo LiDAR de 2 m…';
   try{if(Object.keys(L.T).length>60)L.T={};
     for(let tj=Math.floor(b/KM);tj<Math.ceil(d/KM);tj++)for(let ti=Math.floor(a/KM);ti<Math.ceil(c/KM);ti++){const key=ti+'_'+tj;if(!L.has.has(key))continue;
-      if(!L.T[key]){const rp=await fetch(L.b+'lidar/t_'+key+'.png');if(!rp.ok)continue;const bm=await createImageBitmap(await rp.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),cv=document.createElement('canvas');
+      if(!L.T[key]){const rp=await fetch(vq(L.b+'lidar/t_'+key+'.png'));if(!rp.ok)continue;const bm=await createImageBitmap(await rp.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),cv=document.createElement('canvas');
         cv.width=cv.height=TAM;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);L.T[key]=g.getImageData(0,0,TAM,TAM).data}
       const D=L.T[key],I0=Math.round((ti*KM-a)/P),J0=Math.round((d-(tj+1)*KM)/P);
       // v28: «resid05» (otras islas): gris, 0 sin dato, 1 mar, v>=2 tierra con cota = MDT25 + h(v): 0,5 m entre -20 y +60 m; 2 m de -130 a -20 y de +60 a +136
-      if(L.idx.codif==='resid05'){for(let j=Math.max(0,-J0);j<Math.min(TAM,H-J0);j++){const n=(tj+1)*KM-(j+.5)*P;for(let i=Math.max(0,-I0);i<Math.min(TAM,W-I0);i++){const v=D[4*(j*TAM+i)],q=(J0+j)*W+I0+i;M[q]=v>=2?2:v;Z[q]=v>=2?zT(ti*KM+(i+.5)*P,n)+(v<57?-20-2*(57-v):v<=217?(v-97)/2:60+2*(v-217)):0}}}
+      if(L.idx.codif==='resid05'&&!(L.idx.teselas_rgb||[]).some(t=>t[0]===ti&&t[1]===tj)){for(let j=Math.max(0,-J0);j<Math.min(TAM,H-J0);j++){const n=(tj+1)*KM-(j+.5)*P;for(let i=Math.max(0,-I0);i<Math.min(TAM,W-I0);i++){const v=D[4*(j*TAM+i)],q=(J0+j)*W+I0+i;M[q]=v>=2?2:v;Z[q]=v>=2?zT(ti*KM+(i+.5)*P,n)+(v<57?-20-2*(57-v):v<=217?(v-97)/2:60+2*(v-217)):0}}}
       else for(let j=Math.max(0,-J0);j<Math.min(TAM,H-J0);j++)for(let i=Math.max(0,-I0);i<Math.min(TAM,W-I0);i++){const o=4*(j*TAM+i),q=(J0+j)*W+I0+i,t=D[o+2];M[q]=t===255?2:t===128?1:0;Z[q]=(D[o]*256+D[o+1])/10}}
   }catch(e){console.warn('LiDAR:',e.message)}
   Ld.style.display='none';if(!LP||LP.k!==k)return;
@@ -948,6 +950,8 @@ function lidTex(){const{alt,az}=sol3(),m=$('c3smod').value,[me,di]=dia3(),tk=m==
 // portal SOMBRAS: cada tejado con su altura, escalones, patios, pretiles y arboles), coloreada con las huellas de Catastro
 // (color de la variable elegida), con luz del sol y sombras reales calculadas sobre el propio LiDAR. Fuera, los prismas.
 const mdsOn=()=>$('c3mds').checked&&!!lidAct();
+// v29: en pantallas pequenas (moviles) la superficie en bruto no se ofrece: sube la memoria de ~750 a ~1.080 MB
+if(matchMedia('(max-width:700px)').matches){$('c3mds').checked=false;$('c3mds').closest('label').hidden=true}
 // huecos sin dato del LiDAR (costuras de las ventanas de origen): se rellenan con la celda valida mas cercana en la columna o la fila (hasta 12)
 function mdsZ(){if(LP.Zf)return LP.Zf;const{W,H,Z,M}=LP,Zf=Float32Array.from(Z),V=Uint8Array.from(M,t=>t===2?1:0);
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=j*W+i;if(M[q]!==0)continue;
@@ -1085,7 +1089,7 @@ function tip3({object:b}){if(!b)return null;const s=S[b.s];
 let ESC3=null,ESCS=null;const ESCC={};
 const esc3=i=>{const m=S[i]?.CUSEC.slice(0,5);if(!m||m==='38038'||m==='38023')return'SC_LL';if(ESCS&&ESCS[m])return m;return fuera3(i)?ESC3||'SC_LL':'SC_LL'};
 const escNom=k=>k==='SC_LL'?'Santa Cruz y La Laguna':ESCS?.[k]?.nombre||k;
-async function trae3(u,txt){const L=$('load3'),r=await fetch(u);if(!r.ok)throw new Error(u+' ('+r.status+')');const rd=r.body.getReader();let n=0,ch=[];
+async function trae3(u,txt){const L=$('load3'),r=await fetch(vq(u));if(!r.ok)throw new Error(u+' ('+r.status+')');const rd=r.body.getReader();let n=0,ch=[];
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;L.textContent=`${txt} ${(n/1e6).toFixed(1).replace('.',',')} MB`}
   return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()))}
 async function escena3(k){const L=$('load3');L.style.display='';
@@ -1096,22 +1100,22 @@ async function escena3(k){const L=$('load3');L.style.display='';
     const par2=a=>{const p=[];for(let i=0;i<a.length;i+=2)p.push([a[i],a[i+1]]);return p};
     BLD=J.edificios.map(e=>({s:e[0],p:par2(e[1]),hp:e[13]?e[13].map(par2):null,pt:e[14]?1:0,h:Math.max(2.5,e[2]||3),viv:e[3]||0,anio:e[4],res:e[5],sol:e[6],svf:e[8],af:e[10]}));
     const hay=q=>k==='SC_LL'||ESCS?.[k]?.[q];
-    if(hay('suelo'))try{L.textContent='Cargando usos del suelo…';const ru=await fetch(b+'suelo.json');if(ru.ok){const U=await ru.json();
+    if(hay('suelo'))try{L.textContent='Cargando usos del suelo…';const ru=await fetch(vq(b+'suelo.json'));if(ru.ok){const U=await ru.json();
         USO=U.poligonos.map(p=>({c:U.meta.categorias[p[0]],r:p.slice(1).map(a=>{const q=[];for(let i=0;i<a.length;i+=2)q.push([a[i],a[i+1]]);return q})}))}}catch(e){USO=null;console.warn('Sin usos del suelo:',e.message)}
-    if(hay('relieve'))try{const rm=await fetch(b+'terreno.json');
+    if(hay('relieve'))try{const rm=await fetch(vq(b+'terreno.json'));
       if(rm.ok){L.textContent='Cargando relieve…';TER=await rm.json();const{nx,ny}=TER;
         if(String(TER.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('el relieve no tiene el origen de los edificios');
         // la malla viene en PNG sin perdida (cota en dm = R*256+G, fila 0 al norte); si no, en .bin (int16, fila 0 al sur)
-        const rp=await fetch(b+'terreno.png');
+        const rp=await fetch(vq(b+'terreno.png'));
         if(rp.ok){const bm=await createImageBitmap(await rp.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),cv=document.createElement('canvas');cv.width=nx;cv.height=ny;
           const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);const d=g.getImageData(0,0,nx,ny).data;TER.z=new Uint16Array(nx*ny);
           for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const o=4*((ny-1-j)*nx+i);TER.z[j*nx+i]=d[o]*256+d[o+1]}}
-        else{const rb=await fetch(b+'terreno.bin');if(!rb.ok)throw new Error('sin malla');TER.z=new Int16Array(await rb.arrayBuffer())}
+        else{const rb=await fetch(vq(b+'terreno.bin'));if(!rb.ok)throw new Error('sin malla');TER.z=new Int16Array(await rb.arrayBuffer())}
         if(TER.z.length!==TER.nx*TER.ny)throw new Error('terreno.bin no cuadra');
         for(const bl of BLD){let z0=1e9,cx=0,cy=0;for(const q of bl.p){z0=Math.min(z0,zT(q[0],q[1]));cx+=q[0];cy+=q[1]}cx/=bl.p.length;cy/=bl.p.length;
           const d=TER.paso;bl.z0=z0;bl.c=[cx,cy];bl.g=[(zT(cx+d,cy)-zT(cx-d,cy))/(2*d),(zT(cx,cy+d)-zT(cx,cy-d))/(2*d)];bl.p=bl.p.map(q=>[q[0],q[1],z0]);if(bl.hp)bl.hp=bl.hp.map(r=>r.map(q=>[q[0],q[1],z0]))}
         malla3();if(USO)drapea3()}}catch(e){TER=null;MESH=null;console.warn('Sin relieve:',e.message)}
-    if(TER&&hay('siose'))try{L.textContent='Cargando cobertura del suelo…';const rj=await fetch(b+'siose.json'),ri=await fetch(b+'siose.png');
+    if(TER&&hay('siose'))try{L.textContent='Cargando cobertura del suelo…';const rj=await fetch(vq(b+'siose.json')),ri=await fetch(vq(b+'siose.png'));
       if(rj.ok&&ri.ok){const m=await rj.json();if(String(m.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('otro origen');
         COB={m,img:await createImageBitmap(await ri.blob())}}}catch(e){COB=null;console.warn('Sin SIOSE:',e.message)}
     ESCC[k]={M3,BLD,TER,MESH,USO,USO3,TEX,COB}}
@@ -1131,7 +1135,7 @@ async function cambia3(){if(cargando3)return;if(fuera3(sec3())){nota3();return}c
   if(DK){DK.setProps({layers:(luz3(),capas3())});leyenda3();enfoca3()}}
 async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3');
   try{await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='deck.gl-9.3.11.min.js';sc.onload=ok;sc.onerror=ko;document.head.append(sc)});
-    try{const re=await fetch('3d/escenas.json');ESCS=re.ok?await re.json():null}catch(e){ESCS=null}
+    try{const re=await fetch(vq('3d/escenas.json'));ESCS=re.ok?await re.json():null}catch(e){ESCS=null}
     await escena3(esc3(sec3()));
     DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,getTooltip:i=>tip3(pick3(i)),onClick:i=>{const b=pick3(i).object;if(!b)return;elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
       effects:[efecto3()]});
