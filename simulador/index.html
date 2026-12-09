@@ -901,7 +901,9 @@ async function cargaLid(L,r,k){const[a,b,c,d]=r,{paso:P,km:KM,tam:TAM}=L.idx,W=M
       if(!L.T[key]){const rp=await fetch(L.b+'lidar/t_'+key+'.png');if(!rp.ok)continue;const bm=await createImageBitmap(await rp.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),cv=document.createElement('canvas');
         cv.width=cv.height=TAM;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);L.T[key]=g.getImageData(0,0,TAM,TAM).data}
       const D=L.T[key],I0=Math.round((ti*KM-a)/P),J0=Math.round((d-(tj+1)*KM)/P);
-      for(let j=Math.max(0,-J0);j<Math.min(TAM,H-J0);j++)for(let i=Math.max(0,-I0);i<Math.min(TAM,W-I0);i++){const o=4*(j*TAM+i),q=(J0+j)*W+I0+i,t=D[o+2];M[q]=t===255?2:t===128?1:0;Z[q]=(D[o]*256+D[o+1])/10}}
+      // v28: «resid05» (otras islas): gris, 0 sin dato, 1 mar, v>=2 tierra con cota = MDT25 + h(v): 0,5 m entre -20 y +60 m; 2 m de -130 a -20 y de +60 a +136
+      if(L.idx.codif==='resid05'){for(let j=Math.max(0,-J0);j<Math.min(TAM,H-J0);j++){const n=(tj+1)*KM-(j+.5)*P;for(let i=Math.max(0,-I0);i<Math.min(TAM,W-I0);i++){const v=D[4*(j*TAM+i)],q=(J0+j)*W+I0+i;M[q]=v>=2?2:v;Z[q]=v>=2?zT(ti*KM+(i+.5)*P,n)+(v<57?-20-2*(57-v):v<=217?(v-97)/2:60+2*(v-217)):0}}}
+      else for(let j=Math.max(0,-J0);j<Math.min(TAM,H-J0);j++)for(let i=Math.max(0,-I0);i<Math.min(TAM,W-I0);i++){const o=4*(j*TAM+i),q=(J0+j)*W+I0+i,t=D[o+2];M[q]=t===255?2:t===128?1:0;Z[q]=(D[o]*256+D[o+1])/10}}
   }catch(e){console.warn('LiDAR:',e.message)}
   Ld.style.display='none';if(!LP||LP.k!==k)return;
   const nx=new Float32Array(W*H),ny=new Float32Array(W*H),nz=new Float32Array(W*H);
