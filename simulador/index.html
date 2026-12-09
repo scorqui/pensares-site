@@ -580,15 +580,15 @@ const lab=k=>document.querySelector(`label[for="${k}"]`)?.textContent||k;
 let MC=null,tInc=0,FI=-1,NOM={};
 const sinAc=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function ambNom(){return AMB==='CAN'?'Canarias':IC[AMB]?IC[AMB]:AMB==='SC_LL'?'Santa Cruz y La Laguna':MUN[AMB]||AMB}
-const cobN=k=>{const c=D?.cobertura?.[k]||['38038','38023'],tf=D?.islas?.Tenerife;return tf&&tf.every(x=>c.includes(x))&&c.every(x=>tf.includes(x))?'Tenerife':c.map(x=>MUN[x]).join(' y ')};
+const cobN=k=>{const c=D?.cobertura?.[k]||['38038','38023'],I=D?.islas;if(!I)return c.map(x=>MUN[x]).join(' y ');const p=[];let todas=1;for(const[i,ms]of Object.entries(I)){const h=ms.filter(x=>c.includes(x));if(h.length<ms.length)todas=0;if(h.length)p.push(h.length===ms.length?i:h.map(x=>MUN[x]).join(', '))}return todas?'toda Canarias':p.join(' y ')};
 // ámbito: qué secciones se ven y cuentan (el cálculo es siempre de toda la isla; el ámbito filtra)
 function setAmb(){AMB=$('amb').value||'CAN';const cs=AMB==='CAN'?null:IC[AMB]?(D?.islas?.[IC[AMB]]||null):AMB==='SC_LL'?['38038','38023']:[AMB];
   IN=S.map(s=>!cs||cs.includes(s.CUSEC.slice(0,5)));const ss=S.filter((s,i)=>IN[i]);BASEA=ss.map(s=>CMP(s,BY||'2024'));
   const xs=ss.flatMap(s=>s.anillos.flat().map(p=>p[0])),ys=ss.flatMap(s=>s.anillos.flat().map(p=>p[1]));
   geo={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};LOCD=null;
-  const nm=[...new Set(ss.map(s=>s.CUSEC.slice(0,5)))],cob=D?.cobertura?.calor||['38038','38023'],sin=nm.filter(c=>!cob.includes(c)).length;
+  const nm=[...new Set(ss.map(s=>s.CUSEC.slice(0,5)))],falta=k=>{const c=D?.cobertura?.[k]||['38038','38023'];return nm.filter(x=>!c.includes(x)).length},fc=falta('calor'),fi=falta('infra');
   $('lead').innerHTML=`${fmt(ss.length)} secciones censales de ${esc(ambNom())}${nm.length>1?` (${nm.length} municipios)`:''}, cruzando peligros y vulnerabilidad: el índice PENSARes v12 (criterio socioeconómico recalculado con la renta y el censo de 2024) o los indicadores que elijas, uno a uno o combinados. <b>Hoy</b> usa el censo y los avisos de AEMET en vigor; <b>2049</b> usa el modelo PGI y las proyecciones climáticas. Elige un escenario guiado o ajusta los controles, y compáralo con otro.`;
-  $('ambnota').textContent=(sin?(sin===nm.length?`En ${ambNom()} aún no hay calor en la vivienda ni infraestructuras; cuentan los demás peligros. `:`Calor en la vivienda e infraestructuras: por ahora solo en ${cobN('calor')}. `):'')
+  $('ambnota').textContent=(fc===nm.length&&fi===nm.length?`En ${ambNom()} aún no hay calor en la vivienda ni infraestructuras; cuentan los demás peligros. `:[['calor','calor en la vivienda',fc],['infra','infraestructuras',fi]].filter(x=>x[2]).map(([k,t,f])=>f===nm.length?`En ${ambNom()} aún no hay ${t}. `:`${t[0].toUpperCase()+t.slice(1)}: por ahora solo en ${cobN(k)}. `).join(''))
     +'Umbral de cada isla: cada sección se compara con las de su isla. De toda Canarias: un mismo corte para el archipiélago. Del ámbito: lo más vulnerable dentro de él.';
   if(FI>=0&&!IN[FI])FI=-1;
   try{localStorage.setItem('gemeloSCLL_amb',AMB)}catch(e){}}
