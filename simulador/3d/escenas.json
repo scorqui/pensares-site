@@ -7,7 +7,8 @@
    "38038"
   ],
   "relieve": true,
-  "suelo": true
+  "suelo": true,
+  "lidar": true
  },
  "38001": {
   "nombre": "Adeje",

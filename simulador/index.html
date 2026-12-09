@@ -287,6 +287,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <div><div class="row"><label for="c3h">Hora oficial canaria</label><output id="o_c3h"></output></div><input type="range" id="c3h" min="5" max="21.5" step="0.0833333" value="17"><p class="sol3" id="sol3"></p></div>
             <div><label class="chk"><input type="checkbox" id="c3uso" checked>Usos del suelo entre edificios (planeamiento)</label></div>
             <div><label class="chk"><input type="checkbox" id="c3cob" checked>Cobertura del suelo fuera de la ciudad (SIOSE 2020)</label></div>
+            <div id="c3lidw" hidden><label class="chk"><input type="checkbox" id="c3lid" checked>Suelo LiDAR de 2 m con sombras reales de edificios, árboles y relieve (al elegir una sección)</label></div>
             <div><label for="c3smod">Sombras</label><select id="c3smod"><option value="inst">En un instante</option><option value="dia">Acumuladas en el día (más oscuro, más horas de sombra)</option><option value="no">Sin sombras</option></select><button type="button" id="c3play">▶ Animar el día</button></div>
           </div>
           <p class="n3" id="n3cob">La ciudad 3D tiene, por ahora, los edificios de los 31 municipios de Tenerife (Catastro); las otras islas llegarán. Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
@@ -879,6 +880,71 @@ function malla3(){const{e0,n0,paso,nx,ny,z,escala}=TER,P=new Float32Array(nx*ny*
     const t=Math.min(1,v/900),c=v<=.05?[.70,.79,.86]:[.90-.12*t,.90-.08*t,.86-.14*t];C.set(c,3*k)}
   let q=0;for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const k=j*nx+i;I[q++]=k;I[q++]=k+1;I[q++]=k+nx;I[q++]=k+1;I[q++]=k+nx+1;I[q++]=k+nx}
   MESH={topology:'triangle-list',attributes:{positions:{value:P,size:3},normals:{value:Nm,size:3},colors:{value:C,size:3},texCoords:{value:(()=>{const T=new Float32Array(nx*ny*2);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){T[2*(j*nx+i)]=i/(nx-1);T[2*(j*nx+i)+1]=1-j/(ny-1)}return T})(),size:2}},indices:{value:I,size:1}}}
+// v23: suelo LiDAR de 2 m (MDS02 del PNOA, sacado de los portales SOMBRAS) alrededor de la seccion elegida. Los edificios
+// siguen siendo los del Catastro; debajo, la superficie real (tejados, arboles, muros, bancales) se ilumina con el sol de la
+// fecha y hora y proyecta sombras exactas (barrido a lo largo del acimut, como el portal), tambien las del relieve (MDT25).
+let LID={},LP=null,LTZ=null;window.__lid=()=>LP&&{k:LP.k,carga:LP.carga,W:LP.W,H:LP.H,tierra:LP.tierra,tk:LP.tk};const LMAX=3000,LMARG=250;
+async function lidIdx(k){if(LID[k])return;LID[k]={idx:null};const b=k==='SC_LL'?'':ESCS?.[k]?.ruta;if(b==null||!TER||!ESCS?.[k]?.lidar)return;
+  try{const r=await fetch(b+'lidar/indice.json');if(!r.ok)return;const x=await r.json();
+    if(String(x.origen_lonlat)!==String(ESCC[k]?.M3?.origen_lonlat??M3.origen_lonlat))throw new Error('el LiDAR no tiene el origen de los edificios');
+    LID[k]={idx:x,b,T:{},has:new Set(x.teselas.map(t=>t.join('_')))}}catch(e){console.warn('Sin LiDAR:',e.message)}}
+const lidOk=()=>!!(DK&&TER&&$('c3lid').checked&&modo3()!=='todo'&&LID[ESC3]?.idx);
+function lidRect(){const P=LID[ESC3].idx.paso;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of lim3().flat()){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}
+  a-=LMARG;b-=LMARG;c+=LMARG;d+=LMARG;const cx=(a+c)/2,cy=(b+d)/2;if(c-a>LMAX){a=cx-LMAX/2;c=cx+LMAX/2}if(d-b>LMAX){b=cy-LMAX/2;d=cy+LMAX/2}
+  return[Math.floor(a/P)*P,Math.floor(b/P)*P,Math.ceil(c/P)*P,Math.ceil(d/P)*P]}
+// rectangulo del suelo LiDAR ya cargado y visible (o null): dentro no se dibujan las sombras poligonales
+const lidAct=()=>lidOk()&&LP&&!LP.carga&&LP.k===ESC3+'|'+lidRect().join()?LP.r:null;
+async function cargaLid(L,r,k){const[a,b,c,d]=r,{paso:P,km:KM,tam:TAM}=L.idx,W=Math.round((c-a)/P),H=Math.round((d-b)/P),Z=new Float32Array(W*H),M=new Uint8Array(W*H);
+  const Ld=$('load3');Ld.style.display='';Ld.textContent='Cargando el suelo LiDAR de 2 m…';
+  try{if(Object.keys(L.T).length>60)L.T={};
+    for(let tj=Math.floor(b/KM);tj<Math.ceil(d/KM);tj++)for(let ti=Math.floor(a/KM);ti<Math.ceil(c/KM);ti++){const key=ti+'_'+tj;if(!L.has.has(key))continue;
+      if(!L.T[key]){const rp=await fetch(L.b+'lidar/t_'+key+'.png');if(!rp.ok)continue;const bm=await createImageBitmap(await rp.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),cv=document.createElement('canvas');
+        cv.width=cv.height=TAM;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);L.T[key]=g.getImageData(0,0,TAM,TAM).data}
+      const D=L.T[key],I0=Math.round((ti*KM-a)/P),J0=Math.round((d-(tj+1)*KM)/P);
+      for(let j=Math.max(0,-J0);j<Math.min(TAM,H-J0);j++)for(let i=Math.max(0,-I0);i<Math.min(TAM,W-I0);i++){const o=4*(j*TAM+i),q=(J0+j)*W+I0+i,t=D[o+2];M[q]=t===255?2:t===128?1:0;Z[q]=(D[o]*256+D[o+1])/10}}
+  }catch(e){console.warn('LiDAR:',e.message)}
+  Ld.style.display='none';if(!LP||LP.k!==k)return;
+  const nx=new Float32Array(W*H),ny=new Float32Array(W*H),nz=new Float32Array(W*H);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=j*W+i,gx=(Z[j*W+Math.min(i+1,W-1)]-Z[j*W+Math.max(i-1,0)])/(2*P),gy=(Z[Math.max(j-1,0)*W+i]-Z[Math.min(j+1,H-1)*W+i])/(2*P),l=Math.hypot(gx,gy,1);nx[q]=-gx/l;ny[q]=-gy/l;nz[q]=1/l}
+  // malla cada 2 celdas (4 m) apoyada en el MDT25 de la escena; sin triangulos donde no hay dato
+  const S=2,mx=Math.floor((W-1)/S)+1,my=Math.floor((H-1)/S)+1,Po=new Float32Array(mx*my*3),Uv=new Float32Array(mx*my*2),No=new Float32Array(mx*my*3),Ix=[];
+  for(let J=0;J<my;J++)for(let I=0;I<mx;I++){const i=I*S,j=J*S,v=J*mx+I,x=a+(i+.5)*P,y=d-(j+.5)*P;Po[3*v]=x;Po[3*v+1]=y;Po[3*v+2]=zT(x,y)+.4;Uv[2*v]=(i+.5)/W;Uv[2*v+1]=(j+.5)/H;No[3*v+2]=1}
+  const m=(I,J)=>M[J*S*W+I*S]===2;   // solo tierra: el mar sigue siendo el del relieve
+  for(let J=0;J<my-1;J++)for(let I=0;I<mx-1;I++)if(m(I,J)&&m(I+1,J)&&m(I,J+1)&&m(I+1,J+1)){const v=J*mx+I;Ix.push(v,v+mx,v+1,v+1,v+mx,v+mx+1)}
+  LP={k,r,W,H,Z,M,nx,ny,nz,S:new Float32Array(W*H),SH:new Uint8Array(W*H),tk:'',tex:null,tierra:M.reduce((s,t)=>s+(t===2),0),
+    mesh:{attributes:{positions:{value:Po,size:3},normals:{value:No,size:3},texCoords:{value:Uv,size:2}},indices:{value:new Uint32Array(Ix),size:1}}};
+  SDIA.k='';pinta3()}
+function lsweep(Zg,W,H,res,az,alt,S,SH,B){const ux=Math.sin(az),uy=-Math.cos(az),t=Math.tan(alt),tol=.25;
+  if(Math.abs(ux)>=Math.abs(uy)){const sx=ux>0?1:-1,dy=uy/Math.abs(ux),drop=res*Math.sqrt(1+dy*dy)*t;
+    for(let c=sx>0?W-1:0;c>=0&&c<W;c-=sx){const cu=c+sx,inC=cu>=0&&cu<W;for(let j=0;j<H;j++){const yy=j+dy;let up;
+      if(inC&&yy>=0&&yy<=H-1){const j0=Math.floor(yy),f=yy-j0;up=f>0?S[j0*W+cu]*(1-f)+S[(j0+1)*W+cu]*f:S[j0*W+cu]}else up=B?B(cu,yy):-1e9;
+      const v=up-drop,k=j*W+c,z=Zg[k];if(v>z){S[k]=v;SH[k]=v>z+tol?1:0}else{S[k]=z;SH[k]=0}}}}
+  else{const sy=uy>0?1:-1,dx=ux/Math.abs(uy),drop=res*Math.sqrt(1+dx*dx)*t;
+    for(let j=sy>0?H-1:0;j>=0&&j<H;j-=sy){const ju=j+sy,inR=ju>=0&&ju<H;for(let c=0;c<W;c++){const xx=c+dx;let up;
+      if(inR&&xx>=0&&xx<=W-1){const c0=Math.floor(xx),f=xx-c0;up=f>0?S[ju*W+c0]*(1-f)+S[ju*W+c0+1]*f:S[ju*W+c0]}else up=B?B(xx,ju):-1e9;
+      const v=up-drop,k=j*W+c,z=Zg[k];if(v>z){S[k]=v;SH[k]=v>z+tol?1:0}else{S[k]=z;SH[k]=0}}}}}
+// sombra en el suelo LiDAR: primero el relieve de toda la escena (MDT25, para las sombras de las montañas) y luego el LiDAR
+function lidSombra(alt,az){const{e0,n0,paso,nx,ny,z,escala}=TER;
+  if(!LTZ||LTZ.t!==TER){const Z=new Float32Array(nx*ny);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)Z[j*nx+i]=z[(ny-1-j)*nx+i]*escala;LTZ={t:TER,Z,S:new Float32Array(nx*ny),SH:new Uint8Array(nx*ny)}}
+  lsweep(LTZ.Z,nx,ny,paso,az,alt,LTZ.S,LTZ.SH,null);const[a,,,d]=LP.r,P=LID[ESC3].idx.paso,S=LTZ.S,yN=n0+(ny-1)*paso;
+  const B=(c,yy)=>{const x=(a+(c+.5)*P-e0)/paso,y=(yN-(d-(yy+.5)*P))/paso;if(x<0||y<0||x>nx-1||y>ny-1)return-1e9;const i=Math.min(nx-2,x|0),j=Math.min(ny-2,y|0),fx=x-i,fy=y-j,k=j*nx+i;
+    return(S[k]*(1-fx)+S[k+1]*fx)*(1-fy)+(S[k+nx]*(1-fx)+S[k+nx+1]*fx)*fy};
+  lsweep(LP.Z,LP.W,LP.H,P,az,alt,LP.S,LP.SH,B);return LP.SH}
+function lidTex(){const{alt,az}=sol3(),m=$('c3smod').value,[me,di]=dia3(),tk=m==='dia'?'d'+me+'-'+di:m+'|'+Math.round(alt*20)+'|'+Math.round(az*500);if(LP.tk===tk)return;LP.tk=tk;
+  const{W,H,M,nx,ny,nz}=LP,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),im=g.createImageData(W,H),D=im.data,R=Math.PI/180;
+  // v23: capa traslucida que solo oscurece (sombra y relieve); deja ver debajo los colores de usos y planeamiento. Bordes difuminados.
+  if(!LP.bd){const B=new Float32Array(W*H),F=40;for(let y=0;y<H;y++)for(let x=0;x<W;x++)B[y*W+x]=Math.min(1,Math.min(x,y,W-1-x,H-1-y)/F);LP.bd=B}
+  const bd=LP.bd,col=(q,a,s)=>{const o=4*q;if(M[q]!==2){D[o+3]=0;return}D[o]=s?28:20;D[o+1]=s?36:22;D[o+2]=s?62:30;D[o+3]=Math.max(0,Math.min(255,a*bd[q]))};
+  if(m==='dia'){const L=new Uint8Array(W*H);let n=0;for(let h=6;h<=21;h+=.5){const s=sol3(h);if(s.alt<4)continue;n++;const SH=lidSombra(s.alt*R,s.az);for(let q=0;q<W*H;q++)if(!SH[q])L[q]++}
+    for(let q=0;q<W*H;q++){const fr=n?L[q]/n:0;col(q,175*(1-fr),fr<.5)}}
+  else{const dia=alt>0,sx=Math.sin(az)*Math.cos(alt*R),sy=Math.cos(az)*Math.cos(alt*R),sz=Math.sin(alt*R),SH=dia&&m==='inst'&&alt>=1?lidSombra(alt*R,az):null;
+    for(let q=0;q<W*H;q++){if(!dia){col(q,0,0);continue}const lam=Math.max(0,nx[q]*sx+ny[q]*sy+nz[q]*sz),lit=lam>0&&!(SH&&SH[q]);col(q,lit?110*Math.max(0,.62-lam):140,!lit)}}
+  g.putImageData(im,0,0);LP.tex=cv}
+function lid3(){if(!lidOk())return[];const L=LID[ESC3],r=lidRect(),k=ESC3+'|'+r.join();
+  if(!LP||LP.k!==k){LP={k,carga:1};cargaLid(L,r,k);return[]}
+  if(LP.carga)return[];lidTex();
+  return[new deck.SimpleMeshLayer({id:'lidar',data:[0],mesh:LP.mesh,texture:LP.tex,getPosition:[0,0,0],getColor:[255,255,255],coordinateSystem:deck.COORDINATE_SYSTEM.METER_OFFSETS,coordinateOrigin:M3.origen_lonlat,
+    material:false,textureParameters:{minFilter:'linear',magFilter:'linear',mipmapFilter:'linear'},parameters:{depthWriteEnabled:false,depthBias:-40,depthBiasSlopeScale:-4}})]}
 function casco(P){P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),L=[],U=[];
   for(const p of P){while(L.length>1&&x(L[L.length-2],L[L.length-1],p)<=0)L.pop();L.push(p)}
   for(let i=P.length-1;i>=0;i--){const p=P[i];while(U.length>1&&x(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)}
@@ -894,7 +960,9 @@ function somb1(alt,az,exacta){const out=[];let proy,zq;
     // con relieve: la sombra cae sobre el plano tangente al terreno en el edificio (pendiente local), y se corta a 600 m
     proy=(b,q)=>{const[cx,cy]=b.c,[gx,gy]=b.g,den=Math.max(t+gx*sx+gy*sy,.15*t),H=Math.max(0,b.z0+b.h-(b.z0+gx*(q[0]-cx)+gy*(q[1]-cy))),L=Math.min(600,H/den);return[q[0]+L*sx,q[1]+L*sy]};
     zq=(b,x,y)=>b.z0+b.g[0]*(x-b.c[0])+b.g[1]*(y-b.c[1])+1.2}
-  for(const b of bld3()){const S2=b.p.map(q=>proy(b,q)),Z=q=>[q[0],q[1],zq(b,q[0],q[1])];
+  const lr=lidAct();
+  for(const b of bld3()){if(lr){const c=b.c||b.p[0];if(c[0]>lr[0]&&c[0]<lr[2]&&c[1]>lr[1]&&c[1]<lr[3])continue}
+    const S2=b.p.map(q=>proy(b,q)),Z=q=>[q[0],q[1],zq(b,q[0],q[1])];
     if(b.cv===undefined)b.cv=convexo(b.p);
     if(!exacta||b.cv){const P=[];b.p.forEach((q,i)=>P.push([q[0],q[1]],S2[i]));out.push(casco(P).map(Z));continue}
     out.push(b.p.map(Z),S2.map(Z));
@@ -904,7 +972,7 @@ let SOMB=[],SDIA={k:'',v:[],n:0},SALPHA=150;
 function salida3(){let sal=null,pue=null;for(let h=4;h<=22;h+=1/12){const a=sol3(h).alt;if(a>0&&sal==null)sal=h;if(a>0)pue=h}return[sal,pue]}
 const hm=h=>String(Math.floor(h+1e-6)).padStart(2,'0')+':'+String(Math.round((h-Math.floor(h+1e-6))*60)%60).padStart(2,'0');
 function sombras3(){const {alt,az}=sol3(),m=$('c3smod').value;SOMB=[];
-  if(m==='dia'){const[me,di]=dia3(),k=me+'-'+di+modo3()+sec3()+!!TER;
+  if(m==='dia'){const[me,di]=dia3(),k=me+'-'+di+modo3()+sec3()+!!TER+(lidAct()||'');
     if(SDIA.k!==k){const v=[],paso=modo3()==='sola'?.5:1;let n=0;for(let h=6;h<=21;h+=paso){const s=sol3(h);if(s.alt<4)continue;n++;for(const p of somb1(s.alt,s.az))v.push(p)}SDIA={k,v,n}}
     SOMB=SDIA.v;SALPHA=Math.max(18,Math.round(255*(1-Math.pow(.25,1/Math.max(1,SDIA.n)))));return alt}
   SALPHA=150;if(m==='no'||alt<4)return alt;SOMB=somb1(alt,az,true);return alt}
@@ -915,6 +983,7 @@ function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSE
       material:{ambient:.55,diffuse:.6,shininess:1,specularColor:[0,0,0]}})]:[]),
     ...(MESH&&USO3&&$('c3uso').checked?[new deck.SolidPolygonLayer({id:'usos3',data:USO3,getPolygon:u=>u.r,getFillColor:u=>UCOL[u.c],coordinateSystem:CS,coordinateOrigin:O,material:false,
       parameters:{depthWriteEnabled:false,depthBias:-40,depthBiasSlopeScale:-4}})]:[]),
+    ...lid3(),
     new deck.SolidPolygonLayer({id:'sombra',data:SOMB,getPolygon:d=>d,parameters:{depthWriteEnabled:false},updateTriggers:{getFillColor:SALPHA},coordinateSystem:CS,coordinateOrigin:O,getFillColor:$('c3smod').value==='dia'?[38,50,72,SALPHA]:[146,156,170]}),
     new deck.PolygonLayer({id:'edif',data:bld3(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
       material:{ambient:.45,diffuse:.55,shininess:8,specularColor:[40,40,40]},updateTriggers:{getFillColor:v+modo3()+sec3()}}),
@@ -935,6 +1004,7 @@ function luz3(){const alt=sombras3(),noche=alt<=0;if(DK)DK.setProps({effects:[ef
   for(const q of document.querySelectorAll('.q3 button'))q.setAttribute('aria-pressed',q.dataset.q===me+'-'+di);
   $('sol3').textContent=sa==null?'':`Sale el sol a las ${hm(sa)} y se pone a las ${hm(pu)}`+(alt>0?` · ahora a ${alt.toFixed(0)}° de altura, rumbo ${(az*180/Math.PI).toFixed(0)}°`:'');
   $('n3').textContent=dia?`Sombra acumulada del ${$('o_c3d').textContent}: se superponen las sombras de cada ${modo3()==='sola'?'media hora':'hora'} con el sol a más de 4°; cuanto más oscuro, más horas de sombra (el control de hora no cuenta en este modo). `+(TER?'Edificios apoyados en el relieve (MDT25 del IGN); las sombras siguen la pendiente local. ':'Suelo plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.':(noche?'El sol está bajo el horizonte a esta hora. ':alt<4?`Sol a ${alt.toFixed(0)}° (casi en el horizonte): sombras no dibujadas. `:`Sol a ${alt.toFixed(0)}° sobre el horizonte. `)+'Sombras sobre el suelo, calculadas con la posición del sol; no se dibujan las que caen sobre otros edificios. '+(TER?'Edificios apoyados en el relieve (MDT25 del IGN, malla de 25 m); cada sombra sigue la pendiente del terreno junto a su edificio, y el relieve no proyecta sombra propia (Anaga al atardecer, por ejemplo). ':'El suelo es plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.';
+  if(lidAct())$('n3').textContent+=` Alrededor de la sección (${((LP.r[2]-LP.r[0])/1000).toFixed(1).replace('.',',')} × ${((LP.r[3]-LP.r[1])/1000).toFixed(1).replace('.',',')} km), el suelo es la superficie LiDAR de 2 m (MDS02 del PNOA, 2ª cobertura): ${dia?'las horas de sombra':'la sombra'} de edificios, árboles, muros y relieve se calcula${dia?'n':''} sobre ella, también la que cae sobre tejados y patios; los edificios dibujados son los del Catastro.`;
   if(COB&&TER&&$('c3cob').checked)$('n3').textContent+=' Fuera de la ciudad, cobertura del suelo del SIOSE de alta resolución 2020 (IGN): bosque, matorral, cultivos, lava; en cada polígono, la cobertura que ocupa más superficie.';
   if(USO&&$('c3uso').checked)$('n3').textContent+=ESC3==='SC_LL'?' Suelo entre edificios: calificación del planeamiento vigente (PGO de Santa Cruz y de La Laguna, SIPU). El gris es viario; lo que no cubre ningún plan (Anaga, fuera del PGO de Santa Cruz) queda con '+(COB&&$('c3cob').checked?'la cobertura del SIOSE.':'el color del terreno.'):` Suelo entre edificios: calificación del planeamiento vigente, sistematizado en el SIPU (${ESCS?.[ESC3]?.plan||'plan general'}). El gris es suelo urbano sin zona asignada, en la práctica calle; lo que no cubre el plan queda con ${COB&&$('c3cob').checked?'la cobertura del SIOSE (también el suelo rústico)':'el color del terreno'}.`}
 function leyenda3(){const m=$('c3col').value;let h='';$('c3varb').hidden=m!=='var';if(m==='var')vclases();
@@ -990,7 +1060,8 @@ async function escena3(k){const L=$('load3');L.style.display='';
       if(rj.ok&&ri.ok){const m=await rj.json();if(String(m.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('otro origen');
         COB={m,img:await createImageBitmap(await ri.blob())}}}catch(e){COB=null;console.warn('Sin SIOSE:',e.message)}
     ESCC[k]={M3,BLD,TER,MESH,USO,USO3,TEX,COB}}
-  ESC3=k;LIM={i:-1,p:[]};B3k='';SDIA={k:'',v:[],n:0};
+  ESC3=k;LIM={i:-1,p:[]};B3k='';SDIA={k:'',v:[],n:0};LP=null;
+  lidIdx(k).then(()=>{$('c3lidw').hidden=!LID[k]?.idx;if(DK&&ESC3===k)pinta3()});$('c3lidw').hidden=!LID[k]?.idx;
   $('c3amb').options[0].textContent=k==='SC_LL'?'Todo Santa Cruz y La Laguna':'Todo '+escNom(k);
   $('n3cob').textContent=`Escena: ${escNom(k)} (${fmt(BLD.filter(b=>!b.pt).length)} edificios del Catastro). Al elegir una sección de otro municipio se carga el suyo; Santa Cruz y La Laguna van juntos. Luz y sombras del sol de la fecha y hora elegidas.`+(COB?' Fuera de la ciudad, cobertura del SIOSE 2020.':'')
     +(TER?'':' Aquí el suelo es plano (sin relieve).')+(USO?'':' Sin planeamiento entre edificios en este municipio.')
@@ -1015,7 +1086,7 @@ async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3
 function vista(v){const tres=v==='3d';$('v2d').setAttribute('aria-selected',!tres);$('v3d').setAttribute('aria-selected',tres);$('p2d').hidden=tres;$('p3d').hidden=!tres;
   try{history.replaceState(null,'',tres?'#ciudad-3d':location.pathname+location.search)}catch(e){}if(tres){abrir3d();loc3()}}
 $('v2d').addEventListener('click',()=>vista('2d'));$('v3d').addEventListener('click',()=>vista('3d'));
-for(const id of ['c3col','c3mes','c3d','c3h','c3smod','c3uso','c3cob'])$(id).addEventListener('input',pinta3);
+for(const id of ['c3col','c3mes','c3d','c3h','c3smod','c3uso','c3cob','c3lid'])$(id).addEventListener('input',pinta3);
 for(const q of document.querySelectorAll('.q3 button'))q.addEventListener('click',()=>{const[m,d]=q.dataset.q.split('-');$('c3mes').value=m;$('c3d').value=d;pinta3()});
 $('c3amb').addEventListener('input',()=>{pinta3();enfoca3()});
 $('loc3svg').addEventListener('click',e=>{const p=e.target.closest('path');if(p)elige(p.dataset.i)});
