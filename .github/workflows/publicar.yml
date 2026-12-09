@@ -84,5 +84,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+      # El artefacto tarda unos segundos en ser visible para deploy-pages (fallos "No artifacts named github-pages")
+      - name: Esperar a que el artefacto sea visible
+        run: sleep 30
       - id: despliegue
         uses: actions/deploy-pages@v4
