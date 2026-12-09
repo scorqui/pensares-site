@@ -2,7 +2,10 @@
 
 Simulador web que cruza los **peligros** (calor, inundación costera y pluvial, incendio forestal, geotecnia, calidad del aire)
 con la **vulnerabilidad social** de las 599 secciones censales de Tenerife (31 municipios), hoy y en 2049
-según el modelo PGI y las proyecciones climáticas. Incluye una vista 3D con los edificios del Catastro.
+según el modelo PGI y las proyecciones climáticas. La vulnerabilidad se puede medir con el índice compuesto
+PENSARes o con los indicadores socioeconómicos y demográficos que se elijan, uno a uno o combinados, y cada indicador se
+puede explorar por separado (reparto, municipios, secciones extremas, relación con otro indicador, descarga en CSV).
+Incluye una vista 3D con los edificios del Catastro.
 
 **Web:** `https://<usuario>.github.io/<repositorio>/gemelo/` (y, desde la web del proyecto, `pensares.webs.ull.es/gemelo`).
 
