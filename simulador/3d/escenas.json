@@ -560,5 +560,1031 @@
   "plan": "Aprobación Definitiva de Normas Subsidiarias de Vilaflor",
   "siose": true,
   "lidar": true
+ },
+ "35001": {
+  "nombre": "Agaete",
+  "corto": "Agaete",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35001/",
+  "municipios": [
+   "35001"
+  ],
+  "edificios": 1885,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -15.694487,
+   28.091389
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35002": {
+  "nombre": "Agüimes",
+  "corto": "Agüimes",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35002/",
+  "municipios": [
+   "35002"
+  ],
+  "edificios": 8641,
+  "mb": 1.2,
+  "origen_lonlat": [
+   -15.42667,
+   27.882178
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35003": {
+  "nombre": "Antigua",
+  "corto": "Antigua",
+  "isla": "Fuerteventura",
+  "ruta": "3d/35003/",
+  "municipios": [
+   "35003"
+  ],
+  "edificios": 3266,
+  "mb": 0.7,
+  "origen_lonlat": [
+   -13.936985,
+   28.400768
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35004": {
+  "nombre": "Arrecife",
+  "corto": "Arrecife",
+  "isla": "Lanzarote",
+  "ruta": "3d/35004/",
+  "municipios": [
+   "35004"
+  ],
+  "edificios": 10315,
+  "mb": 1.4,
+  "origen_lonlat": [
+   -13.557323,
+   28.968758
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35005": {
+  "nombre": "Artenara",
+  "corto": "Artenara",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35005/",
+  "municipios": [
+   "35005"
+  ],
+  "edificios": 746,
+  "mb": 0.1,
+  "origen_lonlat": [
+   -15.65536,
+   28.024195
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35006": {
+  "nombre": "Arucas",
+  "corto": "Arucas",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35006/",
+  "municipios": [
+   "35006"
+  ],
+  "edificios": 10318,
+  "mb": 1.5,
+  "origen_lonlat": [
+   -15.522286,
+   28.120513
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35007": {
+  "nombre": "Betancuria",
+  "corto": "Betancuria",
+  "isla": "Fuerteventura",
+  "ruta": "3d/35007/",
+  "municipios": [
+   "35007"
+  ],
+  "edificios": 518,
+  "mb": 0.1,
+  "origen_lonlat": [
+   -14.063198,
+   28.432914
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35008": {
+  "nombre": "Firgas",
+  "corto": "Firgas",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35008/",
+  "municipios": [
+   "35008"
+  ],
+  "edificios": 3312,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -15.557116,
+   28.111662
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35009": {
+  "nombre": "Gáldar",
+  "corto": "Gáldar",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35009/",
+  "municipios": [
+   "35009"
+  ],
+  "edificios": 7897,
+  "mb": 1.1,
+  "origen_lonlat": [
+   -15.660619,
+   28.129729
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35010": {
+  "nombre": "Haría",
+  "corto": "Haría",
+  "isla": "Lanzarote",
+  "ruta": "3d/35010/",
+  "municipios": [
+   "35010"
+  ],
+  "edificios": 3529,
+  "mb": 0.6,
+  "origen_lonlat": [
+   -13.473954,
+   29.144943
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35011": {
+  "nombre": "Ingenio",
+  "corto": "Ingenio",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35011/",
+  "municipios": [
+   "35011"
+  ],
+  "edificios": 9383,
+  "mb": 1.4,
+  "origen_lonlat": [
+   -15.425844,
+   27.918202
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35012": {
+  "nombre": "Mogán",
+  "corto": "Mogán",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35012/",
+  "municipios": [
+   "35012"
+  ],
+  "edificios": 3922,
+  "mb": 0.7,
+  "origen_lonlat": [
+   -15.707723,
+   27.810382
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35013": {
+  "nombre": "Moya",
+  "corto": "Moya",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35013/",
+  "municipios": [
+   "35013"
+  ],
+  "edificios": 3979,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -15.584537,
+   28.106524
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35014": {
+  "nombre": "La Oliva",
+  "corto": "La Oliva",
+  "isla": "Fuerteventura",
+  "ruta": "3d/35014/",
+  "municipios": [
+   "35014"
+  ],
+  "edificios": 4840,
+  "mb": 1.0,
+  "origen_lonlat": [
+   -13.913655,
+   28.671148
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35015": {
+  "nombre": "Pájara",
+  "corto": "Pájara",
+  "isla": "Fuerteventura",
+  "ruta": "3d/35015/",
+  "municipios": [
+   "35015"
+  ],
+  "edificios": 2683,
+  "mb": 0.6,
+  "origen_lonlat": [
+   -14.235099,
+   28.175547
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35016": {
+  "nombre": "Las Palmas de Gran Canaria",
+  "corto": "Las Palmas de G. C.",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35016/",
+  "municipios": [
+   "35016"
+  ],
+  "edificios": 41781,
+  "mb": 7.0,
+  "origen_lonlat": [
+   -15.443117,
+   28.103631
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35017": {
+  "nombre": "Puerto del Rosario",
+  "corto": "Puerto del Rosario",
+  "isla": "Fuerteventura",
+  "ruta": "3d/35017/",
+  "municipios": [
+   "35017"
+  ],
+  "edificios": 7835,
+  "mb": 1.3,
+  "origen_lonlat": [
+   -13.893227,
+   28.503775
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35018": {
+  "nombre": "San Bartolomé",
+  "corto": "San Bartolomé",
+  "isla": "Lanzarote",
+  "ruta": "3d/35018/",
+  "municipios": [
+   "35018"
+  ],
+  "edificios": 4261,
+  "mb": 0.8,
+  "origen_lonlat": [
+   -13.607907,
+   28.980215
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35019": {
+  "nombre": "San Bartolomé de Tirajana",
+  "corto": "S. Bartolomé de Tirajana",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35019/",
+  "municipios": [
+   "35019"
+  ],
+  "edificios": 7758,
+  "mb": 1.6,
+  "origen_lonlat": [
+   -15.57618,
+   27.794604
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35020": {
+  "nombre": "La Aldea de San Nicolás",
+  "corto": "La Aldea",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35020/",
+  "municipios": [
+   "35020"
+  ],
+  "edificios": 3827,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -15.784273,
+   27.972425
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35021": {
+  "nombre": "Santa Brígida",
+  "corto": "Santa Brígida",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35021/",
+  "municipios": [
+   "35021"
+  ],
+  "edificios": 5750,
+  "mb": 0.9,
+  "origen_lonlat": [
+   -15.491732,
+   28.035395
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35022": {
+  "nombre": "Santa Lucía de Tirajana",
+  "corto": "Santa Lucía",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35022/",
+  "municipios": [
+   "35022"
+  ],
+  "edificios": 12470,
+  "mb": 1.8,
+  "origen_lonlat": [
+   -15.454345,
+   27.85342
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35023": {
+  "nombre": "Santa María de Guía de Gran Canaria",
+  "corto": "Guía (G. C.)",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35023/",
+  "municipios": [
+   "35023"
+  ],
+  "edificios": 5427,
+  "mb": 0.8,
+  "origen_lonlat": [
+   -15.621254,
+   28.126684
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35024": {
+  "nombre": "Teguise",
+  "corto": "Teguise",
+  "isla": "Lanzarote",
+  "ruta": "3d/35024/",
+  "municipios": [
+   "35024"
+  ],
+  "edificios": 7331,
+  "mb": 1.6,
+  "origen_lonlat": [
+   -13.540359,
+   29.046698
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35025": {
+  "nombre": "Tejeda",
+  "corto": "Tejeda",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35025/",
+  "municipios": [
+   "35025"
+  ],
+  "edificios": 1753,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -15.62584,
+   27.986647
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35026": {
+  "nombre": "Telde",
+  "corto": "Telde",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35026/",
+  "municipios": [
+   "35026"
+  ],
+  "edificios": 18293,
+  "mb": 2.7,
+  "origen_lonlat": [
+   -15.41199,
+   27.995301
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35027": {
+  "nombre": "Teror",
+  "corto": "Teror",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35027/",
+  "municipios": [
+   "35027"
+  ],
+  "edificios": 5802,
+  "mb": 0.8,
+  "origen_lonlat": [
+   -15.542283,
+   28.060723
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35028": {
+  "nombre": "Tías",
+  "corto": "Tías",
+  "isla": "Lanzarote",
+  "ruta": "3d/35028/",
+  "municipios": [
+   "35028"
+  ],
+  "edificios": 5155,
+  "mb": 1.3,
+  "origen_lonlat": [
+   -13.661391,
+   28.94191
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35029": {
+  "nombre": "Tinajo",
+  "corto": "Tinajo",
+  "isla": "Lanzarote",
+  "ruta": "3d/35029/",
+  "municipios": [
+   "35029"
+  ],
+  "edificios": 2682,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -13.673205,
+   29.06479
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35030": {
+  "nombre": "Tuineje",
+  "corto": "Tuineje",
+  "isla": "Fuerteventura",
+  "ruta": "3d/35030/",
+  "municipios": [
+   "35030"
+  ],
+  "edificios": 4850,
+  "mb": 0.8,
+  "origen_lonlat": [
+   -14.050598,
+   28.251302
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35031": {
+  "nombre": "Valsequillo de Gran Canaria",
+  "corto": "Valsequillo",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35031/",
+  "municipios": [
+   "35031"
+  ],
+  "edificios": 4001,
+  "mb": 0.6,
+  "origen_lonlat": [
+   -15.497946,
+   27.990941
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35032": {
+  "nombre": "Valleseco",
+  "corto": "Valleseco",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35032/",
+  "municipios": [
+   "35032"
+  ],
+  "edificios": 2586,
+  "mb": 0.4,
+  "origen_lonlat": [
+   -15.575796,
+   28.051832
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35033": {
+  "nombre": "Vega de San Mateo",
+  "corto": "San Mateo",
+  "isla": "Gran Canaria",
+  "ruta": "3d/35033/",
+  "municipios": [
+   "35033"
+  ],
+  "edificios": 4430,
+  "mb": 0.6,
+  "origen_lonlat": [
+   -15.551749,
+   28.009657
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "35034": {
+  "nombre": "Yaiza",
+  "corto": "Yaiza",
+  "isla": "Lanzarote",
+  "ruta": "3d/35034/",
+  "municipios": [
+   "35034"
+  ],
+  "edificios": 3011,
+  "mb": 0.8,
+  "origen_lonlat": [
+   -13.79861,
+   28.900423
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38002": {
+  "nombre": "Agulo",
+  "corto": "Agulo",
+  "isla": "La Gomera",
+  "ruta": "3d/38002/",
+  "municipios": [
+   "38002"
+  ],
+  "edificios": 1026,
+  "mb": 0.1,
+  "origen_lonlat": [
+   -17.21056,
+   28.181056
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38003": {
+  "nombre": "Alajeró",
+  "corto": "Alajeró",
+  "isla": "La Gomera",
+  "ruta": "3d/38003/",
+  "municipios": [
+   "38003"
+  ],
+  "edificios": 1041,
+  "mb": 0.1,
+  "origen_lonlat": [
+   -17.229792,
+   28.056528
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38007": {
+  "nombre": "Barlovento",
+  "corto": "Barlovento",
+  "isla": "La Palma",
+  "ruta": "3d/38007/",
+  "municipios": [
+   "38007"
+  ],
+  "edificios": 1309,
+  "mb": 0.2,
+  "origen_lonlat": [
+   -17.801821,
+   28.824841
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38008": {
+  "nombre": "Breña Alta",
+  "corto": "Breña Alta",
+  "isla": "La Palma",
+  "ruta": "3d/38008/",
+  "municipios": [
+   "38008"
+  ],
+  "edificios": 2817,
+  "mb": 0.4,
+  "origen_lonlat": [
+   -17.786979,
+   28.65961
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38009": {
+  "nombre": "Breña Baja",
+  "corto": "Breña Baja",
+  "isla": "La Palma",
+  "ruta": "3d/38009/",
+  "municipios": [
+   "38009"
+  ],
+  "edificios": 1812,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -17.772749,
+   28.643494
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38013": {
+  "nombre": "Frontera",
+  "corto": "Frontera",
+  "isla": "El Hierro",
+  "ruta": "3d/38013/",
+  "municipios": [
+   "38013"
+  ],
+  "edificios": 2402,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -18.02215,
+   27.758939
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38014": {
+  "nombre": "Fuencaliente de La Palma",
+  "corto": "Fuencaliente",
+  "isla": "La Palma",
+  "ruta": "3d/38014/",
+  "municipios": [
+   "38014"
+  ],
+  "edificios": 1306,
+  "mb": 0.2,
+  "origen_lonlat": [
+   -17.850733,
+   28.497661
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38016": {
+  "nombre": "Garafía",
+  "corto": "Garafía",
+  "isla": "La Palma",
+  "ruta": "3d/38016/",
+  "municipios": [
+   "38016"
+  ],
+  "edificios": 2022,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -17.924129,
+   28.809198
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38021": {
+  "nombre": "Hermigua",
+  "corto": "Hermigua",
+  "isla": "La Gomera",
+  "ruta": "3d/38021/",
+  "municipios": [
+   "38021"
+  ],
+  "edificios": 1527,
+  "mb": 0.2,
+  "origen_lonlat": [
+   -17.198045,
+   28.159443
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38024": {
+  "nombre": "Los Llanos de Aridane",
+  "corto": "Los Llanos",
+  "isla": "La Palma",
+  "ruta": "3d/38024/",
+  "municipios": [
+   "38024"
+  ],
+  "edificios": 6062,
+  "mb": 0.9,
+  "origen_lonlat": [
+   -17.907722,
+   28.636894
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38027": {
+  "nombre": "El Paso",
+  "corto": "El Paso",
+  "isla": "La Palma",
+  "ruta": "3d/38027/",
+  "municipios": [
+   "38027"
+  ],
+  "edificios": 4137,
+  "mb": 0.7,
+  "origen_lonlat": [
+   -17.881202,
+   28.643562
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38029": {
+  "nombre": "Puntagorda",
+  "corto": "Puntagorda",
+  "isla": "La Palma",
+  "ruta": "3d/38029/",
+  "municipios": [
+   "38029"
+  ],
+  "edificios": 1451,
+  "mb": 0.2,
+  "origen_lonlat": [
+   -17.977424,
+   28.767763
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38030": {
+  "nombre": "Puntallana",
+  "corto": "Puntallana",
+  "isla": "La Palma",
+  "ruta": "3d/38030/",
+  "municipios": [
+   "38030"
+  ],
+  "edificios": 1551,
+  "mb": 0.2,
+  "origen_lonlat": [
+   -17.751763,
+   28.743599
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38033": {
+  "nombre": "San Andrés y Sauces",
+  "corto": "San Andrés y Sauces",
+  "isla": "La Palma",
+  "ruta": "3d/38033/",
+  "municipios": [
+   "38033"
+  ],
+  "edificios": 2163,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -17.771512,
+   28.799258
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38036": {
+  "nombre": "San Sebastián de La Gomera",
+  "corto": "San Sebastián",
+  "isla": "La Gomera",
+  "ruta": "3d/38036/",
+  "municipios": [
+   "38036"
+  ],
+  "edificios": 3000,
+  "mb": 0.4,
+  "origen_lonlat": [
+   -17.139235,
+   28.089348
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38037": {
+  "nombre": "Santa Cruz de La Palma",
+  "corto": "S. C. de La Palma",
+  "isla": "La Palma",
+  "ruta": "3d/38037/",
+  "municipios": [
+   "38037"
+  ],
+  "edificios": 3226,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -17.769034,
+   28.690312
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38045": {
+  "nombre": "Tazacorte",
+  "corto": "Tazacorte",
+  "isla": "La Palma",
+  "ruta": "3d/38045/",
+  "municipios": [
+   "38045"
+  ],
+  "edificios": 1676,
+  "mb": 0.2,
+  "origen_lonlat": [
+   -17.927793,
+   28.631238
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38047": {
+  "nombre": "Tijarafe",
+  "corto": "Tijarafe",
+  "isla": "La Palma",
+  "ruta": "3d/38047/",
+  "municipios": [
+   "38047"
+  ],
+  "edificios": 2238,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -17.951947,
+   28.700702
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38048": {
+  "nombre": "Valverde",
+  "corto": "Valverde",
+  "isla": "El Hierro",
+  "ruta": "3d/38048/",
+  "municipios": [
+   "38048"
+  ],
+  "edificios": 3528,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -17.933308,
+   27.799424
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38049": {
+  "nombre": "Valle Gran Rey",
+  "corto": "Valle Gran Rey",
+  "isla": "La Gomera",
+  "ruta": "3d/38049/",
+  "municipios": [
+   "38049"
+  ],
+  "edificios": 2297,
+  "mb": 0.3,
+  "origen_lonlat": [
+   -17.322485,
+   28.109696
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38050": {
+  "nombre": "Vallehermoso",
+  "corto": "Vallehermoso",
+  "isla": "La Gomera",
+  "ruta": "3d/38050/",
+  "municipios": [
+   "38050"
+  ],
+  "edificios": 3416,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -17.281662,
+   28.148367
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38053": {
+  "nombre": "Villa de Mazo",
+  "corto": "Mazo",
+  "isla": "La Palma",
+  "ruta": "3d/38053/",
+  "municipios": [
+   "38053"
+  ],
+  "edificios": 3269,
+  "mb": 0.5,
+  "origen_lonlat": [
+   -17.780329,
+   28.594561
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
+ },
+ "38901": {
+  "nombre": "El Pinar de El Hierro",
+  "corto": "El Pinar",
+  "isla": "El Hierro",
+  "ruta": "3d/38901/",
+  "municipios": [
+   "38901"
+  ],
+  "edificios": 1233,
+  "mb": 0.2,
+  "origen_lonlat": [
+   -17.980988,
+   27.691305
+  ],
+  "relieve": true,
+  "suelo": false,
+  "siose": true
  }
 }
