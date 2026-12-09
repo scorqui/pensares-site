@@ -13,6 +13,7 @@ Uso:
   python scripts/nombres_secciones.py                                   # solo EIEL + referencias
   python scripts/nombres_secciones.py ".../OSM_Canarias_viario/canary-islands-latest.osm.pbf"   # con barrios OSM
   python scripts/nombres_secciones.py processed/barrios_osm_TF_v1_<fecha>.gpkg   # reutiliza barrios ya extraídos
+  GEMELO_AMBITO=CAN python scripts/nombres_secciones.py <pbf> --solo-barrios     # v22, Mac: solo el gpkg de barrios
 
 Salidas:
   - simulador/nombres.json   {CUSEC: {zona, nucleo, barrio, ref, cerca, lug}}
@@ -162,6 +163,13 @@ def main():
     S, I = d['secciones'], d.get('infra', [])
     G = gpd.read_parquet(R / 'datos/corpus_copias/geom_secciones.parquet')
     G = G[G.CUSEC.isin({s['CUSEC'] for s in S})].to_crs(32628).set_index('CUSEC')
+    if '--solo-barrios' in sys.argv:      # v22 (Mac): solo extrae los barrios de OSM; los nombres se rehacen en la nube
+        P, A = lugares_osm(sys.argv[1], G.union_all().buffer(500))
+        gp = R / f'processed/barrios_osm_{ETQ}_v1_{FECHA}.gpkg'
+        if len(P): P.to_file(gp, layer='puntos')
+        if len(A): A.to_file(gp, layer='areas')
+        print(f'OSM: {len(P)} puntos de barrio y {len(A)} áreas con nombre -> {gp.name}')
+        return
     N = []
     # v21: EIEL de todas las islas (Tenerife 2017; el resto, el año más reciente: descargar_eiel_islas.py)
     zips = {z.stem[-5:]: z for z in sorted(R.glob('datos/EIEL_Canarias_*/raw/EIEL_*.zip'))}
