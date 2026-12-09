@@ -4,9 +4,9 @@
     python scripts/sombra_digital.py avisos       # solo una (censo | renta | avisos)
 
 Fuentes (todas abiertas y sin clave):
-  censo   INE, Censo anual de poblacion, tabla 66795 (provincia 38, por seccion): poblacion de 16+ y relacion con la
+  censo   INE, Censo anual de poblacion, tablas 66795 (provincia 38) y 66779 (provincia 35), por seccion: poblacion de 16+ y relacion con la
           actividad (ocupados, parados, pensionistas, estudiantes, otra inactividad). Anual (dato a 1 de enero).
-  renta   INE, Atlas de distribucion de renta de los hogares (ADRH), tabla 31187 (provincia 38, por seccion): renta
+  renta   INE, Atlas de distribucion de renta de los hogares (ADRH), tablas 31187 (prov. 38) y 31151 (prov. 35): renta
           neta media por persona y por hogar, media y mediana por unidad de consumo. Anual.
   avisos  AEMET, avisos Meteoalerta en formato CAP para Canarias (RSS CAP_AFAC65 + tar.gz con un XML por aviso).
           Cada aviso trae su poligono; se asigna a las secciones cuyo punto interior cae dentro. Diario o mas.
@@ -108,8 +108,23 @@ def ine_tabla(fuente, tabla, nult):
     return json.loads(datos), f, nuevo
 
 
+# v21: una tabla por provincia; solo se piden las de las provincias del ambito (38 Santa Cruz de Tenerife, 35 Las Palmas)
+TABLAS = {"censo": {"38": 66795, "35": 66779}, "renta": {"38": 31187, "35": 31151}}
+
+
+def ine_tablas(fuente, nult):
+    provs = sorted({m[:2] for m in MUNIS})
+    d, fs, nuevo = [], [], False
+    for pr in provs:
+        x, f, n = ine_tabla(fuente, TABLAS[fuente][pr], nult)
+        d += x
+        fs.append(f.name)
+        nuevo = nuevo or n
+    return d, ", ".join(fs), nuevo, " y ".join(str(TABLAS[fuente][p]) for p in provs)
+
+
 def censo(estado):
-    d, f, nuevo = ine_tabla("censo", 66795, 2)
+    d, f, nuevo, tab = ine_tablas("censo", 2)
     filas = []
     pat = re.compile(r"(.+?) sección (\d{5})\. 16 y más años\. (.+?)\. Total\. Total\. Dato base")
     for s in d:
@@ -130,8 +145,8 @@ def censo(estado):
     u = t[t.anyo == ult]
     OUT.mkdir(exist_ok=True)
     u.to_csv(OUT / f"sombra_censo_{ETQ}_{ult}.csv", index=False)
-    print(f"censo: año {ult}, {len(u)} secciones del ámbito; bruto {'nuevo' if nuevo else 'sin cambios'} ({f.name})")
-    estado["fuentes"]["censo"] = {"nombre": "INE, Censo anual de población (tabla 66795)", "periodo": ult,
+    print(f"censo: año {ult}, {len(u)} secciones del ámbito; bruto {'nuevo' if nuevo else 'sin cambios'} ({f})")
+    estado["fuentes"]["censo"] = {"nombre": f"INE, Censo anual de población (tabla {tab})", "periodo": ult,
                                   "consulta": AHORA.isoformat(timespec="minutes"), "cambio": nuevo}
     nuevas = sorted(set(u.CUSEC) - set(secciones().CUSEC))
     if nuevas:   # el INE ha cambiado el seccionado: secciones sin geometria en el gemelo (hay que actualizarla)
@@ -143,7 +158,7 @@ def censo(estado):
 
 
 def renta(estado):
-    d, f, nuevo = ine_tabla("renta", 31187, 2)
+    d, f, nuevo, tab = ine_tablas("renta", 2)
     filas = []
     pat = re.compile(r"(.+?) sección (\d{5})\. Dato base\. (.+?)\.\s*$")
     for s in d:
@@ -162,8 +177,8 @@ def renta(estado):
     ult = int(t.anyo.max())
     u = t[t.anyo == ult]
     u.to_csv(OUT / f"sombra_renta_{ETQ}_{ult}.csv", index=False)
-    print(f"renta: año {ult}, {len(u)} secciones; bruto {'nuevo' if nuevo else 'sin cambios'} ({f.name})")
-    estado["fuentes"]["renta"] = {"nombre": "INE, Atlas de distribución de renta de los hogares (tabla 31187)",
+    print(f"renta: año {ult}, {len(u)} secciones; bruto {'nuevo' if nuevo else 'sin cambios'} ({f})")
+    estado["fuentes"]["renta"] = {"nombre": f"INE, Atlas de distribución de renta de los hogares (tabla {tab})",
                                   "periodo": ult, "consulta": AHORA.isoformat(timespec="minutes"), "cambio": nuevo}
     for r in u.itertuples():
         if not pd.isna(r.renta_mediana_uc):

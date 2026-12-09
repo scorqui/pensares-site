@@ -1,11 +1,11 @@
-# PENSARes · Gemelo digital multivulnerabilidad de Tenerife
+# PENSARes · Gemelo digital multivulnerabilidad de Canarias
 
 Simulador web que cruza los **peligros** (calor, inundación costera y pluvial, incendio forestal, geotecnia, calidad del aire)
-con la **vulnerabilidad social** de las 599 secciones censales de Tenerife (31 municipios), hoy y en 2049
-según el modelo PGI y las proyecciones climáticas. La vulnerabilidad se puede medir con el índice compuesto
+con la **vulnerabilidad social** de las 1.392 secciones censales de Canarias (88 municipios de las siete islas), hoy y
+en 2049 según el modelo PGI de cada isla y las proyecciones climáticas. La vulnerabilidad se puede medir con el índice compuesto
 PENSARes o con los indicadores socioeconómicos y demográficos que se elijan, uno a uno o combinados, y cada indicador se
 puede explorar por separado (reparto, municipios, secciones extremas, relación con otro indicador, descarga en CSV).
-Incluye una vista 3D con los edificios del Catastro.
+Incluye una vista 3D con los edificios del Catastro (por ahora, solo Tenerife).
 
 **Web:** `https://<usuario>.github.io/<repositorio>/gemelo/` (y, desde la web del proyecto, `pensares.webs.ull.es/gemelo`).
 
@@ -14,6 +14,7 @@ Incluye una vista 3D con los edificios del Catastro.
 | Carpeta | Contenido |
 |---|---|
 | `simulador/` | La web del gemelo (HTML + datos JSON). Es lo que se publica en `/gemelo/`. |
+| `scripts/` | `sombra_digital.py` (la sombra) y `ambito.py` (islas y municipios); el resto son los scripts de construcción, como referencia: necesitan los brutos del corpus. |
 | `scripts/sombra_digital.py` | La «sombra digital»: descarga los avisos de AEMET y el censo y la renta del INE y actualiza `simulador/sombra.json`. |
 | `datos/sombra/` | Brutos de cada descarga, con `SHA256SUMS`. Nunca se borran. |
 | `processed/` | Tablas extraídas de la sombra (avisos, censo, renta). |

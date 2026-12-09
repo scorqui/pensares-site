@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gemelo digital multivulnerabilidad de Tenerife · PENSARes</title>
-<meta name="claude:search" content="Simulador interactivo de un gemelo digital de multivulnerabilidad por sección censal para los 31 municipios de Tenerife (toda la isla, el área metropolitana o un municipio). Se elige una política del modelo macroeconómico, el escenario climático y los umbrales de peligro y vulnerabilidad con deslizadores, y un mapa coropleta, cifras de población y una comparación de políticas se recalculan al momento. Una vista 3D muestra los edificios con su altura, coloreados por prioridad, sol o apertura al cielo, con sombras según el día y la hora. Parecido a un panel de escenarios o una mesa de planificación territorial.">
+<title>Gemelo digital multivulnerabilidad de Canarias · PENSARes</title>
+<meta name="claude:search" content="Simulador interactivo de un gemelo digital de multivulnerabilidad por sección censal para los 88 municipios de Canarias (todo el archipiélago, una isla, el área metropolitana de Tenerife o un municipio). Se elige una política del modelo macroeconómico, el escenario climático y los umbrales de peligro y vulnerabilidad con deslizadores, y un mapa coropleta, cifras de población y una comparación de políticas se recalculan al momento. Una vista 3D muestra los edificios con su altura, coloreados por prioridad, sol o apertura al cielo, con sombras según el día y la hora. Parecido a un panel de escenarios o una mesa de planificación territorial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -173,9 +173,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </head>
 <body>
 <div class="band">
-  <p class="eyebrow"><a href="https://pensares.webs.ull.es/" target="_top">PENSARes</a> · Gemelo digital multivulnerabilidad de Tenerife</p>
-  <h1 id="titulo">Gemelo digital de Tenerife: simulación a 2049</h1>
-  <p class="sub" id="lead">599 secciones censales de Tenerife, cruzando peligros y vulnerabilidad: el índice PENSARes v12 (criterio socioeconómico recalculado con la renta y el censo de 2024) o los indicadores que elijas, uno a uno o combinados. <b>Hoy</b> usa el censo y los avisos de AEMET en vigor; <b>2049</b> usa el modelo PGI y las proyecciones climáticas. Elige un escenario guiado o ajusta los controles, y compáralo con otro.</p>
+  <p class="eyebrow"><a href="https://pensares.webs.ull.es/" target="_top">PENSARes</a> · Gemelo digital multivulnerabilidad de Canarias</p>
+  <h1 id="titulo">Gemelo digital de Canarias: simulación a 2049</h1>
+  <p class="sub" id="lead">1.392 secciones censales de Canarias, cruzando peligros y vulnerabilidad: el índice PENSARes v12 (criterio socioeconómico recalculado con la renta y el censo de 2024) o los indicadores que elijas, uno a uno o combinados. <b>Hoy</b> usa el censo y los avisos de AEMET en vigor; <b>2049</b> usa el modelo PGI y las proyecciones climáticas. Elige un escenario guiado o ajusta los controles, y compáralo con otro.</p>
   <div id="load">Cargando datos de las secciones…</div>
   <div class="wrap" id="app" hidden>
     <form class="ctl" id="f" autocomplete="off">
@@ -183,14 +183,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <label for="amb">Ámbito</label>
         <select id="amb"></select>
         <label for="vref">Umbral de vulnerabilidad calculado sobre</label>
-        <select id="vref"><option value="isla" selected>Toda Tenerife</option><option value="amb">Solo el ámbito elegido</option></select>
+        <select id="vref"><option value="isla" selected>Cada isla</option><option value="can">Toda Canarias</option><option value="amb">Solo el ámbito elegido</option></select>
         <p class="note" id="ambnota"></p>
       </fieldset>
       <fieldset id="fsvul"><legend>Cómo se mide la vulnerabilidad</legend>
         <label for="vmed">Medir la vulnerabilidad con</label>
         <select id="vmed"><option value="comp" selected>Índice compuesto PENSARes (6 criterios)</option><option value="ind">Un solo indicador</option><option value="mix">Varios indicadores combinados</option></select>
         <div id="vindb" hidden><label for="vind">Indicador</label><select id="vind"></select></div>
-        <div id="vmixb" hidden><p class="note" style="margin-top:8px">Marca los indicadores que quieres combinar. Cada uno se pasa a su percentil en Tenerife, en el sentido en que es desfavorable, y se hace la media.</p><div class="vmix" id="vmix"></div></div>
+        <div id="vmixb" hidden><p class="note" style="margin-top:8px">Marca los indicadores que quieres combinar. Cada uno se pasa a su percentil en su isla (en Canarias, si el umbral es de toda Canarias), en el sentido en que es desfavorable, y se hace la media.</p><div class="vmix" id="vmix"></div></div>
         <div class="row"><label for="pct">Vulnerabilidad alta: percentil del año base</label><output id="o_pct"></output></div><input type="range" id="pct" min="50" max="95" step="1" value="75">
         <p class="note" id="vmednota"></p>
       </fieldset>
@@ -202,7 +202,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <select id="foco"></select>
         <p class="note" id="foconota"></p>
       </fieldset>
-      <fieldset id="fspgi"><legend>Escenario PGI (Tenerife)</legend>
+      <fieldset id="fspgi"><legend>Escenario PGI (cada isla)</legend>
         <label for="pol">Política</label>
         <select id="pol"></select>
         <label for="modo">Islas</label>
@@ -252,14 +252,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="row"><label for="alfa">Peso de la tendencia local 2021–24 (α)</label><output id="o_alfa"></output></div><input type="range" id="alfa" min="0" max="1" step="0.05" value="0.5">
         <div class="row"><label for="eps">Elasticidad pobreza → criterio socioeconómico (ε)</label><output id="o_eps"></output></div><input type="range" id="eps" min="0" max="2" step="0.1" value="1">
         <div class="row"><label for="pb">Pobreza del año base (%)</label><output id="o_pb"></output></div><input type="range" id="pb" min="20" max="35" step="0.1" value="29.9">
-        <p class="note">29,9 % es Canarias en el año base del PGI; el de Tenerife no está publicado.</p>
+        <p class="note">29,9 % es Canarias en el año base del PGI; el de cada isla no está publicado. La pobreza de 2049 es la de cada isla en el PGI.</p>
       </fieldset>
       <fieldset><legend>Incertidumbre</legend>
         <label for="unc">Cuánto se mueven los umbrales</label>
         <select id="unc"><option value="0">Nada (un solo cálculo)</option><option value="0.1">Poco: ± 10 % del recorrido</option><option value="0.2" selected>Medio: ± 20 % del recorrido</option><option value="0.35">Mucho: ± 35 % del recorrido</option></select>
         <p class="note">Se repite el cálculo 200 veces moviendo a la vez, al azar, cada umbral y parámetro del puente alrededor del valor elegido. Así se ve qué parte del resultado es firme y qué parte depende de dónde se ponga el corte.</p>
         <label class="chk"><input type="checkbox" id="uncd">Incluir también la incertidumbre de los datos</label>
-        <p class="note">En cada repetición se mueve además el dato de cada sección: el criterio socioeconómico, tanto como cambió de verdad de 2023 a 2024 en las secciones de Tenerife (desviación medida en los datos); los otros criterios de vulnerabilidad ± 5 %; y los peligros cartografiados (ZARI, FWI, PIMA, ARPSI, geotecnia, RIESGOMAP) ± 15 %, por la escala y la fecha de cada cartografía. El calor en la vivienda no se mueve. Los ± 5 % y ± 15 % son hipótesis de trabajo.</p>
+        <p class="note">En cada repetición se mueve además el dato de cada sección: el criterio socioeconómico, tanto como cambió de verdad de 2023 a 2024 en las secciones de su isla (desviación medida en los datos); los otros criterios de vulnerabilidad ± 5 %; y los peligros cartografiados (ZARI, FWI, PIMA, ARPSI, geotecnia, RIESGOMAP) ± 15 %, por la escala y la fecha de cada cartografía. El calor en la vivienda no se mueve. Los ± 5 % y ± 15 % son hipótesis de trabajo.</p>
       </fieldset>
       <fieldset id="fsinf"><legend>Infraestructuras críticas (OSM)</legend>
         <label class="chk"><input type="checkbox" id="inf" checked>Mostrar en el mapa</label>
@@ -289,7 +289,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
             <div><label class="chk"><input type="checkbox" id="c3cob" checked>Cobertura del suelo fuera de la ciudad (SIOSE 2020)</label></div>
             <div><label for="c3smod">Sombras</label><select id="c3smod"><option value="inst">En un instante</option><option value="dia">Acumuladas en el día (más oscuro, más horas de sombra)</option><option value="no">Sin sombras</option></select><button type="button" id="c3play">▶ Animar el día</button></div>
           </div>
-          <p class="n3" id="n3cob">La ciudad 3D tiene los edificios de los 31 municipios de Tenerife (Catastro). Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
+          <p class="n3" id="n3cob">La ciudad 3D tiene, por ahora, los edificios de los 31 municipios de Tenerife (Catastro); las otras islas llegarán. Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
           <p class="n3" id="n3"></p>
         </div>
       </div>
@@ -330,7 +330,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
-let MUN={'38038':'Santa Cruz','38023':'La Laguna'},IN=[],BASEA=[],AMB='TF';
+let MUN={'38038':'Santa Cruz','38023':'La Laguna'},IN=[],BASEA=[],AMB='CAN',ISN=['Tenerife'],ISL=[];
+// v21: islas (código del ámbito -> nombre)
+const IC={TF:'Tenerife',GC:'Gran Canaria',LZ:'Lanzarote',FV:'Fuerteventura',LP:'La Palma',LG:'La Gomera',EH:'El Hierro'},ICR=Object.fromEntries(Object.entries(IC).map(([k,v])=>[v,k]));
 const Q=[{k:'1',t:'Muy alta: vulnerable y con peligro',c:'var(--q1)'},{k:'2',t:'Alta: vulnerable',c:'var(--q2)'},{k:'3',t:'Media: con peligro',c:'var(--q3)'},{k:'4',t:'Baja',c:'var(--q4)'}];
 const HZ={aviso:'Aviso AEMET en vigor',calor:'Calor en la vivienda',zari:'ZARI',fwi:'Incendio (FWI)',costa:'Costa PIMA',arpsi:'ARPSI',geo:'Geotecnia T3',aire:'Calidad del aire (EEA)',rm:'RIESGOMAP'};
 const AEN={no2:'NO₂',pm10:'PM10',pm25:'PM2,5',o3:'O₃'},aeq=q=>{const[c,u]=String(q.aec||'no2:20').split(':');return{c,u:+u}};
@@ -345,8 +347,8 @@ const FOCOD={todos:'Cuenta cualquier peligro del gemelo.',aire:'La calidad del a
 // escenarios guiados: solo cambian lo que se indica; el resto queda en los valores por defecto
 const ESC=[
  {id:'hoy',c:'hoy',t:'Hoy',d:'Censo más reciente, clima histórico y avisos de AEMET en vigor. Es el punto de partida.',p:{hor:'hoy'}},
- {id:'tend',c:'fut',t:'2049 tendencial, emisiones altas',d:'Tenerife sigue como hasta ahora (más población, pobreza del 24 %) con clima SSP5-8.5 y mar extremo en 2050.',p:{hor:'fut'}},
- {id:'verde',c:'fut',t:'2049 transición verde, emisiones bajas',d:'Política «Finanzas locales con REF Verde» del PGI (pobreza del 13 %) con clima SSP1-2.6 y mar medio en 2050.',p:{hor:'fut',pol:'Finanzas locales con REF Verde',clima:'12M',costa:'M09',fwi:'2030_2059_rcp45'}},
+ {id:'tend',c:'fut',t:'2049 tendencial, emisiones altas',d:'Cada isla sigue como hasta ahora según el PGI (más población; pobreza del 24 % al 29 %, según la isla) con clima SSP5-8.5 y mar extremo en 2050.',p:{hor:'fut'}},
+ {id:'verde',c:'fut',t:'2049 transición verde, emisiones bajas',d:'Política «Finanzas locales con REF Verde» del PGI (pobreza del 10 % al 19 %, según la isla) con clima SSP1-2.6 y mar medio en 2050.',p:{hor:'fut',pol:'Finanzas locales con REF Verde',clima:'12M',costa:'M09',fwi:'2030_2059_rcp45'}},
  {id:'calor',c:'fut',t:'Calor en casa, 2049',d:'Solo calor en la vivienda: fachadas con 4 h o más de sol de tarde o calles cerradas, con el clima extremo.',p:{hor:'fut',foco:'calor',clima:'58E',calsvf:true}},
  {id:'mar',c:'fut',t:'Mar y lluvias, 2100 extremo',d:'Solo agua: inundación costera PIMA con la subida extrema del mar en 2100 y zonas ARPSI.',p:{hor:'fut',foco:'agua',costa:'M24'}},
  {id:'fuego',c:'fut',t:'Incendio forestal, fin de siglo',d:'Solo fuego: zonas ZARI y FWI 2070–2099 con emisiones altas, en la interfaz urbano-forestal.',p:{hor:'fut',foco:'fuego'}}];
@@ -377,7 +379,9 @@ function sombra(sb){SB=sb;const F=sb.fuentes||{},av=(sb.avisos||[]).map(a=>({...
   $('sombra').hidden=false;$('avinota').textContent=av.length?`Ahora: ${av.length} aviso(s), ${new Set([...AVI,...AVIA]).size} secciones${AVIA.size?` (polvo en suspensión: ${AVIA.size})`:''}.`:'Ahora no hay avisos en el ámbito; la casilla no cambia nada.'}
 const pctl=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p/100,l=Math.floor(i);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(i-l)};
 function par(){const o={};for(const id of ['hor','foco','pol','modo','clima','costa','fwi','vref','anyos',...RNG])o[id]=$(id).value;o.uncd=$('uncd').checked;o.aes=$('aes').checked;o.aec=$('aec').value;o.vmed=$('vmed').value;o.vind=$('vind').value;o.vmix=[...document.querySelectorAll('#vmix input:checked')].map(x=>x.value).join(',');o.comb=$('comb').checked;o.rm=$('rm').checked;o.cal=$('cal').checked;o.avi=$('avi').checked;o.avpo=$('avpo').checked;o.calsvf=$('calsvf').checked;o.inf=$('inf').checked;o.cats=Object.keys(CAT).filter(k=>$('c_'+k)?.checked);for(const k of RNG)o[k]=+o[k];return o}
-function pgiRow(o){if(o.pol==='base')return{poblacion:0,pobreza:o.pb,paro:null};return P.find(r=>r.politica===o.pol&&r.modo===o.modo)}
+function pgiRow(o,n='Tenerife'){if(o.pol==='base')return{poblacion:0,pobreza:o.pb,paro:null};return P.find(r=>r.politica===o.pol&&r.modo===o.modo&&(r.isla||'Tenerife')===n)}
+const ISA=()=>ISN.filter(n=>S.some((s,i)=>IN[i]&&ISL[i]===n));
+function pgiTxt(o){if(o.pol==='base')return'Sin proyección: población 2024 y pobreza del año base.';const f=x=>x.toFixed(1).replace('.',','),sg=x=>(x>0?'+':'')+f(x),is=ISA();if(is.length===1){const p=pgiRow(o,is[0]);return`${is[0]} 2019→2049: población ${sg(p.poblacion)} %, pobreza ${f(p.pobreza)} %, paro ${f(p.paro)} %.`}return'2019→2049, población y pobreza: '+is.map(n=>{const p=pgiRow(o,n);return`${n} ${sg(p.poblacion)} % y ${f(p.pobreza)} %`}).join(' · ')+'.'}
 // "hoy" y "2049" no se mezclan: hoy no hay proyecciones; en 2049 no cuentan los avisos de hoy
 function eff(o){return o.hor==='hoy'?{...o,pol:'base',clima:'HIS',fwi:'1980_2009',costa:null}:{...o,avi:false}}
 // año de los datos socioeconómicos: 2024 recalculado (vulnerabilidad_2024.py) o 2023 de la v12
@@ -385,33 +389,42 @@ const A23=q=>q.anyos==='2023',SOC=(s,q)=>A23(q)?s['crit_socioeconómico']:(s['cr
 let BY=null;function setBase(a){BY=a||'2024';base=S.map(s=>CMP(s,BY));BASEA=IN?S.filter((s,i)=>IN[i]).map(s=>CMP(s,BY)):[]}
 // ruido de los datos para la incertidumbre: z = [socio, otros 5 criterios, peligros] por sección
 const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
-let SDSOC=null;function sdSoc(){if(SDSOC==null){const d=S.map(s=>s['crit_socioeconómico_24']-s['crit_socioeconómico']).filter(x=>!isNaN(x)),m=d.reduce((a,b)=>a+b,0)/d.length;SDSOC=Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/(d.length-1))}return SDSOC}
-function ruido(r){const sd=sdSoc();return S.map(()=>{const v=[sd*gauss(r)];for(let j=0;j<5;j++)v.push(1+.05*(2*r()-1));v.push(1+.15*(2*r()-1));return v})}
+let SDSOC=null;function sdSoc(){if(SDSOC==null){SDSOC={};for(const n of ISN){const d=S.filter((s,i)=>ISL[i]===n).map(s=>s['crit_socioeconómico_24']-s['crit_socioeconómico']).filter(x=>!isNaN(x)),m=d.reduce((a,b)=>a+b,0)/d.length;SDSOC[n]=d.length>1?Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/(d.length-1)):0}}return SDSOC}
+function ruido(r){const sd=sdSoc();return S.map((s,i)=>{const v=[sd[ISL[i]]*gauss(r)];for(let j=0;j<5;j++)v.push(1+.05*(2*r()-1));v.push(1+.15*(2*r()-1));return v})}
 // ---------- vulnerabilidad medida con indicadores sueltos (v19) ----------
-// Cada indicador se pasa a su percentil (rango medio) entre las secciones de Tenerife con dato, orientado para que
+// Cada indicador se pasa a su percentil (rango medio) entre las secciones de su isla con dato (v21; o de toda Canarias
+// si el umbral es de Canarias), orientado para que
 // 1 sea lo más desfavorable; con varios, se promedian (hace falta dato en al menos la mitad). El umbral es el mismo
-// percentil del deslizador, sobre Tenerife o sobre el ámbito.
+// percentil del deslizador, en cada isla, en Canarias o en el ámbito.
 const VMIXD=['renta_mediana_uc_24','pct_65_24','pct_hogares_unipersonales_24','tasa_paro_24','pct_primaria_24'];
 const vById=id=>VS.find(v=>v.id===id),VUSA=()=>VS.filter(v=>v.dir!==0&&v.g!=='Criterios de vulnerabilidad (0 a 1)');
 const RKC=new Map(),VSC=new Map();
-function rango(v){if(RKC.has(v.id))return RKC.get(v.id);const xs=S.map(s=>vval(v,s)),ok=xs.filter(x=>x!=null).sort((a,b)=>a-b),n=ok.length;
-  const r=xs.map(x=>{if(x==null)return null;let lo=0,hi=n;while(lo<hi){const m=(lo+hi)>>1;if(ok[m]<x)lo=m+1;else hi=m}let e=lo;while(e<n&&ok[e]===x)e++;const p=(lo+e)/2/n;return v.dir===-1?1-p:p});
-  RKC.set(v.id,r);return r}
+const RKM=q=>q&&q.vref==='can'?'can':'isla';
+function rango(v,q){const md=RKM(q),k=v.id+'|'+md;if(RKC.has(k))return RKC.get(k);const xs=S.map(s=>vval(v,s)),r=xs.map(()=>null),ix=S.map((s,i)=>i);
+  for(const g of md==='can'?[ix]:ISN.map(n=>ix.filter(i=>ISL[i]===n))){const ok=g.map(i=>xs[i]).filter(x=>x!=null).sort((a,b)=>a-b),n=ok.length;
+    for(const i of g){const x=xs[i];if(x==null)continue;let lo=0,hi=n;while(lo<hi){const m=(lo+hi)>>1;if(ok[m]<x)lo=m+1;else hi=m}let e=lo;while(e<n&&ok[e]===x)e++;const p=(lo+e)/2/n;r[i]=v.dir===-1?1-p:p}}
+  RKC.set(k,r);return r}
 function vids(q){return q.vmed==='ind'?[q.vind]:q.vmed==='mix'?String(q.vmix||'').split(',').filter(Boolean):[]}
 function vscore(q){if(!q.vmed||q.vmed==='comp')return null;const vs=vids(q).map(vById).filter(Boolean);if(!vs.length)return null;
-  const k=vs.map(v=>v.id).join(',');if(VSC.has(k))return VSC.get(k);const R=vs.map(rango);
+  const k=vs.map(v=>v.id).join(',')+'|'+RKM(q);if(VSC.has(k))return VSC.get(k);const R=vs.map(v=>rango(v,q));
   const out=S.map((s,i)=>{const a=R.map(r=>r[i]).filter(x=>x!=null);return a.length&&2*a.length>=vs.length?a.reduce((x,y)=>x+y,0)/a.length:null});VSC.set(k,out);return out}
-function umbral(q){const sc=vscore(q);return sc?pctl(sc.filter((x,i)=>x!=null&&(q.vref!=='amb'||IN[i])),q.pct):pctl(q.vref==='amb'?BASEA:base,q.pct)}
+// v21: el umbral es un valor por sección: el de su isla (por defecto), el de toda Canarias o el del ámbito
+function umbral(q){const v=vscore(q)||base,ok=(x,i,f)=>x!=null&&f(i);
+  if(q.vref==='amb'||q.vref==='can'){const t=pctl(v.filter((x,i)=>ok(x,i,j=>q.vref!=='amb'||IN[j])),q.pct);return S.map(()=>t)}
+  const T={};for(const n of ISN){const a=v.filter((x,i)=>ok(x,i,j=>ISL[j]===n));T[n]=a.length?pctl(a,q.pct):Infinity}return S.map((s,i)=>T[ISL[i]])}
+const UMN=(q,i)=>q.vref==='amb'?ambNom():q.vref==='can'?'toda Canarias':ISL[i]||'su isla',RKN=(q,i)=>q.vref==='can'?'Canarias':ISL[i]||'su isla';
 function vmedNom(q){const vs=vids(q).map(vById).filter(Boolean);return !vs.length||q.vmed==='comp'?'el índice compuesto PENSARes':vs.length===1?vs[0].t.toLowerCase():`${vs.length} indicadores combinados`}
 const VTX=(c,q)=>c==null?'s. d.':q&&q.vmed&&q.vmed!=='comp'?String(Math.round(100*c)):c.toFixed(3).replace('.',',');
 function sim(o,pol,Z){
-  const q=eff(pol?{...o,pol}:o),p=pgiRow(q),g=p.poblacion/100,FL=FOCO[q.foco]?.[1];if((q.anyos||'2024')!==BY)setBase(q.anyos);
-  const r_amb=S.reduce((a,s)=>a+s.pob16_2024,0)/S.reduce((a,s)=>a+(s.pob16_2021||s.pob16_2024),0);
-  let pob=S.map(s=>{const r=s.pob16_2021?s.pob16_2024/s.pob16_2021:1;const rel=Math.min(2,Math.max(.5,(r/r_amb)**(q.alfa*25/3)));return s.pob16_2024*(1+g)*(q.pol==='base'?1:rel)});
-  const tot=S.reduce((a,s)=>a+s.pob16_2024,0)*(1+g),sum=pob.reduce((a,b)=>a+b,0);pob=pob.map(v=>v*tot/sum);
-  const f=(p.pobreza/q.pb)**q.eps,um=umbral(q),SC=vscore(q);
+  const q=eff(pol?{...o,pol}:o),FL=FOCO[q.foco]?.[1];if((q.anyos||'2024')!==BY)setBase(q.anyos);
+  // v21: cada isla con su PGI (crecimiento, reparto entre sus secciones según la tendencia relativa a la isla, y pobreza)
+  const GI={};for(const n of ISN){const p=pgiRow(q,n)||pgiRow(q);GI[n]={g:p.poblacion/100,f:(p.pobreza/q.pb)**q.eps,a:0,b:0,t:0}}
+  S.forEach((s,i)=>{const G=GI[ISL[i]];G.a+=s.pob16_2024;G.b+=s.pob16_2021||s.pob16_2024});
+  let pob=S.map((s,i)=>{const G=GI[ISL[i]],r=s.pob16_2021?s.pob16_2024/s.pob16_2021:1;const rel=Math.min(2,Math.max(.5,(r/(G.a/G.b))**(q.alfa*25/3)));return s.pob16_2024*(1+G.g)*(q.pol==='base'?1:rel)});
+  pob.forEach((v,i)=>GI[ISL[i]].t+=v);for(const G of Object.values(GI))G.T=G.a*(1+G.g);pob=pob.map((v,i)=>{const G=GI[ISL[i]];return v*G.T/G.t});
+  const UM=umbral(q),SC=vscore(q);
   return S.map((s,i)=>{const z=Z?Z[i]:null,hz=z?z[6]:1;
-    const cs=[Math.min(1,Math.max(0,SOC(s,q)+(z?z[0]:0))*f),s.crit_riesgos,s['crit_edificación'],s['crit_demográfico'],s.crit_accesibilidad,s['crit_climático_'+q.clima]];
+    const cs=[Math.min(1,Math.max(0,SOC(s,q)+(z?z[0]:0))*GI[ISL[i]].f),s.crit_riesgos,s['crit_edificación'],s['crit_demográfico'],s.crit_accesibilidad,s['crit_climático_'+q.clima]];
     if(z)for(let j=1;j<6;j++)cs[j]=Math.min(1,cs[j]*z[j]);
     const comp=SC?(SC[i]==null?null:Math.min(1,SC[i]*(z?z[1]:1))):Math.exp(cs.reduce((a,c)=>a+Math.log(Math.max(c,1e-6)),0)/6);
     const h=[];
@@ -425,7 +438,7 @@ function sim(o,pol,Z){
     if(q.rm&&['VOL','SIS','LAD','IF','INUF','INUC'].some(k=>hz*(s['rm_RT_'+k+'_pct_alto']??0)>q.rmu))h.push('rm');
     if(q.aes){const{c,u}=aeq(q),v=s['aire_'+c],d=s['aire_'+c+'_km'];if(v!=null&&d!=null&&d<=q.aed&&hz*v>u)h.push('aire')}
     if(FL){const hh=h.filter(k=>k==='aviso'?[...(AVIP.get(s.CUSEC)||[])].some(t=>FL.includes(t)&&(t!=='aire'||q.avpo!==false)):FL.includes(k));h.length=0;h.push(...hh)}
-    const V=comp!=null&&comp>=um,Pz=h.length>=(FL?Math.min(q.nmin,FL.length):q.nmin);
+    const V=comp!=null&&comp>=UM[i],Pz=h.length>=(FL?Math.min(q.nmin,FL.length):q.nmin);
     return{s,i,pob:pob[i],comp,cs,h,V,Pz,q:V&&Pz?'1':V?'2':Pz?'3':'4'};
   });
 }
@@ -436,7 +449,7 @@ function draw(){
   const ox=(W-(geo.x1-geo.x0)*k)/2,oy=(H-(geo.y1-geo.y0)*k)/2;
   const X=x=>((x-geo.x0)*k+ox).toFixed(1),Y=y=>((geo.y1-y)*k+oy).toFixed(1);
   svg.innerHTML='<defs><pattern id="sd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e4e7eb"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a94a3" stroke-width="1.5"/></pattern></defs>'+S.map((s,i)=>!IN[i]?'':`<path data-i="${i}" d="${s.anillos.map(r=>'M'+r.map(([x,y])=>X(x)+','+Y(y)).join('L')+'Z').join('')}"/>`).join('')
-    +'<g id="pts">'+I.map((p,j)=>!IN[p[5]]?'':`<circle data-j="${j}" cx="${X(p[0])}" cy="${Y(p[1])}" r="${W<500?3:4}" fill="${CAT[p[2]][1]}"/>`).join('')+'</g>';
+    +'<g id="pts">'+I.map((p,j)=>!IN[p[5]]?'':`<circle data-j="${j}" cx="${X(p[0])}" cy="${Y(p[1])}" r="${AMB==='CAN'?1.5:W<500?3:4}" fill="${CAT[p[2]][1]}"/>`).join('')+'</g>';
   paint();pts();
 }
 function pts(){const o=par(),c=new Set(o.cats);for(const e of document.querySelectorAll('#pts circle'))e.style.display=o.inf&&c.has(I[e.dataset.j][2])?'':'none'}
@@ -488,7 +501,7 @@ function upd(){
   const hoy=o.hor==='hoy',FL=FOCO[o.foco]?.[1];
   for(const b of document.querySelectorAll('[data-hor]'))b.setAttribute('aria-pressed',b.dataset.hor===o.hor);
   $('fspgi').hidden=hoy;$('futsel').hidden=hoy;$('hoysel').hidden=!hoy;$('avibox').hidden=!hoy;
-  $('hornota').textContent=hoy?`Población del censo ${ANYO_BASE} y pobreza del año base, sin proyecciones. Los avisos de AEMET en vigor cuentan como peligro.`:'Población y pobreza de Tenerife en 2049 según el modelo PGI, con el clima y el nivel del mar que elijas. Los avisos de hoy no cuentan.';
+  $('hornota').textContent=hoy?`Población del censo ${ANYO_BASE} y pobreza del año base, sin proyecciones. Los avisos de AEMET en vigor cuentan como peligro.`:'Población y pobreza de cada isla en 2049 según el modelo PGI, con el clima y el nivel del mar que elijas. Los avisos de hoy no cuentan.';
   $('foconota').textContent=FOCOD[o.foco]+(FL&&o.nmin>FL.length?` Con este tema basta${FL.length>1?'n':''} ${FL.length} peligro${FL.length>1?'s':''} para «con peligro».`:'');
   const cus=o.vmed!=='comp';$('vindb').hidden=o.vmed!=='ind';$('vmixb').hidden=o.vmed!=='mix';$('eps').disabled=cus;$('pb').disabled=cus;
   $('vmednota').textContent=cus?`${o.vmed==='mix'?`${vids(o).length} indicador${vids(o).length===1?'':'es'} marcados. `:''}Es vulnerable la sección cuya puntuación alcanza el percentil elegido.${o.hor!=='hoy'?' En 2049 los indicadores se mantienen en su último valor (el PGI no los proyecta por sección); cambian la población y los peligros.':''} Para el año de los datos, elige indicadores de 2024 o de 2023.`
@@ -497,8 +510,7 @@ function upd(){
   {const{c,u}=aeq(o),n=S.filter((s,i)=>IN[i]&&s['aire_'+c]!=null&&s['aire_'+c+'_km']<=o.aed&&s['aire_'+c]>u).length,lej=S.filter((s,i)=>IN[i]&&s['aire_'+c+'_km']>o.aed).length;
    $('aenota').textContent=`${o.aes?'Cuenta':'Contaría'} como peligro en ${n} secciones de ${ambNom()}: su estación más cercana supera ${u} µg/m³ de ${AEN[c]} (media 2019–2023) y está a ${String(o.aed).replace('.',',')} km o menos. ${lej} secciones tienen la estación más lejos y no cuentan. Es la estación más cercana, no un mapa interpolado.`}
   $('modo').disabled=o.pol==='base';$('rmu').disabled=!o.rm;for(const k of ['calsol','calsvf','calpct'])$(k).disabled=!o.cal;$('calsvfu').disabled=!o.cal||!o.calsvf;
-  const p=pgiRow(o);
-  $('pgiv').textContent=hoy?'':o.pol==='base'?'Sin proyección: población 2024 y pobreza del año base.':`Tenerife 2019→2049: población ${p.poblacion>0?'+':''}${p.poblacion.toFixed(1).replace('.',',')} %, pobreza ${p.pobreza.toFixed(1).replace('.',',')} %, paro ${p.paro.toFixed(1).replace('.',',')} %.`;
+  $('pgiv').textContent=hoy?'':pgiTxt(o);
   res=sim(o);resA=sim(refO());paint();pts();
   const rv=res.filter(r=>IN[r.i]),rvA=resA.filter(r=>IN[r.i]);
   const tot=rv.reduce((a,r)=>a+r.pob,0),cnt=k=>rv.filter(r=>r.q===k),pq=k=>cnt(k).reduce((a,r)=>a+r.pob,0);
@@ -566,17 +578,17 @@ const F1=(v,d=1)=>v==null||isNaN(v)?'s. d.':(+v).toFixed(d).replace('.',','),PC=
 const lab=k=>document.querySelector(`label[for="${k}"]`)?.textContent||k;
 let MC=null,tInc=0,FI=-1,NOM={};
 const sinAc=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function ambNom(){return AMB==='TF'?'Tenerife':AMB==='SC_LL'?'Santa Cruz y La Laguna':MUN[AMB]||AMB}
-const cobN=k=>{const c=D?.cobertura?.[k]||['38038','38023'];return c.map(x=>MUN[x]).join(' y ')};
+function ambNom(){return AMB==='CAN'?'Canarias':IC[AMB]?IC[AMB]:AMB==='SC_LL'?'Santa Cruz y La Laguna':MUN[AMB]||AMB}
+const cobN=k=>{const c=D?.cobertura?.[k]||['38038','38023'],tf=D?.islas?.Tenerife;return tf&&tf.every(x=>c.includes(x))&&c.every(x=>tf.includes(x))?'Tenerife':c.map(x=>MUN[x]).join(' y ')};
 // ámbito: qué secciones se ven y cuentan (el cálculo es siempre de toda la isla; el ámbito filtra)
-function setAmb(){AMB=$('amb').value||'TF';const cs=AMB==='TF'?null:AMB==='SC_LL'?['38038','38023']:[AMB];
+function setAmb(){AMB=$('amb').value||'CAN';const cs=AMB==='CAN'?null:IC[AMB]?(D?.islas?.[IC[AMB]]||null):AMB==='SC_LL'?['38038','38023']:[AMB];
   IN=S.map(s=>!cs||cs.includes(s.CUSEC.slice(0,5)));const ss=S.filter((s,i)=>IN[i]);BASEA=ss.map(s=>CMP(s,BY||'2024'));
   const xs=ss.flatMap(s=>s.anillos.flat().map(p=>p[0])),ys=ss.flatMap(s=>s.anillos.flat().map(p=>p[1]));
   geo={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};LOCD=null;
   const nm=[...new Set(ss.map(s=>s.CUSEC.slice(0,5)))],cob=D?.cobertura?.calor||['38038','38023'],sin=nm.filter(c=>!cob.includes(c)).length;
   $('lead').innerHTML=`${fmt(ss.length)} secciones censales de ${esc(ambNom())}${nm.length>1?` (${nm.length} municipios)`:''}, cruzando peligros y vulnerabilidad: el índice PENSARes v12 (criterio socioeconómico recalculado con la renta y el censo de 2024) o los indicadores que elijas, uno a uno o combinados. <b>Hoy</b> usa el censo y los avisos de AEMET en vigor; <b>2049</b> usa el modelo PGI y las proyecciones climáticas. Elige un escenario guiado o ajusta los controles, y compáralo con otro.`;
   $('ambnota').textContent=(sin?(sin===nm.length?`En ${ambNom()} aún no hay calor en la vivienda ni infraestructuras; cuentan los demás peligros. `:`Calor en la vivienda e infraestructuras: por ahora solo en ${cobN('calor')}. `):'')
-    +'Umbral sobre Tenerife: el mismo corte en cada municipio. Sobre el ámbito: lo más vulnerable dentro de él.';
+    +'Umbral de cada isla: cada sección se compara con las de su isla. De toda Canarias: un mismo corte para el archipiélago. Del ámbito: lo más vulnerable dentro de él.';
   if(FI>=0&&!IN[FI])FI=-1;
   try{localStorage.setItem('gemeloSCLL_amb',AMB)}catch(e){}}
 function nombre(i){const s=S[i],n=NOM[s?.CUSEC];if(!n)return MUN[s.CUSEC.slice(0,5)];return n.zona+(n.ref?` · ${n.cerca?'cerca de ':''}${n.ref}`:'')}
@@ -638,13 +650,13 @@ function detalle(s,q){const R=[],add=(k,val,thr,ok,nota)=>R.push({k,val,thr,ok,n
   if(q.aes){const{c,u}=aeq(q),v=s['aire_'+c],d=s['aire_'+c+'_km'],e=s['aire_'+c+'_est'];add('aire',v==null?'sin dato':`${AEN[c]} ${F1(v)} µg/m³ (estación ${e}, a ${F1(d)} km)`,`> ${u} µg/m³, estación a ≤ ${F1(q.aed)} km`,v!=null&&d<=q.aed&&v>u,v!=null&&d>q.aed&&v>u?'supera la referencia, pero la estación está demasiado lejos para representar la sección':'')}
   if(q.rm){const m=Math.max(...['VOL','SIS','LAD','IF','INUF','INUC'].map(k=>s['rm_RT_'+k+'_pct_alto']??0));add('rm',F1(m,0)+' % en riesgo alto',`> ${q.rmu} %`,m>q.rmu)}
   const FL=FOCO[q.foco]?.[1];return R.map(r=>({...r,fuera:!!FL&&!(r.k==='aviso'?[...(AVIP.get(s.CUSEC)||[])].some(t=>FL.includes(t)&&(t!=='aire'||q.avpo!==false)):FL.includes(r.k))}))}
-function ficha(){if(FI<0||!res[FI])return;const o=par(),q=eff(o),r=res[FI],s=r.s,um=umbral(q),FL=FOCO[q.foco]?.[1],nmin=FL?Math.min(q.nmin,FL.length):q.nmin;
+function ficha(){if(FI<0||!res[FI])return;const o=par(),q=eff(o),r=res[FI],s=r.s,um=umbral(q)[FI],FL=FOCO[q.foco]?.[1],nmin=FL?Math.min(q.nmin,FL.length):q.nmin;
   $('fsec').value=FI;for(const p of PK)p.set(FI);
-  const SCQ=vscore(q),dnd=`percentil ${q.pct} del año base ${q.vref==='amb'?'en '+esc(ambNom()):'en toda Tenerife'}`;
+  const SCQ=vscore(q),dnd=`percentil ${q.pct} del año base en ${esc(UMN(q,FI))}`;
   const vt=SCQ?(r.comp==null?`<b>no tiene dato</b> de ${esc(vmedNom(q))}, así que no puede clasificarse como vulnerable`
-      :`${r.V?'es <b>vulnerable</b>':'<b>no llega a vulnerable</b>'} según ${esc(vmedNom(q))}: su puntuación ${VTX(r.comp,q)} (sobre 100: parte de las secciones de Tenerife en mejor situación${q.vmed==='mix'?', media de los indicadores':''}) ${r.V?'alcanza':'queda por debajo de'} el umbral ${VTX(um,q)} (${dnd})`)
-    :r.V?`es <b>vulnerable</b>: su índice ${F1(r.comp,3)} supera en un ${PC(r.comp/um-1)} el umbral ${F1(um,3)} (percentil ${q.pct} del año base ${q.vref==='amb'?'en '+esc(ambNom()):'en toda Tenerife'})`
-    :`<b>no llega a vulnerable</b>: su índice ${F1(r.comp,3)} queda un ${PC(1-r.comp/um)} por debajo del umbral ${F1(um,3)} (percentil ${q.pct} del año base ${q.vref==='amb'?'en '+esc(ambNom()):'en toda Tenerife'})`;
+      :`${r.V?'es <b>vulnerable</b>':'<b>no llega a vulnerable</b>'} según ${esc(vmedNom(q))}: su puntuación ${VTX(r.comp,q)} (sobre 100: parte de las secciones de ${esc(RKN(q,FI))} en mejor situación${q.vmed==='mix'?', media de los indicadores':''}) ${r.V?'alcanza':'queda por debajo de'} el umbral ${VTX(um,q)} (${dnd})`)
+    :r.V?`es <b>vulnerable</b>: su índice ${F1(r.comp,3)} supera en un ${PC(r.comp/um-1)} el umbral ${F1(um,3)} (percentil ${q.pct} del año base en ${esc(UMN(q,FI))})`
+    :`<b>no llega a vulnerable</b>: su índice ${F1(r.comp,3)} queda un ${PC(1-r.comp/um)} por debajo del umbral ${F1(um,3)} (percentil ${q.pct} del año base en ${esc(UMN(q,FI))})`;
   const pt=r.Pz?`tiene <b>${r.h.length} peligro${r.h.length>1?'s':''}</b> (${esc(r.h.map(k=>HZ[k]).join(', '))}; hace falta ${nmin})`
     :r.h.length?`tiene ${r.h.length} peligro (${esc(r.h.map(k=>HZ[k]).join(', '))}), <b>menos de los ${nmin} exigidos</b>`:`<b>no tiene ningún peligro</b> con estos umbrales${FL?' y este tema':''}`;
   const med=CRIT.map((c,j)=>pctl(res.filter(x=>IN[x.i]).map(x=>x.cs[j]),50));
@@ -665,9 +677,9 @@ function ficha(){if(FI<0||!res[FI])return;const o=par(),q=eff(o),r=res[FI],s=r.s
     <h3 style="margin-top:16px">¿Es firme este nivel?</h3>${inc}
     <details class="ind" style="margin-top:16px"><summary><b>Todos los indicadores de la sección</b></summary>${indTabla(FI)}</details>`}
 function indBarras(i,q){const vs=vids(q).map(vById).filter(Boolean);
-  return vs.map(v=>{const r=rango(v),x=vval(v,S[i]),p=r[i],md=pctl(r.filter((y,j)=>y!=null&&IN[j]),50);return`<div class="cr ${p!=null&&p>md?'hi':''}"><span title="${esc(v.t)}">${esc(v.t)}</span><div class="t"><div style="width:${p==null?0:100*p}%"></div><i style="left:${100*md}%" title="Mediana del ámbito"></i></div><span class="v">${p==null?'s. d.':Math.round(100*p)}</span></div><p class="note" style="margin:-2px 0 6px">${vfmt(v,x)} · ${v.dir===-1?'cuanto más bajo, más desfavorable':'cuanto más alto, más desfavorable'} · ${esc(v.src)}</p>`}).join('')
-    +`<p class="note">Barra: percentil en Tenerife en el sentido desfavorable (100 = la sección en peor situación). La raya es la mediana del ámbito.${q.hor!=='hoy'?' En 2049 los indicadores se mantienen en su último valor: el PGI no los proyecta por sección; cambian la población y los peligros.':''}</p>`}
-function indTabla(i){const s=S[i];return'<div class="scroll"><table class="hz"><thead><tr><th>Indicador</th><th>Valor</th><th>Percentil en Tenerife</th></tr></thead><tbody>'+VG.map(([g])=>`<tr><th colspan="3" style="text-align:left;padding-top:10px">${esc(g)}</th></tr>`+VS.filter(v=>v.g===g).map(v=>{const x=vval(v,s);let pc='';if(x!=null){const all=S.map(t=>vval(v,t)).filter(y=>y!=null);pc=Math.round(100*all.filter(y=>y<x).length/all.length)+''}return`<tr><td>${esc(v.t)}</td><td class="n">${vfmt(v,x)}</td><td class="n">${pc}</td></tr>`}).join('')).join('')+`</tbody></table></div><p class="note">Percentil: parte de las ${S.length} secciones de Tenerife con un valor más bajo. Fuentes: ADRH y censo anual del INE de 2024, y PENSARes v12.${S[i].nueva_2024?` Sección nueva del INE (2024): renta, población y paro son suyos; los criterios de la v12 y sus indicadores, de la sección ${esc(S[i].padre_2024)}, de la que sale.`:''}</p>`}
+  return vs.map(v=>{const r=rango(v,q),x=vval(v,S[i]),p=r[i],md=pctl(r.filter((y,j)=>y!=null&&IN[j]),50);return`<div class="cr ${p!=null&&p>md?'hi':''}"><span title="${esc(v.t)}">${esc(v.t)}</span><div class="t"><div style="width:${p==null?0:100*p}%"></div><i style="left:${100*md}%" title="Mediana del ámbito"></i></div><span class="v">${p==null?'s. d.':Math.round(100*p)}</span></div><p class="note" style="margin:-2px 0 6px">${vfmt(v,x)} · ${v.dir===-1?'cuanto más bajo, más desfavorable':'cuanto más alto, más desfavorable'} · ${esc(v.src)}</p>`}).join('')
+    +`<p class="note">Barra: percentil en ${esc(RKN(q,i))} en el sentido desfavorable (100 = la sección en peor situación). La raya es la mediana del ámbito.${q.hor!=='hoy'?' En 2049 los indicadores se mantienen en su último valor: el PGI no los proyecta por sección; cambian la población y los peligros.':''}</p>`}
+function indTabla(i){const s=S[i];return'<div class="scroll"><table class="hz"><thead><tr><th>Indicador</th><th>Valor</th><th>Percentil en su isla</th></tr></thead><tbody>'+VG.map(([g])=>`<tr><th colspan="3" style="text-align:left;padding-top:10px">${esc(g)}</th></tr>`+VS.filter(v=>v.g===g).map(v=>{const x=vval(v,s);let pc='';if(x!=null){const all=S.filter((t,j)=>ISL[j]===ISL[i]).map(t=>vval(v,t)).filter(y=>y!=null);pc=Math.round(100*all.filter(y=>y<x).length/all.length)+''}return`<tr><td>${esc(v.t)}</td><td class="n">${vfmt(v,x)}</td><td class="n">${pc}</td></tr>`}).join('')).join('')+`</tbody></table></div><p class="note">Percentil: parte de las secciones de ${esc(ISL[i]||'la isla')} con un valor más bajo. Fuentes: ADRH y censo anual del INE de 2024, y PENSARes v12.${S[i].nueva_2024?` Sección nueva del INE (2024): renta, población y paro son suyos; los criterios de la v12 y sus indicadores, de la sección ${esc(S[i].padre_2024)}, de la que sale.`:''}</p>`}
 function abreFicha(i,ir){elige(i,{ir,zoom:false})}
 function tip(e){const c=e.target.closest('circle'),p=e.target.closest('path'),t=$('tip');if(!p&&!c){t.style.display='none';return}
   const b=$('fig').getBoundingClientRect();
@@ -725,18 +737,21 @@ function explora(){const el=$('exres');if(!el||!S)return;const v=vById($('ex1').
     <p class="note">Fuente: ${esc(v.src)}${w&&w.id!==v.id?` · ${esc(w.src)}`:''}. ${esc(v.g)}.</p>`}
 function csvInd(){const vs=VS,cab=['CUSEC','municipio','zona','prioridad',...vs.map(v=>v.t+(v.u?` (${v.u})`:''))];
   const q=s=>{s=String(s??'');return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  return ['# Gemelo digital PENSARes de Tenerife: indicadores por sección censal ('+ambNom()+'). Prioridad del escenario: '+resumen(par()),cab.map(q).join(';'),
+  return ['# Gemelo digital PENSARes de Canarias: indicadores por sección censal ('+ambNom()+'). Prioridad del escenario: '+resumen(par()),cab.map(q).join(';'),
     ...S.map((s,i)=>IN[i]?[s.CUSEC,MUN[s.CUSEC.slice(0,5)],zona(i),res[i]?.q,...vs.map(v=>{const x=vval(v,s);return x==null?'':String(+x.toFixed(4)).replace('.',',')})].map(q).join(';'):null).filter(Boolean)].join('\n')}
-function csv(){const h='CUSEC;municipio;prioridad;pob16;vulnerabilidad;peligros;infraestructuras;prioridad_A;pob16_A;peligros_A;cambio';return ['# Ámbito: '+ambNom()+(par().vref==='amb'?' (umbral de vulnerabilidad del ámbito)':' (umbral de vulnerabilidad de Tenerife)'),'# Vulnerabilidad medida con: '+vmedNom(par())+(par().vmed==='comp'?'':' (puntuación 0-1: media de percentiles orientados)'),'# B: '+resumen(par()),'# A: '+refNom()+' - '+resumen(refO()),h,...res.flatMap((r,i)=>IN[i]?[[r.s.CUSEC,MUN[r.s.CUSEC.slice(0,5)],r.q,Math.round(r.pob),r.comp==null?'':r.comp.toFixed(4),r.h.join('|'),r.ni,resA[i].q,Math.round(resA[i].pob),resA[i].h.join('|'),CH.find(x=>x.k===cambio(i)).t].join(';')]:[])].join('\n')}
+function csv(){const h='CUSEC;municipio;prioridad;pob16;vulnerabilidad;peligros;infraestructuras;prioridad_A;pob16_A;peligros_A;cambio';return ['# Ámbito: '+ambNom()+(par().vref==='amb'?' (umbral de vulnerabilidad del ámbito)':par().vref==='can'?' (umbral de vulnerabilidad de toda Canarias)':' (umbral de vulnerabilidad de cada isla)'),'# Vulnerabilidad medida con: '+vmedNom(par())+(par().vmed==='comp'?'':' (puntuación 0-1: media de percentiles orientados)'),'# B: '+resumen(par()),'# A: '+refNom()+' - '+resumen(refO()),h,...res.flatMap((r,i)=>IN[i]?[[r.s.CUSEC,MUN[r.s.CUSEC.slice(0,5)],r.q,Math.round(r.pob),r.comp==null?'':r.comp.toFixed(4),r.h.join('|'),r.ni,resA[i].q,Math.round(resA[i].pob),resA[i].h.join('|'),CH.find(x=>x.k===cambio(i)).t].join(';')]:[])].join('\n')}
 fetch('datos.json').then(r=>r.json()).then(d=>{
-  D=d;S=d.secciones;P=d.pgi_tenerife;I=d.infra||[];if(d.municipios)MUN=d.municipios;
+  D=d;S=d.secciones;P=d.pgi||(d.pgi_tenerife||[]).map(r=>({...r,isla:'Tenerife'}));I=d.infra||[];if(d.municipios)MUN=d.municipios;
+  {const IS=d.islas||{Tenerife:Object.keys(MUN)},MI={};for(const[n,ms]of Object.entries(IS))for(const m of ms)MI[m]=n;ISN=Object.keys(IS);ISL=S.map(s=>MI[s.CUSEC.slice(0,5)]||'Tenerife')}
   $('c3sec').innerHTML=S.map((x,i)=>[x.CUSEC,i]).sort().map(([c,i])=>`<option value="${i}">${c} · ${MUN[c.slice(0,5)]}</option>`).join('');
   $('fsinf').hidden=!I.length;$('fsec').innerHTML=$('c3sec').innerHTML;
   PK=[picker('fpick',i=>elige(i,{zoom:false})),picker('c3pick',i=>elige(i))];
   fetch('nombres.json').then(r=>r.ok?r.json():null).then(n=>{if(n){NOM=n;LOCD=null;upd();if(FI>=0)for(const p of PK)p.set(FI)}}).catch(()=>{});
   $('cats').innerHTML=Object.entries(CAT).filter(([k])=>I.some(p=>p[2]===k)).map(([k,[l,c]])=>`<label class="chk"><input type="checkbox" id="c_${k}"${CDEF.includes(k)?' checked':''}><span class="dot" style="background:${c}"></span>${l} · ${I.filter(p=>p[2]===k).length}</label>`).join('');setBase('2024');
   const cods=Object.keys(MUN).sort((a,b)=>MUN[a].localeCompare(MUN[b],'es'));
-  $('amb').innerHTML=(cods.length>2?`<option value="TF">Toda Tenerife (${cods.length} municipios)</option>`:'')+'<option value="SC_LL">Santa Cruz y La Laguna</option>'+(cods.length>2?'<optgroup label="Un municipio">'+cods.map(c=>`<option value="${c}">${esc(MUN[c])}</option>`).join('')+'</optgroup>':'');
+  $('amb').innerHTML=d.islas?`<option value="CAN">Toda Canarias (${cods.length} municipios)</option><optgroup label="Una isla">`+ISN.map(n=>`<option value="${ICR[n]}">${esc(n)} (${d.islas[n].length} municipios)</option>`).join('')+'</optgroup><option value="SC_LL">Santa Cruz y La Laguna (Tenerife)</option>'
+    +ISN.map(n=>`<optgroup label="Municipios de ${esc(n)}">`+cods.filter(c=>d.islas[n].includes(c)).map(c=>`<option value="${c}">${esc(MUN[c])}</option>`).join('')+'</optgroup>').join('')
+    :(cods.length>2?`<option value="TF">Toda Tenerife (${cods.length} municipios)</option>`:'')+'<option value="SC_LL">Santa Cruz y La Laguna</option>'+(cods.length>2?'<optgroup label="Un municipio">'+cods.map(c=>`<option value="${c}">${esc(MUN[c])}</option>`).join('')+'</optgroup>':'');
   try{const a=localStorage.getItem('gemeloSCLL_amb');if(a&&[...$('amb').options].some(o=>o.value===a))$('amb').value=a}catch(e){}
   setAmb();
   $('mvar').innerHTML=VG.map(([g,l])=>`<optgroup label="${esc(g)}">`+VS.filter(v=>v.g===g).map(v=>`<option value="${esc(v.id)}">${esc(v.t)}</option>`).join('')+'</optgroup>').join('');
@@ -919,13 +934,13 @@ function leyenda3(){const m=$('c3col').value;let h='';$('c3varb').hidden=m!=='va
   if(USO&&$('c3uso').checked)h+='<br><span style="opacity:.85">Suelo:</span>'+['viario','libre','equipamiento','residencial','actividad',...(cb?[]:['rustico_protegido','rustico_agrario'])].map(k=>`<span><i style="background:rgb(${UCOL[k]})"></i>${UTXT[k]}</span>`).join('');
   if(cb)h+='<br><span style="opacity:.85">Cobertura (SIOSE 2020):</span>'+COB.m.clases.map((k,i)=>COB.m.porcentaje[k]>=.5?`<span><i style="background:rgb(${COB.m.colores[i]})"></i>${COB.m.textos[i]}</span>`:'').join('');
   $('leg3').innerHTML=h}
-let rafp=0;function pinta3(){if(!DK||rafp||cargando3)return;if(esc3(sec3())!==ESC3){cambia3();return}rafp=requestAnimationFrame(()=>{rafp=0;luz3();DK.setProps({layers:capas3()});leyenda3()})}
+let rafp=0;function pinta3(){if(!DK||rafp||cargando3)return;if(esc3(sec3())!==ESC3){cambia3();return}nota3();rafp=requestAnimationFrame(()=>{rafp=0;luz3();DK.setProps({layers:capas3()});leyenda3()})}
 function tip3({object:b}){if(!b)return null;const s=S[b.s];
   return{html:`<b>${esc(s?nombre(b.s):'')}</b><br>${esc(s?s.CUSEC:'')} · ${s?MUN[s.CUSEC.slice(0,5)]:''} · toca para elegir esta sección<br>${b.res?fmt(b.viv)+' viviendas':'No residencial'} · ${b.anio??'año s. d.'}<br>Altura ${b.h.toFixed(0)} m${TER?' · suelo a '+b.z0.toFixed(0)+' m':''}${b.af===0?' (LiDAR)':b.af===2?' (plantas × 3 m)':''}<br>Sol de tarde en fachada: ${b.sol==null?'s. d.':b.sol.toFixed(1).replace('.',',')+' h'} · SVF: ${b.svf==null?'s. d.':b.svf.toFixed(2).replace('.',',')}`,
     style:{background:'#fff',color:'#1B1B24',borderRadius:'8px',fontSize:'13px',padding:'8px 10px',fontFamily:'Hanken Grotesk,sans-serif'}}}
 // --- escenas 3D: SC-LL (ficheros en la raiz, con relieve y planeamiento) y una por municipio en 3d/<INE>/ ---
 let ESC3=null,ESCS=null;const ESCC={};
-const esc3=i=>{const m=S[i]?.CUSEC.slice(0,5);return!m||m==='38038'||m==='38023'||!ESCS||!ESCS[m]?'SC_LL':m};
+const esc3=i=>{const m=S[i]?.CUSEC.slice(0,5);if(m&&D?.islas?.Tenerife&&!D.islas.Tenerife.includes(m))return ESC3||'SC_LL';return!m||m==='38038'||m==='38023'||!ESCS||!ESCS[m]?'SC_LL':m};
 const escNom=k=>k==='SC_LL'?'Santa Cruz y La Laguna':ESCS?.[k]?.nombre||k;
 async function trae3(u,txt){const L=$('load3'),r=await fetch(u);if(!r.ok)throw new Error(u+' ('+r.status+')');const rd=r.body.getReader();let n=0,ch=[];
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;L.textContent=`${txt} ${(n/1e6).toFixed(1).replace('.',',')} MB`}
@@ -959,9 +974,11 @@ async function escena3(k){const L=$('load3');L.style.display='';
   $('c3amb').options[0].textContent=k==='SC_LL'?'Todo Santa Cruz y La Laguna':'Todo '+escNom(k);
   $('n3cob').textContent=`Escena: ${escNom(k)} (${fmt(BLD.length)} edificios del Catastro). Al elegir una sección de otro municipio se carga el suyo; Santa Cruz y La Laguna van juntos.`+(COB?' Fuera de la ciudad, cobertura del SIOSE 2020.':'')
     +(TER?'':' Aquí el suelo es plano (sin relieve).')+(USO?'':' Sin planeamiento entre edificios en este municipio.')
-    +(BLD.some(b=>b.sol!=null)?'':' Sin horas de sol ni apertura al cielo en este municipio.');
+    +(BLD.some(b=>b.sol!=null)?'':' Sin horas de sol ni apertura al cielo en este municipio.');N3=$('n3cob').textContent;
   L.style.display='none'}
-async function cambia3(){if(cargando3)return;const k=esc3(sec3());if(k===ESC3)return;cargando3=true;const prev=ESC3;
+const fuera3=i=>{const m=S[i]?.CUSEC.slice(0,5);return!!(m&&D?.islas?.Tenerife&&!D.islas.Tenerife.includes(m))};
+let N3='';const nota3=()=>{const i=sec3();if(fuera3(i))$('n3cob').textContent=`${zona(i)} está en ${ISL[i]}: la ciudad 3D aún solo tiene Tenerife. Se sigue viendo ${escNom(ESC3)}.`;else if(N3)$('n3cob').textContent=N3};
+async function cambia3(){if(cargando3)return;if(fuera3(sec3())){nota3();return}const k=esc3(sec3());if(k===ESC3){nota3();return}cargando3=true;const prev=ESC3;
   try{await escena3(k)}catch(e){console.warn('Escena 3D:',e.message);if(prev&&ESCC[prev])await escena3(prev);$('n3cob').textContent=`No se pudo cargar ${escNom(k)}: ${e.message}`}
   cargando3=false;if(esc3(sec3())!==ESC3&&ESCC[esc3(sec3())])return cambia3();
   if(DK){DK.setProps({layers:(luz3(),capas3())});leyenda3();enfoca3()}}
@@ -972,7 +989,7 @@ async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3
     DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,getTooltip:tip3,onClick:({object:b})=>{if(!b)return;elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
       effects:[new deck.LightingEffect({a:new deck.AmbientLight({color:[255,255,255],intensity:.75}),d:new deck.DirectionalLight({color:[255,250,240],intensity:.9,direction:[-1,3,-3]})})]});
     cargando3=false;leyenda3();if(modo3()!=='todo')enfoca3();window.camara3=v=>DK.setProps({initialViewState:{maxPitch:80,...v}});
-    if(esc3(sec3())!==ESC3)cambia3();
+    if(esc3(sec3())!==ESC3||fuera3(sec3()))cambia3();
   }catch(e){L.style.display='';L.textContent='No se pudo cargar la vista 3D: '+e.message;cargando3=false}}
 function vista(v){const tres=v==='3d';$('v2d').setAttribute('aria-selected',!tres);$('v3d').setAttribute('aria-selected',tres);$('p2d').hidden=tres;$('p3d').hidden=!tres;
   try{history.replaceState(null,'',tres?'#ciudad-3d':location.pathname+location.search)}catch(e){}if(tres){abrir3d();loc3()}}
