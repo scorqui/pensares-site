@@ -333,7 +333,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261210g',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261210h',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -627,7 +627,7 @@ function picker(id,onPick){const el=$(id);el.innerHTML=`<input type="search" id=
   const show=()=>{const t=sinAc(inp.value).split(/\s+/).filter(Boolean);
     const pts=i=>{const n=NOM[S[i].CUSEC]||{},et=sinAc(nombre(i)+' '+S[i].CUSEC),lu=(n.lug||[]).concat(CAL?.[S[i].CUSEC]||[]).map(x=>[x,sinAc(x)]);
       if(!t.every(w=>(et+' '+sinAc(MUN[S[i].CUSEC.slice(0,5)])+' '+lu.map(x=>x[1]).join(' ')).includes(w)))return null;
-      const enEt=t.filter(w=>et.includes(w)).length,todo=lu.find(([x,s])=>t.every(w=>s.includes(w))),lm=!t.every(w=>et.includes(w))&&(todo||lu.find(([x,s])=>t.some(w=>s.includes(w))));return{i,sc:enEt+(todo&&enEt<t.length?.5:0),lm:enEt===t.length?null:lm?.[0]}};
+      const enEt=t.filter(w=>et.includes(w)).length,todo=lu.find(([x,s])=>t.every(w=>s.includes(w))),ph=t.join(' '),fl=t.length>1&&lu.find(([x,s])=>s.includes(ph)),fe=t.length>1&&et.includes(ph),lm=!t.every(w=>et.includes(w))&&(todo||lu.find(([x,s])=>t.some(w=>s.includes(w))));return{i,sc:enEt+(todo&&enEt<t.length?.5:0)+(fe||fl?t.length+1:0),lm:fe||(enEt===t.length&&!fl)?null:(fl||lm)?.[0]}};
     const H=S.map((s,i)=>!IN[i]?null:t.length?pts(i):{i,sc:0}).filter(Boolean);MATCH={};for(const x of H)MATCH[x.i]=x.lm;
     H.sort((a,b)=>b.sc-a.sc||+res[a.i].q-+res[b.i].q||res[b.i].pob-res[a.i].pob);hits=H.map(x=>x.i);
     hits=hits.slice(0,40);on=0;
@@ -1099,7 +1099,7 @@ function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSE
       getPosition:t=>[t[0],t[1],zT(t[0],t[1])],getElevation:t=>t[2]||6,getFillColor:[92,134,76],coordinateSystem:CS,coordinateOrigin:O,material:{ambient:.5,diffuse:.6,shininess:1,specularColor:[0,0,0]}})]:[]),
     new deck.SolidPolygonLayer({id:'sombra',data:SOMB,getPolygon:d=>d,parameters:{depthWriteEnabled:false},updateTriggers:{getFillColor:SALPHA},coordinateSystem:CS,coordinateOrigin:O,getFillColor:$('c3smod').value==='dia'?[38,50,72,SALPHA]:[146,156,170]}),
     ...(ROT&&ROT.length&&ROTV&&osmOn()?[new deck.TextLayer({id:'calles',data:ROT,getText:d=>d.t,getPosition:d=>[d.x,d.y,TER?zT(d.x,d.y)+1.2:.6],getAngle:d=>d.a,
-      billboard:false,sizeUnits:'meters',getSize:6.5,sizeMaxPixels:22,characterSet:'auto',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontWeight:600,
+      billboard:false,sizeUnits:'meters',getSize:8,sizeMinPixels:11,sizeMaxPixels:24,characterSet:'auto',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontWeight:600,
       getColor:[34,34,40],fontSettings:{sdf:true},outlineWidth:4,outlineColor:[255,255,255,230],coordinateSystem:CS,coordinateOrigin:O,
       parameters:{depthWriteEnabled:false,depthBias:-80,depthBiasSlopeScale:-6}})]:[]),
     new deck.PolygonLayer({id:'edif',data:bldV(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
