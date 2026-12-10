@@ -68,11 +68,14 @@ for t in TIPOS:
                  (c2, f"RIESGOMAP {TIPOS[t]} {PELIGROS[p]}: clase media (1 muy bajo - 5 muy alto) sobre la superficie con riesgo", "RIESGOMAP 2014")]
     print("RIESGOMAP", t, "hecho")
 
-# indice simple de multiexposicion: numero de peligros con riesgo total alto en mas del 10 % de la seccion
+# indice simple de multiexposicion: numero de peligros con riesgo total alto en mas del UMBRAL_MP % de la seccion.
+# v30: umbral calibrado en el 2 % (antes 10 %, provisional) con scripts/calibrar_multipeligro.py: es el que mejor
+# coincide con el % de viviendas en peligro alto de Catastro (kappa media 0,47 frente a 0,33 con el 10 %).
+UMBRAL_MP = 2
 cols = [f"rm_RT_{p}_pct_alto" for p in PELIGROS]
-sec["multipeligro_n"] = (sec[cols] > 10).sum(axis=1)
-sec["multipeligro_lista"] = sec[cols].apply(lambda r: ";".join(PELIGROS[c.split("_")[2]] for c in cols if r[c] > 10), axis=1)
-dicc += [("multipeligro_n", "Numero de peligros (de 6) con riesgo total alto/muy alto en >10 % de la seccion", "calculado [umbral provisional]"),
+sec["multipeligro_n"] = (sec[cols] > UMBRAL_MP).sum(axis=1)
+sec["multipeligro_lista"] = sec[cols].apply(lambda r: ";".join(PELIGROS[c.split("_")[2]] for c in cols if r[c] > UMBRAL_MP), axis=1)
+dicc += [("multipeligro_n", f"Numero de peligros (de 6) con riesgo total alto/muy alto en >{UMBRAL_MP} % de la seccion", "calculado [umbral calibrado v30]"),
          ("multipeligro_lista", "Peligros que cumplen la condicion anterior", "calculado")]
 
 # --- 3. Incendios: ZARI y peligro meteorologico (FWI, GOTA-ULL) ---------------------------------------------------

@@ -1,0 +1,13 @@
+{
+  "LEEME": "Escenarios guiados del equipo PENSARes. Cada escenario es una tarjeta más en «Escenarios guiados» y una opción en la comparación A → B. Para añadir uno, copia el ejemplo, cambia id (único, sin espacios), t (título corto), d (qué supone, una o dos frases), autor y p (los controles que fija; lo que no se ponga queda con su valor por defecto) y pon \"activo\": true. Claves de p admitidas: hor (hoy|fut), foco (todo|calor|agua|fuego|...), pol (política del PGI, o base), modo, clima (HIS|12M|12E|58M|58E), costa (M09|M14|M19|M24), fwi (1980_2009|2030_2059_rcp45|2030_2059_rcp85|2070_2099_rcp45|2070_2099_rcp85), anyos, comb, rm, cal, avi, avpo, calsvf, aes, aec y los umbrales zari, fwiu, pima, arpsi, geo, calsol, calsvfu, calpct, rmu, aed, nmin, pct, alfa, eps, pb. El visor ignora las claves que no conoce y los escenarios con activo: false.",
+  "escenarios": [
+    {
+      "id": "ejemplo_multipeligro",
+      "activo": false,
+      "autor": "plantilla (sustituir)",
+      "t": "Multipeligro hoy, RIESGOMAP incluido",
+      "d": "Peligros de hoy con RIESGOMAP (umbral calibrado del 2 %) y al menos dos peligros por sección para contar como «con peligro».",
+      "p": {"hor": "hoy", "rm": true, "rmu": 2, "nmin": 2}
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """Gemelo SC-LL v8: sombra digital. Fuentes que entran solas y actualizan el estado del gemelo sin intervencion.
 
     python scripts/sombra_digital.py              # todas las fuentes
-    python scripts/sombra_digital.py avisos       # solo una (censo | renta | avisos)
+    python scripts/sombra_digital.py avisos       # solo una (censo | renta | avisos | seccionado | catastro | incendios | puertos)
 
 Fuentes (todas abiertas y sin clave):
   censo   INE, Censo anual de poblacion, tablas 66795 (provincia 38) y 66779 (provincia 35), por seccion: poblacion de 16+ y relacion con la
@@ -10,6 +10,11 @@ Fuentes (todas abiertas y sin clave):
           neta media por persona y por hogar, media y mediana por unidad de consumo. Anual.
   avisos  AEMET, avisos Meteoalerta en formato CAP para Canarias (RSS CAP_AFAC65 + tar.gz con un XML por aviso).
           Cada aviso trae su poligono; se asigna a las secciones cuyo punto interior cae dentro. Diario o mas.
+  v30:
+  seccionado  INE: comprueba si ya esta publicado el seccionado de 2025 o posterior (solo HEAD). Semanal.
+  catastro    Catastro INSPIRE edificios, servicio ATOM mensual: fecha de cada municipio y cuales han cambiado. Semanal.
+  incendios   EFFIS (Copernicus): areas quemadas del ano en Canarias y secciones que tocan. Diario.
+  puertos     Puertos del Estado (THREDDS): series de boyas y mareografos de Canarias y su ultimo fichero. Semanal.
 
 Por cada fuente:
   1. descarga a datos/sombra/<fuente>/raw/<AAAAMMDDTHHMM>_<fichero>, anota SHA-256 en SHA256SUMS y una fila en
@@ -243,7 +248,201 @@ def avisos(estado):
                                             "titular", "descripcion", "peligro", "secciones")} for v in amb]
 
 
-FUENTES = {"censo": censo, "renta": renta, "avisos": avisos}
+# --- v30: fuentes nuevas. Todas guardan el bruto (SHA256SUMS y registro) aunque luego no se entienda el formato. ---
+
+def _ctx_aia(host):
+    """www.ine.es y otros servidores de la FNMT no envían el certificado intermedio. Se completa la cadena como hace un
+    navegador: se lee la URL del emisor (AIA) del certificado del servidor, se descarga el intermedio y se verifica la
+    cadena completa contra las raíces del sistema. No se desactiva ninguna comprobación: si el intermedio no encadena con
+    una raíz de confianza, la conexión falla igual."""
+    import ssl
+    import subprocess
+    pem = ssl.get_server_certificate((host, 443), timeout=30)   # solo para leer el AIA; no se confía en él
+    txt = subprocess.run(["openssl", "x509", "-noout", "-text"], input=pem.encode(), capture_output=True, check=True).stdout.decode()
+    m = re.search(r"CA Issuers - URI:(\S+)", txt)
+    if not m:
+        raise RuntimeError(f"{host}: el certificado no trae la URL del emisor (AIA)")
+    der = bajar(m.group(1), 60)
+    inter = der.decode() if der.lstrip().startswith(b"-----BEGIN") else ssl.DER_cert_to_PEM_cert(der)
+    ctx = ssl.create_default_context()
+    if hasattr(ssl, "VERIFY_X509_PARTIAL_CHAIN"):
+        ctx.verify_flags &= ~ssl.VERIFY_X509_PARTIAL_CHAIN   # el intermedio no es ancla: la cadena ha de llegar a una raíz
+    ctx.load_verify_locations(cadata=inter)
+    return ctx
+
+
+def pedir(url, timeout=120, metodo="GET"):
+    """Como bajar(), pero si falla la cadena TLS la completa con _ctx_aia(). Devuelve (código, bytes)."""
+    import ssl
+    import urllib.error
+    from urllib.parse import urlparse
+    req = urllib.request.Request(url, method=metodo, headers={"User-Agent": "PENSARes-gemelo/1.0"})
+    for intento in (0, 1):
+        try:
+            ctx = None if intento == 0 else _ctx_aia(urlparse(url).hostname)
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+                return r.status, (r.read() if metodo == "GET" else b"")
+        except urllib.error.HTTPError as e:
+            return e.code, b""
+        except urllib.error.URLError as e:
+            if intento == 0 and isinstance(e.reason, ssl.SSLCertVerificationError):
+                continue
+            raise
+
+
+def seccionado(estado):
+    """INE: ¿ha publicado ya el seccionado del año siguiente al que usa el gemelo (2024)? Solo comprueba que existe
+    (HEAD); la descarga e integración se hace en el Mac (secciones_nuevas_2024.py), porque pesa cientos de MB."""
+    previo = estado["fuentes"].get("seccionado", {})
+    hay = {}
+    for y in range(2025, AHORA.year + 2):
+        url = f"https://www.ine.es/prodyser/cartografia/seccionado_{y}.zip"
+        cod, _ = pedir(url, 60, "HEAD")
+        hay[y] = cod
+    pub = [y for y, c in hay.items() if c == 200]
+    print(f"seccionado: códigos {hay}; publicado(s) {pub or 'ninguno nuevo'}")
+    estado["fuentes"]["seccionado"] = {"nombre": "INE, cartografía de secciones censales (seccionado)",
+                                       "periodo": max(pub) if pub else 2024, "en_gemelo": 2024,
+                                       "consulta": AHORA.isoformat(timespec="minutes"),
+                                       "cambio": bool(pub) and max(pub) != previo.get("periodo"),
+                                       "url": f"https://www.ine.es/prodyser/cartografia/seccionado_{max(pub)}.zip" if pub else None}
+
+
+ATOM = "{http://www.w3.org/2005/Atom}"
+CATASTRO = "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml"
+
+
+def catastro(estado):
+    """Catastro INSPIRE (edificios): el servicio ATOM se regenera cada mes, con la fecha de cada municipio. Se anota qué
+    municipios del ámbito han cambiado desde la última consulta; volver a construir edificios_3d es un paso del Mac."""
+    cod, raiz = pedir(CATASTRO, 120)
+    if cod != 200:
+        raise RuntimeError(f"ATOM de Catastro: HTTP {cod}")
+    guardar("catastro", "ES.SDGC.BU.atom.xml", raiz, CATASTRO, "Dirección General del Catastro (INSPIRE, ATOM)",
+            "Catastro, licencia de uso libre con cita (https://www.catastro.hacienda.gob.es/aviso_legal.htm)")
+    provs = sorted({m[:2] for m in MUNIS})
+    feeds = {}
+    for e in ET.fromstring(raiz).iter(ATOM + "entry"):
+        for l in e.iter(ATOM + "link"):
+            h = l.get("href", "")
+            for pr in provs:
+                if re.search(rf"(/{pr}/|_{pr}\.xml)", h) and h.endswith(".xml"):
+                    feeds[pr] = h
+    if not feeds:
+        raise RuntimeError("no encuentro en el ATOM de Catastro las fuentes de las provincias " + ", ".join(provs))
+    previo = estado["fuentes"].get("catastro", {}).get("municipios", {})
+    mun = {}
+    for pr, url in sorted(feeds.items()):
+        cod, x = pedir(url, 120)
+        if cod != 200:
+            raise RuntimeError(f"ATOM de Catastro, provincia {pr}: HTTP {cod}")
+        guardar("catastro", f"atom_{pr}.xml", x, url, "Dirección General del Catastro (INSPIRE, ATOM)",
+                "Catastro, licencia de uso libre con cita")
+        for e in ET.fromstring(x).iter(ATOM + "entry"):
+            t = (e.findtext(ATOM + "title") or "").strip()
+            m = re.match(r"(\d{5})\s*-?\s*(.+?)(?:\s+buildings?)?$", t, re.I)
+            if not m:
+                continue
+            nombre = _nm(m.group(2).replace("-", " ").strip().title())
+            ine = MUN.get(nombre) or next((k for n, k in MUN.items() if n.replace(" ", "") == nombre.replace(" ", "")), None)
+            if ine:
+                mun[ine] = (e.findtext(ATOM + "updated") or "")[:10]
+    cambiados = sorted(k for k, v in mun.items() if previo.get(k) and previo[k] != v)
+    print(f"catastro: {len(mun)} municipios del ámbito en el ATOM; cambiados desde la última consulta: {cambiados or 'ninguno'}")
+    estado["fuentes"]["catastro"] = {"nombre": "Catastro INSPIRE, edificios (ATOM mensual)",
+                                     "periodo": max(mun.values()) if mun else None,
+                                     "consulta": AHORA.isoformat(timespec="minutes"), "cambio": bool(cambiados),
+                                     "municipios": mun, "cambiados": cambiados,
+                                     "sin_casar": len(MUNIS) - len(mun)}
+
+
+EFFIS = "https://api.effis.emergency.copernicus.eu/rest/2/burntareas/current/?country=ES&ordering=-firedate&limit=500"
+CAN_BBOX = (-18.5, 27.4, -13.2, 29.6)
+
+
+def incendios(estado):
+    """EFFIS (Copernicus): áreas quemadas cartografiadas del año en curso en España; se quedan las de Canarias y se
+    asignan a las secciones que tocan. Solo informa (no entra en el eje de peligro)."""
+    cod, x = pedir(EFFIS, 180)
+    if cod != 200:
+        raise RuntimeError(f"EFFIS: HTTP {cod}")
+    f, nuevo = guardar("incendios", "effis_burntareas_ES.json", x, EFFIS, "EFFIS, Copernicus Emergency Management Service",
+                       "Copernicus EMS, uso libre con cita (https://effis.jrc.ec.europa.eu/about-effis/data-license)")
+    j = json.loads(x)
+    filas = j.get("features") or j.get("results") or (j if isinstance(j, list) else [])
+    from shapely.geometry import box, shape
+    can = box(*CAN_BBOX)
+    sec = secciones()
+    sec4326 = sec.to_crs(4326)
+    lista = []
+    for r in filas:
+        p = r.get("properties", r)
+        g = r.get("geometry") or p.get("shape") or p.get("geometry")
+        if isinstance(g, str):
+            from shapely import wkt
+            g = wkt.loads(g.split(";", 1)[-1])
+        elif isinstance(g, dict):
+            g = shape(g)
+        if g is None or not g.intersects(can):
+            continue
+        dentro = sec4326[sec4326.intersects(g)].CUSEC.tolist()
+        lista.append(dict(fecha=str(p.get("firedate") or p.get("FIREDATE") or "")[:10], ha=p.get("area_ha") or p.get("AREA_HA"),
+                          lugar=p.get("commune") or p.get("COMMUNE") or p.get("province") or "", secciones=dentro))
+    lista.sort(key=lambda v: v["fecha"], reverse=True)
+    print(f"incendios: {len(filas)} áreas quemadas en España; {len(lista)} en Canarias; bruto {'nuevo' if nuevo else 'sin cambios'}")
+    estado["fuentes"]["incendios"] = {"nombre": "EFFIS (Copernicus), áreas quemadas del año", "periodo": AHORA.year,
+                                      "consulta": AHORA.isoformat(timespec="minutes"), "cambio": nuevo, "en_canarias": len(lista)}
+    estado["incendios"] = lista
+
+
+PUERTOS = "https://opendap.puertos.es/thredds/catalog.xml"
+NOMBRES_CAN = re.compile(r"tenerife|canaria|palmas|la ?palma|lanzarote|fuerteventura|gomera|hierro|arrecife|granadilla|"
+                         r"santa ?cruz|los cristianos|arinaga|rosario|tazacorte|san sebasti", re.I)
+
+
+def puertos(estado):
+    """Puertos del Estado (THREDDS): recorre el catálogo y anota las series de boyas y mareógrafos de Canarias y su
+    último fichero. De momento solo informa: el nivel del mar observado servirá para contrastar la cota de inundación
+    costera (PIMA) del gemelo."""
+    ns = "{http://www.unidata.ucar.edu/namespaces/thredds/InvCatalog/v1.0}"
+    from urllib.parse import urljoin
+    vistos, est = set(), []
+
+    def recorre(url, prof):
+        if url in vistos or prof > 3 or len(vistos) > 60:
+            return
+        vistos.add(url)
+        cod, x = pedir(url, 60)
+        if cod != 200:
+            return
+        if prof == 0:
+            guardar("puertos", "thredds_catalog.xml", x, url, "Puertos del Estado (THREDDS)",
+                    "Puertos del Estado, uso libre con cita")
+        r = ET.fromstring(x)
+        for d in r.iter(ns + "dataset"):
+            n = d.get("name", "")
+            if NOMBRES_CAN.search(n) and d.get("urlPath"):
+                est.append(dict(nombre=n, ruta=d.get("urlPath")))
+        for c in r.iter(ns + "catalogRef"):
+            t = c.get("{http://www.w3.org/1999/xlink}title", "")
+            h = urljoin(url, c.get("{http://www.w3.org/1999/xlink}href", ""))
+            if prof < 2 or NOMBRES_CAN.search(t):
+                recorre(h, prof + 1)
+
+    recorre(PUERTOS, 0)
+    ult = {}
+    for e in est:
+        clave = re.sub(r"[_ ]?\d{6,8}.*$", "", e["nombre"])
+        if clave not in ult or e["nombre"] > ult[clave]["nombre"]:
+            ult[clave] = e
+    print(f"puertos: {len(vistos)} catálogos recorridos; {len(ult)} series de Canarias")
+    estado["fuentes"]["puertos"] = {"nombre": "Puertos del Estado, boyas y mareógrafos (THREDDS)",
+                                    "periodo": AHORA.strftime("%Y-%m-%d"), "consulta": AHORA.isoformat(timespec="minutes"),
+                                    "cambio": False, "series": sorted(ult.values(), key=lambda v: v["nombre"])[:40]}
+
+
+FUENTES = {"censo": censo, "renta": renta, "avisos": avisos, "seccionado": seccionado, "catastro": catastro,
+           "incendios": incendios, "puertos": puertos}
 
 if __name__ == "__main__":
     pedidas = sys.argv[1:] or list(FUENTES)
