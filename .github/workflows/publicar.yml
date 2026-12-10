@@ -53,14 +53,15 @@ jobs:
           fi
           echo "Fuentes: ${F:-todas}"
           python scripts/sombra_digital.py $F || echo "::warning::Alguna fuente ha fallado; queda anotado en sombra.json"
-      - name: Guardar en el historial
+      # El commit lo crea la API de GitHub (createCommitOnBranch), que lo firma: sale como «Verified».
+      # Con git push desde Actions saldría sin firma («Unverified»).
+      - name: Guardar en el historial (commit firmado)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "sombra-digital[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add simulador/sombra.json datos/sombra processed 00_REGISTRO_DESCARGAS.csv
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
-          git commit -m "Sombra digital $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
+          python scripts/commit_firmado.py "Sombra digital $(date -u +%Y-%m-%dT%H:%MZ)" main
 
   publicar:
     needs: sombra
