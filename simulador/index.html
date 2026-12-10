@@ -290,6 +290,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #avb{font-size:13px;min-height:34px;padding:0 10px;background:transparent;color:#E9E7F2;border:1px solid #2E3A6E;border-radius:6px;white-space:nowrap;flex:none}
 #avb[aria-pressed=true]{background:#f08a24;color:#141B3C;border-color:#f08a24}
 .leg .avl i{background:transparent!important;border:2px solid #f08a24}
+#cal2{pointer-events:none}#cal2 path{stroke:none!important}#cal2 .c0{fill:rgba(255,255,255,.62)}#cal2 .c2{fill:rgba(255,255,255,.38)}
+#cal2 text{fill:#141B3C;paint-order:stroke;stroke:rgba(255,255,255,.9);text-anchor:middle;dominant-baseline:middle;font-family:var(--sans,sans-serif);font-weight:500}
+.mosm{position:absolute;left:8px;bottom:6px;font-size:11px;color:#E9E7F2;background:rgba(20,27,60,.7);padding:1px 6px;border-radius:4px;z-index:2}
 #tab tr.on td{background:color-mix(in srgb,#ffc400 22%,transparent)}
 #tab .fbt{font-size:12px;margin-left:6px;opacity:.85}
 </style>
@@ -315,7 +318,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <div class="views" role="group" aria-label="Qué ver"><button type="button" data-view="dat" aria-pressed="true">Datos</button><button type="button" data-view="map" aria-pressed="false">Mapa</button></div>
       <section class="plate mapa" id="mapa" aria-label="Mapa y vista 3D">
         <div class="mtop"><div class="vistas" role="tablist" aria-label="Vista"><button type="button" role="tab" id="v2d" aria-selected="true">Mapa</button><button type="button" role="tab" id="v3d" aria-selected="false">3D</button></div><div class="seg" role="group" aria-label="Color del mapa" id="mapm"><button type="button" data-m="prio" aria-pressed="true">Prioridad</button><button type="button" data-m="cambio" aria-pressed="false">Cambio frente a A</button><button type="button" data-m="rob" aria-pressed="false">Firmeza de «muy alta»</button><button type="button" data-m="var" aria-pressed="false">Un indicador</button></div><button type="button" id="avb" aria-pressed="false" hidden title="Dibujar en el mapa las secciones con aviso de AEMET hoy">Avisos de hoy</button><span class="msp"></span><div class="msz" role="group" aria-label="Altura del mapa"><button type="button" data-mh="t" aria-pressed="false">Tira</button><button type="button" data-mh="m" aria-pressed="true">Media</button><button type="button" data-mh="g" aria-pressed="false">Grande</button></div><button type="button" class="c3b" id="c3b" hidden aria-expanded="false" aria-controls="c3p">Ajustes 3D</button></div>
-        <div id="p2d"><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicador</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa de prioridad por sección censal"></svg><div class="tip" id="tip"></div><div class="mzb" id="mzb"><button type="button" id="mz1" title="Acercar" aria-label="Acercar el mapa">+</button><button type="button" id="mz0" title="Alejar" aria-label="Alejar el mapa">−</button><button type="button" id="mzt" hidden>Ver todo</button></div></div>
+        <div id="p2d"><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicador</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa de prioridad por sección censal"></svg><div class="tip" id="tip"></div><div class="mosm" id="mosm" hidden>Calles © colaboradores de OpenStreetMap (ODbL)</div><div class="mzb" id="mzb"><button type="button" id="mz1" title="Acercar" aria-label="Acercar el mapa">+</button><button type="button" id="mz0" title="Alejar" aria-label="Alejar el mapa">−</button><button type="button" id="mzt" hidden>Ver todo</button></div></div>
         <div class="leg" id="leg"></div></div>
         <div id="p3d" hidden>
           <div class="f3" id="fig3"><div class="load3" id="load3">Cargando la ciudad en 3D…</div><div class="loc3" id="loc3" aria-label="Minimapa: toca una sección para verla en 3D"><svg id="loc3svg" role="img" aria-label="Minimapa de secciones"></svg><p>Toca una sección</p></div></div>
@@ -634,7 +637,7 @@ function draw(){
   const svg=$('map'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
   const pad=8,sx=(W-2*pad)/(geo.x1-geo.x0),sy=(H-2*pad)/(geo.y1-geo.y0),k=Math.min(sx,sy);
   const ox=(W-(geo.x1-geo.x0)*k)/2,oy=(H-(geo.y1-geo.y0)*k)/2;
-  const X=x=>((x-geo.x0)*k+ox).toFixed(1),Y=y=>((geo.y1-y)*k+oy).toFixed(1);
+  const X=x=>((x-geo.x0)*k+ox).toFixed(1),Y=y=>((geo.y1-y)*k+oy).toFixed(1);window.T2={k,ox,oy};
   svg.innerHTML='<defs><pattern id="sd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e4e7eb"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a94a3" stroke-width="1.5"/></pattern></defs>'+S.map((s,i)=>!IN[i]?'':`<path data-i="${i}" d="${s.anillos.map(r=>'M'+r.map(([x,y])=>X(x)+','+Y(y)).join('L')+'Z').join('')}"/>`).join('')
     +(LIN?'<g id="lin" fill="none" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke">'+[0,1].map(c=>{let d='';for(const l of LIN.l){if(l[0]!==c||!IN[l[1]])continue;let x=l[4],y=l[5];d+='M'+X(x)+','+Y(y);for(let k=6;k<l.length;k+=2){x+=l[k];y+=l[k+1];d+='L'+X(x)+','+Y(y)}}return d?`<path d="${d}" style="fill:none;stroke:${LCOL[c]};stroke-width:${AMB==='CAN'?.8:1.4}px;stroke-opacity:.95;pointer-events:none"/>`:''}).join('')+'</g>':'')
     +'<g id="pts">'+I.map((p,j)=>!IN[p[5]]?'':`<circle data-j="${j}" cx="${X(p[0])}" cy="${Y(p[1])}" r="${AMB==='CAN'?1.5:W<500?3:4}" fill="${CAT[p[2]][1]}"/>`).join('')+'</g>';
@@ -1077,8 +1080,8 @@ function todo3(){if(ESC3==='SC_LL'||!M3.caja_m)return{longitude:-16.268,latitude
 function enfoca3(){if(!DK||cargando3||esc3(sec3())!==ESC3)return;const f=$('fig3'),W=f.clientWidth||800,H=f.clientHeight||600,[lo0,la0]=M3.origen_lonlat,k=6378137*Math.PI/180,kx=k*Math.cos(la0*Math.PI/180);
   if(modo3()==='todo'){DK.setProps({initialViewState:{position:[0,0,0],...todo3(),maxPitch:80,transitionDuration:1000}});return}
   const pts=lim3().flat();let e1=1e9,n1=1e9,e2=-1e9,n2=-1e9,zs=[];for(const[x,y,z]of pts){e1=Math.min(e1,x);n1=Math.min(n1,y);e2=Math.max(e2,x);n2=Math.max(n2,y);zs.push(z-3)}
-  zs.sort((a,b)=>a-b);const v=new deck.WebMercatorViewport({width:W,height:H}).fitBounds([[lo0+e1/kx,la0+n1/k],[lo0+e2/kx,la0+n2/k]],{padding:Math.min(W,H)*.12});
-  DK.setProps({initialViewState:{longitude:v.longitude,latitude:v.latitude,zoom:Math.min(17.5,v.zoom+.3),pitch:50,bearing:-20,position:[0,0,zs[zs.length>>1]||0],maxPitch:80,transitionDuration:1200}})}
+  zs.sort((a,b)=>a-b);const v=new deck.WebMercatorViewport({width:W,height:Math.max(H,600)}).fitBounds([[lo0+e1/kx,la0+n1/k],[lo0+e2/kx,la0+n2/k]],{padding:Math.min(W,Math.max(H,600))*.12});
+  DK.setProps({initialViewState:{longitude:v.longitude,latitude:v.latitude,zoom:Math.min(17.5,Math.max(15.8,v.zoom+.3)),pitch:50,bearing:-20,position:[0,0,zs[zs.length>>1]||0],maxPitch:80,transitionDuration:1200}})}
 function zT(e,n){if(!TER)return 0;const{e0,n0,paso,nx,ny,z,escala}=TER;let x=Math.min(nx-1.001,Math.max(0,(e-e0)/paso)),y=Math.min(ny-1.001,Math.max(0,(n-n0)/paso));
   const i=x|0,j=y|0,fx=x-i,fy=y-j,k=j*nx+i;return escala*((z[k]*(1-fx)+z[k+1]*fx)*(1-fy)+(z[k+nx]*(1-fx)+z[k+nx+1]*fx)*fy)}
 function malla3(){const{e0,n0,paso,nx,ny,z,escala}=TER,P=new Float32Array(nx*ny*3),Nm=new Float32Array(nx*ny*3),C=new Float32Array(nx*ny*3),I=new Uint32Array((nx-1)*(ny-1)*6);
@@ -1459,16 +1462,16 @@ $('citab').addEventListener('click',()=>navigator.clipboard.writeText($('cita').
 {const NS='http://www.w3.org/2000/svg',svg=$('map'),lento2=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let VB=null,ZI=null,raf=0,AVON=false,avUser=false;
 const full=()=>[0,0,svg.clientWidth,svg.clientHeight];
-function pon(v){VB=v;svg.setAttribute('viewBox',v.map(x=>x.toFixed(1)).join(' '));const z=svg.clientWidth/v[2];
+let ct=0;function pon(v){VB=v;clearTimeout(ct);ct=setTimeout(calles2d,160);svg.setAttribute('viewBox',v.map(x=>x.toFixed(1)).join(' '));const z=svg.clientWidth/v[2];
   for(const c of svg.querySelectorAll('#pts circle')){if(!c.dataset.r)c.dataset.r=c.getAttribute('r');c.setAttribute('r',(+c.dataset.r/Math.pow(z,.75)).toFixed(2))}
   for(const c of svg.querySelectorAll('#avg circle'))c.setAttribute('r',(7/z).toFixed(2))
   $('mzt').hidden=z<1.01}
 function va(t,fin){cancelAnimationFrame(raf);const a=VB||full(),ok=()=>{if(fin){VB=null;svg.removeAttribute('viewBox');$('mzt').hidden=true;for(const c of svg.querySelectorAll('#pts circle'))if(c.dataset.r)c.setAttribute('r',c.dataset.r)}};if(lento2()){pon(t);ok();return}const t0=performance.now();
   const st=n=>{const k=Math.min(1,(n-t0)/450),e=1-Math.pow(1-k,3);pon(a.map((x,j)=>x+(t[j]-x)*e));if(k<1)raf=requestAnimationFrame(st);else ok()};raf=requestAnimationFrame(st)}
 function caja(i){const p=svg.querySelector(':scope>path[data-i="'+i+'"]');if(!p)return null;const b=p.getBBox(),[,,W,H]=full();
-  let w=Math.max(b.width*3.2,b.height*3.2*W/H,W/60);w=Math.min(w,W);const h=w*H/W;return[b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]}
+  let w=Math.max(b.width*1.5,b.height*1.5*W/H,W/60);w=Math.min(w,W);const h=w*H/W;return[b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]}
 function sel(){for(const p of svg.querySelectorAll(':scope>path.sel'))p.classList.remove('sel');const p=svg.querySelector(':scope>path[data-i="'+FI+'"]');
-  if(p){p.classList.add('sel');svg.insertBefore(p,svg.querySelector('#lin,#pts'))}}
+  if(p){p.classList.add('sel');svg.insertBefore(p,svg.querySelector('#cal2,#avg,#lin,#pts'))}}
 window.marca2d=zoom=>{sel();if(zoom){ZI=FI;const c=svg.clientWidth&&caja(FI);if(c)va(c)}
   for(const tr of document.querySelectorAll('#tab tr[data-ti]'))tr.classList.toggle('on',+tr.dataset.ti===FI)};
 window.centra=i=>{if(!$('p3d').hidden)vista('2d');if(matchMedia('(max-width:760px)').matches&&window.irVista)irVista('map');elige(i,{zoom:true})};
@@ -1508,10 +1511,36 @@ window.av3s=()=>{if(!AVON||!AVI.size)return[];const B=bld3(),k=B.length+'|'+AVI.
         for(let t=0;t<n;t++){const x=a[0]+(b[0]-a[0])*t/n,y=a[1]+(b[1]-a[1])*t/n;path.push([x,y,zT(x,y)+3])}}
       path.push(path[0]);out.push({p:path,c:col})}}
   A3={k,p:out};return out};
+// ---------- calles de OSM en el mapa 2D al acercar (los osm3d.json de las escenas 3D) ----------
+function ll2utm(lo,la){const a=6378137,f=1/298.257223563,e2=f*(2-f),ep=e2/(1-e2),k0=.9996,P=la*Math.PI/180,L=(lo+15)*Math.PI/180,sn=Math.sin(P),cs=Math.cos(P),
+  N=a/Math.sqrt(1-e2*sn*sn),T=Math.tan(P)**2,C=ep*cs*cs,A=cs*L,
+  M=a*((1-e2/4-3*e2*e2/64-5*e2**3/256)*P-(3*e2/8+3*e2*e2/32+45*e2**3/1024)*Math.sin(2*P)+(15*e2*e2/256+45*e2**3/1024)*Math.sin(4*P)-(35*e2**3/3072)*Math.sin(6*P));
+  return[k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep)*A**5/120)+500000,k0*(M+N*Math.tan(P)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep)*A**6/720))]}
+let M2E=null,ESE=null,SBB=null;const CAL={};
+fetch(vq('3d/escenas.json')).then(r=>r.ok?r.json():null).then(e=>{if(!e)return;ESE=e;M2E={};for(const[k,x]of Object.entries(e))if(x&&x.osm3d)for(const m of x.municipios||[])M2E[m]=k;calles2d()}).catch(()=>{});
+async function cargaCal(k){CAL[k]=1;try{const r=await fetch(vq((ESE[k].ruta||'')+'osm3d.json'));if(!r.ok)throw 0;const U=await r.json(),[lo0,la0]=U.meta.origen_lonlat,kk=6378137*Math.PI/180,cl=Math.cos(la0*Math.PI/180),
+    u=(x,y)=>ll2utm(lo0+x/(kk*cl),la0+y/kk),P=[],R=[];
+  for(const p of U.poligonos){if(p[0]!==0&&p[0]!==2)continue;let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;
+    const rs=p.slice(1).map(a=>{const q=[];for(let i=0;i<a.length;i+=2){const[x,y]=u(a[i],a[i+1]);q.push(x,y);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return q});
+    P.push({c:p[0],b:[x0,y0,x1,y1],r:rs})}
+  if(U.calles){const N=U.calles.nombres,q=U.calles.rotulos;for(let i=0;i<q.length;i+=4){const[x,y]=u(q[i+1],q[i+2]);R.push({t:N[q[i]],x,y,a:q[i+3]})}}
+  CAL[k]={P,R}}catch(e){CAL[k]=2}calles2d()}
+function calles2d(){let g=svg.querySelector('#cal2');if(!g){g=document.createElementNS(NS,'g');g.id='cal2';svg.insertBefore(g,svg.querySelector('#avg,#lin,#pts'))}
+  const T=window.T2,z=VB?svg.clientWidth/VB[2]:1;$('mosm').hidden=true;if(!VB||!T||!M2E||z<4){g.innerHTML='';return}
+  if(!SBB)SBB=S.map(s=>{let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;for(const r of s.anillos)for(const[x,y]of r){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return[x0,y0,x1,y1]});
+  const ux=X=>(X-T.ox)/T.k+geo.x0,uy=Y=>geo.y1-(Y-T.oy)/T.k,vx0=ux(VB[0]),vx1=ux(VB[0]+VB[2]),vy1=uy(VB[1]),vy0=uy(VB[1]+VB[3]),
+    fuera=b=>b[2]<vx0||b[0]>vx1||b[3]<vy0||b[1]>vy1,ks=new Set();
+  S.forEach((s,i)=>{if(IN[i]&&!fuera(SBB[i])){const e=M2E[s.CUSEC.slice(0,5)];if(e)ks.add(e)}});
+  const X=x=>((x-geo.x0)*T.k+T.ox).toFixed(2),Y=y=>((geo.y1-y)*T.k+T.oy).toFixed(2);let d0='',d2='',tx='',nt=0;const fs=11/z;
+  for(const k of ks){const c=CAL[k];if(!c){cargaCal(k);continue}if(typeof c!=='object')continue;
+    for(const p of c.P){if(fuera(p.b))continue;let d='';for(const r of p.r){d+='M'+X(r[0])+','+Y(r[1]);for(let i=2;i<r.length;i+=2)d+='L'+X(r[i])+','+Y(r[i+1]);d+='Z'}if(p.c)d2+=d;else d0+=d}
+    if(z>=12)for(const r of c.R){if(nt>=250||r.x<vx0||r.x>vx1||r.y<vy0||r.y>vy1)continue;nt++;
+      let a=-(r.a||0);if(a>90)a-=180;if(a<-90)a+=180;tx+=`<text transform="translate(${X(r.x)},${Y(r.y)}) rotate(${a.toFixed(0)})" font-size="${fs.toFixed(3)}" stroke-width="${(2.5/z).toFixed(3)}">${esc(r.t)}</text>`}}
+  g.innerHTML=(d0?`<path class="c0" fill-rule="evenodd" d="${d0}"/>`:'')+(d2?`<path class="c2" fill-rule="evenodd" d="${d2}"/>`:'')+tx;$('mosm').hidden=!(d0||d2)}
 const _leg=leg2d;leg2d=function(){_leg();avleg()};
 $('avb').addEventListener('click',()=>{AVON=!AVON;avUser=true;avg2d()});
 window.avAuto=()=>{if(!avUser&&AVI.size&&!AVON){AVON=true;avg2d()}};
-window.tras2d=()=>{sel();avg2d();if(ZI!=null){const c=caja(ZI);if(c)pon(c);else{ZI=null;VB=null}}else if(VB)pon(VB)
+window.tras2d=()=>{if(window.T2){const g=svg.querySelector('#cal2');if(g)g.remove()}calles2d();sel();avg2d();if(ZI!=null){const c=caja(ZI);if(c)pon(c);else{ZI=null;VB=null}}else if(VB)pon(VB)
   if(!VB)$('mzt').hidden=true};
 if(SB)avg2d();}
 }
