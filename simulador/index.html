@@ -502,7 +502,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261210l',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261210m',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -1271,7 +1271,7 @@ function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSE
     new deck.SolidPolygonLayer({id:'sombra',data:SOMB,getPolygon:d=>d,parameters:{depthWriteEnabled:false},updateTriggers:{getFillColor:SALPHA},coordinateSystem:CS,coordinateOrigin:O,getFillColor:$('c3smod').value==='dia'?[38,50,72,SALPHA]:[146,156,170]}),
     ...(ROT&&ROT.length&&ROTV&&osmOn()?[new deck.TextLayer({id:'calles',data:window.rotVis?rotVis():ROT,getText:d=>d.t,getPosition:d=>[d.x,d.y,(TER?zT(d.x,d.y):0)+3],getAngle:0,
       billboard:true,sizeUnits:'pixels',getSize:14,characterSet:'auto',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontWeight:600,
-      getColor:[34,34,40],fontSettings:{sdf:true},outlineWidth:5,outlineColor:[255,255,255,240],coordinateSystem:CS,coordinateOrigin:O,
+      getColor:[34,34,40],fontSettings:{sdf:true},background:true,getBackgroundColor:[255,255,255,240],backgroundPadding:[5,2],backgroundBorderRadius:4,getBorderColor:[60,60,72,160],getBorderWidth:1,coordinateSystem:CS,coordinateOrigin:O,
       parameters:{depthWriteEnabled:false,depthCompare:'always'}})]:[]),
     new deck.PolygonLayer({id:'edif',data:bldV(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
       material:{ambient:.45,diffuse:.55,shininess:8,specularColor:[40,40,40]},updateTriggers:{getFillColor:v+modo3()+sec3()}}),
@@ -1549,7 +1549,7 @@ window.rotVis=()=>{if(!DK||!ROT)return ROT||[];if(RVK===ROT)return RVF;RVK=ROT;c
   for(const d of ROT){const[x,y]=vp.project([lo0+d.x/kx,la0+d.y/k,(TER?zT(d.x,d.y):0)+3]);if(x<-50||y<-20||x>W+50||y>H+20)continue;
     const pr=(/^(Avenida|Autopista|Carretera|Rambla|Paseo|Autovía)/.test(d.t)?0:1e6)+Math.hypot(x-W/2,y-H/2);c.push({d,x,y,pr})}
   c.sort((a,b)=>a.pr-b.pr);const out=[];
-  for(const q of c){const w=q.d.t.length*7+14,h=20,b=[q.x-w/2,q.y-h/2,q.x+w/2,q.y+h/2];if(box.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
+  for(const q of c){const w=q.d.t.length*7.6+22,h=24,b=[q.x-w/2,q.y-h/2,q.x+w/2,q.y+h/2];if(box.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
     const u=ult.get(q.d.t);if(u&&u.some(([a,e])=>Math.hypot(a-q.x,e-q.y)<300))continue;
     box.push(b);ult.set(q.d.t,[...(u||[]),[q.x,q.y]]);out.push(q.d);if(out.length>=120)break}
   return RVF=out};
