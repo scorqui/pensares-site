@@ -293,6 +293,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #cal2{pointer-events:none}#cal2 path{stroke:none!important}#cal2 .c0{fill:rgba(255,255,255,.62)}#cal2 .c2{fill:rgba(255,255,255,.38)}
 #cal2 text{fill:#141B3C;paint-order:stroke;stroke:rgba(255,255,255,.9);text-anchor:middle;dominant-baseline:middle;font-family:var(--sans,sans-serif);font-weight:500}
 .mosm{position:absolute;left:8px;bottom:6px;font-size:11px;color:#E9E7F2;background:rgba(20,27,60,.7);padding:1px 6px;border-radius:4px;z-index:2}
+.tip.fija{pointer-events:auto;padding-right:30px}.tip .tipx{position:absolute;top:4px;right:4px;margin:0;padding:0 6px;min-height:0;line-height:20px;background:transparent;color:#1B1B24;border:0;font-size:14px}
 #tab tr.on td{background:color-mix(in srgb,#ffc400 22%,transparent)}
 #tab .fbt{font-size:12px;margin-left:6px;opacity:.85}
 </style>
@@ -989,8 +990,10 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
   $('fijaA').addEventListener('click',()=>{MIA=par();refOpts();$('refA').value='mia';upd()});
   $('reset').addEventListener('click',()=>{for(const[k,v]of Object.entries(DEF)){const el=$(k);if(el.type==='checkbox')el.checked=v;else el.value=v}upd()});
   $('copy').addEventListener('click',()=>{navigator.clipboard.writeText(csv()).then(()=>$('copied').textContent='Resultados copiados: pégalos en una hoja de cálculo.',()=>$('copied').textContent='El navegador no permitió copiar.')});
-  $('map').addEventListener('mousemove',tip);$('map').addEventListener('mouseleave',()=>$('tip').style.display='none');
-  $('map').addEventListener('click',tip);
+  const tipF=()=>$('tip').style.display==='block'&&$('tip').classList.contains('fija'),tipX=()=>{$('tip').style.display='none';$('tip').classList.remove('fija')};
+  $('map').addEventListener('mousemove',e=>{if(!tipF())tip(e)});$('map').addEventListener('mouseleave',()=>{if(!tipF())$('tip').style.display='none'});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&tipF())tipX()});$('tip').addEventListener('click',e=>{if(e.target.closest('.tipx'))tipX()});
+  $('map').addEventListener('click',e=>{tip(e);const t=$('tip');if(t.style.display==='block'){t.classList.add('fija');t.insertAdjacentHTML('afterbegin','<button type="button" class="tipx" aria-label="Cerrar" title="Cerrar">✕</button>')}else t.classList.remove('fija')});
   upd();const ro=new ResizeObserver(draw);ro.observe($('map'));
   if(location.hash==='#ciudad-3d'){vista('3d');history.replaceState(null,'','#mi-seccion')}window.tabsIni&&tabsIni();
 }).catch(()=>{$('load').textContent='No se pudieron cargar los datos (datos.json).'});
