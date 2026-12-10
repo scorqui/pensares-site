@@ -14,7 +14,8 @@
    COLOUR PENSARes (v19): warm paper ground, deep indigo map plate, crimson / terracotta / sand / stone quadrants,
           the group's blue-terracotta-crimson gradient as signature
    TYPE Playfair Display for title and headings + DM Sans text and figures (as the PENSARes site)
-   LAYOUT laptop: controls column left, map plate and results right; phone: title, map, controls */
+   LAYOUT (v32) slim sticky strip of key controls; map plate pinned across the top in three heights; seven tabs below;
+          advanced settings in a side drawer; phone: Datos | Mapa switch */
 :root{color-scheme:light dark;--bg:light-dark(#F7F5F0,#121318);--surf:light-dark(#FFFFFF,#1A1C23);--ink:light-dark(#1B1B24,#EDEAE3);--mute:light-dark(#5E6272,#A3A6B2);--rule:light-dark(#E4DFD5,#2E313B);--panel:light-dark(#F1EEE7,#22252E);--sea:light-dark(#141B3C,#0B1029);--seal:#2E3A6E;--seat:#E9E7F2;--q1:#A11D3A;--q2:#E0896A;--q3:light-dark(#F0DDB5,#7A5E3A);--q4:light-dark(#D6D2C8,#3A3D4A);--acc:#F2A541;--pzb:light-dark(#1740B0,#7FA0F0);--terra:light-dark(#B34B27,#E0896A);--grad:linear-gradient(135deg,#1740B0 0%,#B34B27 55%,#A11D3A 100%);--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Playfair Display',Georgia,serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -168,43 +169,247 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:600px){.exr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 5.5em}.exr .note{display:none}}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.ctl{position:static;max-height:none;order:2}.main{order:1}}
 @media(max-width:600px){.fig{min-height:340px}.bars .b{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}table{font-size:13px}th,td{padding:6px 4px}}
+/* v32: pestañas, mapa fijo arriba (tres alturas), ajustes en panel lateral; en el móvil, Datos | Mapa */
+:root{--mh:48svh;--barh:64px}
+.band{padding-top:clamp(12px,2vw,22px);padding-bottom:48px}
+.band>.eyebrow{margin-bottom:4px}
+.app{display:block}
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--rule)}
+.strip{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;padding:8px 0}
+.si{display:grid;gap:2px}
+.si label,.si .lab{display:block;font-size:12px;color:var(--mute);font-weight:500;margin:0}
+.si1 label{color:var(--pzb);font-weight:700}
+.si select{min-height:38px;font-size:15px;width:auto;max-width:16em;padding:5px 8px}
+.si1 select{border:2px solid var(--pzb)}
+.si .seg button{min-height:38px;font-size:14px}
+.sbtn{min-height:38px;font-size:15px;color:var(--pzb);border-color:var(--pzb)}
+.sbtn[aria-expanded=true]{background:var(--pzb);color:#fff}
+#smas{display:none}
+.views{display:none}
+.mapa{position:sticky;top:var(--barh);z-index:20;margin-top:10px;height:var(--mh);min-height:220px;display:grid;grid-template-rows:auto minmax(0,1fr);padding:10px 12px;transition:height .25s}
+.mtop{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:8px}
+.mapa .vistas{margin:0}
+.mapa .vistas button{min-height:34px;font-size:14px;background:transparent;color:#E9E7F2;border-color:#2E3A6E}
+.mapa .vistas button[aria-selected=true]{background:#E9E7F2;color:#1B1B24;border-color:#E9E7F2}
+.mapa .mtop .seg{margin:0}
+.mapa .mtop .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.mapa .mtop .seg button{flex:none;min-height:34px;font-size:13px;white-space:nowrap;padding:0 10px}
+.msp{flex:1}
+.msz{display:flex;gap:2px}
+.msz button,.c3b{font-size:13px;min-height:34px;padding:0 10px;background:transparent;color:#E9E7F2;border:1px solid #2E3A6E;border-radius:6px}
+.msz button[aria-pressed=true],.c3b[aria-expanded=true]{background:#E9E7F2;color:#1B1B24}
+.mapa.es3d #mapm{display:none}
+#p2d{display:flex;flex-direction:column;min-height:0}
+#p2d>.fig{flex:1 1 auto}
+#p3d{position:relative;display:flex;flex-direction:column;min-height:0}
+#p3d>.f3{flex:1 1 auto}
+.mapa .leg3{max-height:3.6em;overflow:auto;flex:none}
+.mapa #n3cob{flex:none;font-size:12px;max-height:2.9em;overflow:auto}
+#p2d[hidden],#p3d[hidden]{display:none}
+.mapa .fig{min-height:0}
+.mapa .leg{margin-top:4px;font-size:13px}
+.mapa .f3{height:auto;min-height:0}
+.mapa .n3{margin:4px 0 0}
+.c3p{position:absolute;top:8px;right:8px;bottom:8px;width:min(460px,calc(100% - 16px));overflow:auto;background:#141B3Cf2;border:1px solid #2E3A6E;border-radius:10px;padding:10px 12px;z-index:5}
+.c3p[hidden]{display:none}
+.c3ph{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff}
+.c3ph button{min-height:34px;font-size:13px;background:transparent;color:#E9E7F2;border-color:#2E3A6E}
+.c3p .c3{grid-template-columns:minmax(0,1fr)}.c3p .c3 .w2{grid-column:auto}
+.c3p .n3{color:#C9C6DA}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule);margin:14px 0;scroll-snap-type:x mandatory}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;scroll-snap-align:start;padding:10px 14px 8px;min-height:44px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.tabs a[aria-selected=true]{color:var(--pzb);border-bottom-color:var(--pzb);font-weight:700}
+#tab-indicadores::after{content:" •";color:var(--pzb)}
+.tabs a.alerta::after{content:" •";color:var(--q1)}
+.pane{max-width:1100px}
+.pane[hidden]{display:none}
+.plead{color:var(--mute);margin:0 0 12px;max-width:75ch}
+.plead:empty{display:none}
+.pane [id]{scroll-margin-top:calc(var(--barh) + var(--mh) + 24px)}
+.subn{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.subn button{font-size:14px;border-radius:999px;padding:0 12px;min-height:36px}
+.modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.modos button{display:grid;gap:2px;align-content:start;text-align:left;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--surf);color:var(--mute);font-size:14px;line-height:1.35}
+.modos b{color:var(--ink);font-size:15px}
+.modos button[aria-pressed=true]{border:2px solid var(--pzb);padding:9px 11px;background:color-mix(in srgb,var(--pzb) 8%,var(--surf))}
+.vq{width:100%;font:16px var(--sans);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surf);color:var(--ink);margin:6px 0 2px}
+#fsvul .vmix{max-height:24em}
+.guia{background:var(--surf);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:4px 0 18px}
+.guia h2{margin:0 0 8px}
+.guia ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:g}
+.guia li{counter-increment:g;color:var(--mute);font-size:14px}
+.guia li::before{content:counter(g);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pzb);color:#fff;font-weight:700;margin-bottom:4px}
+.guia b{display:block;color:var(--ink);font-size:15px}
+.lnk{display:block;background:none;border:0;padding:4px 0;min-height:32px;color:var(--pzb);text-decoration:underline;font-size:14px}
+.glos{margin-top:20px}
+.glos dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0}
+.glos dt{font-weight:700}
+.glos dd{margin:0;color:var(--mute)}
+.pager{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}
+.pager span{color:var(--mute);font-size:14px;margin-right:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 40px #0003;z-index:60;transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility .25s;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.drw.open{transform:none;visibility:visible}
+.drwh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule)}
+.drwh h2{margin:0;font-size:22px}
+.drwb{overflow:auto;padding:12px 16px}
+.drw .ctl{position:static;max-height:none;overflow:visible;padding:0}
+@media(max-width:760px){
+ #smas{display:inline-flex;align-items:center}
+ .strip .sx{display:none}
+ .strip.open .sx{display:grid}
+ .si1{flex:1 1 9em}
+ .sbtn{padding:0 10px}
+ .band>.eyebrow{font-size:11px}
+ .si1 select{max-width:none;width:100%}
+ .views{display:flex;position:sticky;top:var(--barh);z-index:25;background:var(--bg);padding:6px 0;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+ .views button{flex:1;min-height:40px;font-weight:700;color:var(--pzb);border-color:var(--pzb)}
+ .views button:first-child{border-radius:8px 0 0 8px}
+ .views button:last-child{border-radius:0 8px 8px 0}
+ .views button[aria-pressed=true]{background:var(--pzb);color:#fff}
+ .mapa{position:relative;top:0;height:calc(100svh - var(--barh) - 70px);min-height:380px}
+ .msz{display:none}
+ .app.vdat .mapa{display:none}
+ .app.vmap .tabs,.app.vmap .pane{display:none!important}
+ .modos,.guia ol{grid-template-columns:minmax(0,1fr)}
+ .pane [id]{scroll-margin-top:calc(var(--barh) + 60px)}
+ .glos dl{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.mapa,.drw{transition:none}}
+
 </style>
 <script>try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
 <div class="band">
   <p class="eyebrow"><a href="https://pensares.webs.ull.es/" target="_top">PENSARes</a> · Gemelo digital multivulnerabilidad de Canarias</p>
-  <h1 id="titulo">Gemelo digital de Canarias: simulación a 2049</h1>
-  <p class="sub" id="lead">1.392 secciones censales de Canarias, cruzando peligros y vulnerabilidad: el índice PENSARes v12 (criterio socioeconómico recalculado con la renta y el censo de 2024) o los indicadores que elijas, uno a uno o combinados. <b>Hoy</b> usa el censo y los avisos de AEMET en vigor; <b>2049</b> usa el modelo PGI y las proyecciones climáticas. Elige un escenario guiado o ajusta los controles, y compáralo con otro.</p>
-  <div id="load">Cargando datos de las secciones…</div>
-  <div class="wrap" id="app" hidden>
-    <form class="ctl" id="f" autocomplete="off">
-      <fieldset><legend>Dónde</legend>
-        <label for="amb">Ámbito</label>
-        <select id="amb"></select>
-        <label for="vref">Umbral de vulnerabilidad calculado sobre</label>
-        <select id="vref"><option value="isla" selected>Cada isla</option><option value="can">Toda Canarias</option><option value="amb">Solo el ámbito elegido</option></select>
-        <p class="note" id="ambnota"></p>
-      </fieldset>
-      <fieldset id="fsvul"><legend>Cómo se mide la vulnerabilidad</legend>
-        <label for="vmed">Medir la vulnerabilidad con</label>
-        <select id="vmed"><option value="comp" selected>Índice compuesto PENSARes (6 criterios)</option><option value="ind">Un solo indicador</option><option value="mix">Varios indicadores combinados</option></select>
+      <div id="load">Cargando datos de las secciones…</div>
+  <div class="app" id="app" hidden>
+      <div class="bar" id="bar"><div class="strip" id="strip">
+        <div class="si si1"><label for="vmed">Medir la vulnerabilidad con</label>
+        <select id="vmed"><option value="comp" selected>Índice compuesto PENSARes (6 criterios)</option><option value="ind">Un solo indicador</option><option value="mix">Varios indicadores combinados</option></select></div>
+        <div class="si sx"><label for="amb">Ámbito</label>
+        <select id="amb"></select></div>
+        <div class="si sx"><span class="lab">Cuándo</span><select id="hor" hidden aria-hidden="true" tabindex="-1"><option value="hoy">Hoy</option><option value="fut" selected>2049</option></select>
+        <div class="seg" role="group" aria-label="Horizonte"><button type="button" data-hor="hoy" aria-pressed="false">Hoy</button><button type="button" data-hor="fut" aria-pressed="true">2049</button></div></div>
+        <div class="si sx" id="spol"><label for="pol">Escenario PGI</label>
+        <select id="pol"></select></div>
+        <button type="button" class="sbtn" id="smas" aria-expanded="false">Más</button>
+        <button type="button" class="sbtn" id="advb" aria-expanded="false" aria-controls="drw">Ajustes</button>
+      </div></div>
+      <div class="views" role="group" aria-label="Qué ver"><button type="button" data-view="dat" aria-pressed="true">Datos</button><button type="button" data-view="map" aria-pressed="false">Mapa</button></div>
+      <section class="plate mapa" id="mapa" aria-label="Mapa y vista 3D">
+        <div class="mtop"><div class="vistas" role="tablist" aria-label="Vista"><button type="button" role="tab" id="v2d" aria-selected="true">Mapa</button><button type="button" role="tab" id="v3d" aria-selected="false">3D</button></div><div class="seg" role="group" aria-label="Color del mapa" id="mapm"><button type="button" data-m="prio" aria-pressed="true">Prioridad</button><button type="button" data-m="cambio" aria-pressed="false">Cambio frente a A</button><button type="button" data-m="rob" aria-pressed="false">Firmeza de «muy alta»</button><button type="button" data-m="var" aria-pressed="false">Un indicador</button></div><span class="msp"></span><div class="msz" role="group" aria-label="Altura del mapa"><button type="button" data-mh="t" aria-pressed="false">Tira</button><button type="button" data-mh="m" aria-pressed="true">Media</button><button type="button" data-mh="g" aria-pressed="false">Grande</button></div><button type="button" class="c3b" id="c3b" hidden aria-expanded="false" aria-controls="c3p">Ajustes 3D</button></div>
+        <div id="p2d"><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicador</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa de prioridad por sección censal"></svg><div class="tip" id="tip"></div></div>
+        <div class="leg" id="leg"></div></div>
+        <div id="p3d" hidden>
+          <div class="f3" id="fig3"><div class="load3" id="load3">Cargando la ciudad en 3D…</div><div class="loc3" id="loc3" aria-label="Minimapa: toca una sección para verla en 3D"><svg id="loc3svg" role="img" aria-label="Minimapa de secciones"></svg><p>Toca una sección</p></div></div>
+          <div class="leg3" id="leg3"></div>
+          <div class="c3p" id="c3p" hidden role="dialog" aria-label="Ajustes de la vista 3D"><div class="c3ph"><b>Ajustes de la vista 3D</b><button type="button" id="c3x">Cerrar</button></div>
+          <div class="c3">
+            <div><label for="c3amb">Ver</label><select id="c3amb"><option value="todo">Todo el municipio</option><option value="entorno">Una sección, con el entorno en gris</option><option value="sola">Solo una sección</option></select></div>
+            <div class="w2"><label for="c3pick_q">Sección</label><div class="pick" id="c3pick"></div><p class="hint" style="font-size:12px;color:#B9B6CC;margin:4px 0 0">Búscala por nombre, tócala en el minimapa o toca un edificio.</p><select id="c3sec" hidden aria-hidden="true" tabindex="-1"></select></div>
+            <div><label for="c3col">Color de los edificios</label><select id="c3col"><option value="prio">Prioridad de su sección (simulación)</option><option value="cambio">Cambio de prioridad frente a la referencia</option><option value="rob">Firmeza de «muy alta» con la incertidumbre</option><option value="sol">Horas de sol de tarde en la fachada</option><option value="svf">Apertura al cielo de la calle (SVF)</option><option value="anio">Año de construcción</option><option value="var">Un indicador de su sección</option></select></div><div id="c3varb" hidden><label for="c3var">Indicador</label><select id="c3var"></select></div>
+            <div class="w2"><div class="row"><label for="c3d">Día</label><output id="o_c3d"></output></div><div class="d3"><select id="c3mes" aria-label="Mes"><option value="0">enero</option><option value="1">febrero</option><option value="2">marzo</option><option value="3">abril</option><option value="4">mayo</option><option value="5" selected>junio</option><option value="6">julio</option><option value="7">agosto</option><option value="8">septiembre</option><option value="9">octubre</option><option value="10">noviembre</option><option value="11">diciembre</option></select><input type="range" id="c3d" min="1" max="31" value="21" aria-label="Día del mes"></div>
+              <div class="q3"><button type="button" data-q="2-20">Equinoccio (mar)</button><button type="button" data-q="5-21">Solsticio de verano</button><button type="button" data-q="8-22">Equinoccio (sep)</button><button type="button" data-q="11-21">Solsticio de invierno</button></div></div>
+            <div><div class="row"><label for="c3h">Hora oficial canaria</label><output id="o_c3h"></output></div><input type="range" id="c3h" min="5" max="21.5" step="0.0833333" value="17"><p class="sol3" id="sol3"></p></div>
+            <div><label class="chk"><input type="checkbox" id="c3uso" checked>Usos del suelo entre edificios (planeamiento)</label></div>
+            <div><label class="chk"><input type="checkbox" id="c3osm" checked>Calles, aceras, agua y árboles (OpenStreetMap)</label></div>
+            <div><label class="chk"><input type="checkbox" id="c3cob" checked>Cobertura del suelo fuera de la ciudad (SIOSE 2020)</label></div>
+            <div id="c3lidw" hidden><label class="chk"><input type="checkbox" id="c3lid" checked>Suelo LiDAR de 2 m con sombras reales de edificios, árboles y relieve (al elegir una sección)</label><label class="chk"><input type="checkbox" id="c3mds">Superficie LiDAR en bruto junto a la sección (en vez de los volúmenes de Catastro): árboles, pretiles y cubiertas a 2 m; de cerca se ve escalonada</label></div>
+            <div><label for="c3smod">Sombras</label><select id="c3smod"><option value="inst">En un instante</option><option value="dia">Acumuladas en el día (más oscuro, más horas de sombra)</option><option value="no">Sin sombras</option></select><button type="button" id="c3play">▶ Animar el día</button></div>
+          </div>
+
+          <p class="n3" id="n3"></p>
+          </div>          <p class="n3" id="n3cob">La ciudad 3D tiene, por ahora, los edificios de los 31 municipios de Tenerife (Catastro); las otras islas llegarán. Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
+        </div>
+      </section>
+      <nav class="tabs" role="tablist" aria-label="Secciones del gemelo" id="tabs"><a role="tab" href="#resumen" id="tab-resumen" aria-controls="p-resumen" aria-selected="false" tabindex="-1">Resumen</a><a role="tab" href="#indicadores" id="tab-indicadores" aria-controls="p-indicadores" aria-selected="false" tabindex="-1">Indicadores</a><a role="tab" href="#mi-seccion" id="tab-mi-seccion" aria-controls="p-mi-seccion" aria-selected="false" tabindex="-1">Mi sección</a><a role="tab" href="#comparar" id="tab-comparar" aria-controls="p-comparar" aria-selected="false" tabindex="-1">Comparar</a><a role="tab" href="#prioridades" id="tab-prioridades" aria-controls="p-prioridades" aria-selected="false" tabindex="-1">Prioridades</a><a role="tab" href="#hoy" id="tab-hoy" aria-controls="p-hoy" aria-selected="false" tabindex="-1">Hoy</a><a role="tab" href="#metodo" id="tab-metodo" aria-controls="p-metodo" aria-selected="false" tabindex="-1">Método</a></nav>
+      <section class="pane" role="tabpanel" id="p-resumen" aria-labelledby="tab-resumen" hidden>
+        <p class="plead"></p>
+        <h1 id="titulo">Gemelo digital de Canarias: simulación a 2049</h1>
+<p class="sub" id="lead">1.392 secciones censales de Canarias, cruzando peligros y vulnerabilidad: el índice PENSARes v12 (criterio socioeconómico recalculado con la renta y el censo de 2024) o los indicadores que elijas, uno a uno o combinados. <b>Hoy</b> usa el censo y los avisos de AEMET en vigor; <b>2049</b> usa el modelo PGI y las proyecciones climáticas. Elige un escenario guiado o ajusta los controles, y compáralo con otro.</p>
+<div class="kpis" id="kpis"></div><div class="guia"><h2>¿Primera vez?</h2><ol><li><b>Elige cómo medir</b>El índice PENSARes o tus propios indicadores. <button type="button" class="lnk" data-go="indicadores">Elegir indicadores</button></li><li><b>Mira el mapa</b>En rojo, lo vulnerable y con peligro. <button type="button" class="lnk" data-mhgo="g">Ver el mapa grande</button></li><li><b>Abre tu sección</b>Por barrio, calle o colegio. <button type="button" class="lnk" data-go="mi-seccion" data-foco="fpick_q">Buscar mi sección</button></li></ol></div><section class="esc" aria-labelledby="esch"><h2 id="esch">Escenarios guiados</h2><p class="note" style="margin:0">Cada tarjeta fija los controles y explica qué supone; la cifra es la población de 16+ en prioridad muy alta. Después puedes retocar cualquier control.</p><div class="cards" id="cards"></div><p class="escv" id="escv"></p></section>
+
+      </section>
+      <section class="pane" role="tabpanel" id="p-indicadores" aria-labelledby="tab-indicadores" hidden>
+        <p class="plead">Elige con qué se mide la vulnerabilidad: el índice PENSARes, un indicador o varios combinados. El mapa se colorea con tu elección.</p>
+        <nav class="subn" aria-label="Ir a"><button type="button" data-to="fsvul">Cómo medir</button><button type="button" data-to="expl">Explorar uno a uno</button></nav><fieldset id="fsvul"><legend>Cómo medir</legend>
+        <div class="modos" role="group" aria-label="Cómo medir la vulnerabilidad"><button type="button" data-vm="comp" aria-pressed="true"><b>Índice PENSARes</b>Media de los 6 criterios (v12)</button><button type="button" data-vm="ind" aria-pressed="false"><b>Un indicador</b>Renta, paro, aire, calor…</button><button type="button" data-vm="mix" aria-pressed="false"><b>Varios combinados</b>Tu propio índice</button></div>
+        <input type="search" id="vq" class="vq" placeholder="Busca un indicador: renta, paro, NO₂, ladera, sombra…" aria-label="Buscar indicador" hidden>
         <div id="vindb" hidden><label for="vind">Indicador</label><select id="vind"></select></div>
         <div id="vmixb" hidden><p class="note" style="margin-top:8px">Marca los indicadores que quieres combinar. Cada uno se pasa a su percentil en su isla (en Canarias, si el umbral es de toda Canarias), en el sentido en que es desfavorable, y se hace la media.</p><div class="vmix" id="vmix"></div></div>
         <div class="row"><label for="pct">Vulnerabilidad alta: percentil del año base</label><output id="o_pct"></output></div><input type="range" id="pct" min="50" max="95" step="1" value="75">
         <p class="note" id="vmednota"></p>
       </fieldset>
-      <fieldset><legend>Cuándo y qué peligro</legend>
-        <select id="hor" hidden aria-hidden="true" tabindex="-1"><option value="hoy">Hoy</option><option value="fut" selected>2049</option></select>
-        <div class="seg" role="group" aria-label="Horizonte"><button type="button" data-hor="hoy" aria-pressed="false">Hoy</button><button type="button" data-hor="fut" aria-pressed="true">2049 (proyección)</button></div>
+<section class="expl" id="expl" aria-labelledby="exh"><h2 id="exh">Explorar los indicadores uno a uno</h2>
+        <p class="note" style="margin:0 0 10px">Cada indicador socioeconómico, demográfico, de edificación, de riesgo o de clima por separado, en las secciones de <b id="examb"></b>: cómo se reparte, qué municipios y secciones destacan, y cómo se relaciona con la prioridad y con otro indicador.</p>
+        <div class="exc"><div><label for="ex1">Indicador</label><select id="ex1"></select></div><div><label for="ex2">Compararlo con</label><select id="ex2"></select></div></div>
+        <div class="acts" style="margin:10px 0 4px"><button type="button" id="exmapa">Verlo en el mapa</button><button type="button" id="exusar">Medir la vulnerabilidad con este indicador</button><button type="button" id="excsv">Descargar todos los indicadores (CSV)</button></div>
+        <div id="exres"></div>
+      </section>
+
+      </section>
+      <section class="pane" role="tabpanel" id="p-mi-seccion" aria-labelledby="tab-mi-seccion" hidden>
+        <p class="plead">Por qué una sección está en su nivel: criterios, peligros y lo firme que es el resultado. Con la vista 3D ya abierta, el mapa pasa a 3D.</p>
+        <section class="ficha" id="ficha" aria-labelledby="fichah"><h2 id="fichah">Por qué cada sección está en su nivel</h2>
+        <div class="fh"><div><label for="fpick_q">Sección</label><div class="pick" id="fpick"></div><p class="note">Escribe un barrio o núcleo, una calle, un colegio, un centro de salud o el código; o toca una sección en el mapa o en las tablas.</p><select id="fsec" hidden aria-hidden="true" tabindex="-1"></select></div></div>
+        <div id="fichab"></div>
+      </section>
+
+      </section>
+      <section class="pane" role="tabpanel" id="p-comparar" aria-labelledby="tab-comparar" hidden>
+        <p class="plead">Dos escenarios lado a lado y las secciones que cambian de nivel. Mientras esta pestaña está abierta, el mapa muestra el cambio frente a A.</p>
+        <section class="cmpp" id="cmpp" aria-labelledby="cmph"><h2 id="cmph">Comparar escenarios</h2>
+        <div class="ctr"><div><label for="refA">Referencia (A)</label><select id="refA"></select></div><button type="button" id="fijaA">Fijar lo que veo como referencia</button></div>
+        <div class="ab" id="ab"></div>
+        <div class="chg" id="chg"></div>
+        <h3 style="font-size:16px;margin:16px 0 6px">De dónde viene cada sección</h3>
+        <p class="note" style="margin:0 0 8px">Filas: prioridad en A; columnas: prioridad en B (lo que ves). Número de secciones y población de 16+ en B. A la izquierda de la diagonal (rojo), secciones que empeoran; a la derecha (azul), que mejoran.</p>
+        <div class="scroll"><table class="mat" id="mat"></table></div>
+        <h3 style="font-size:16px;margin:16px 0 6px">Secciones que cambian de nivel</h3>
+        <div class="scroll tall"><table id="ctab"><thead><tr><th>Sección</th><th>Municipio</th><th>A → B</th><th class="n">Pob. 16+ (B)</th><th>Por qué cambia</th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      </section>
+      <section class="pane" role="tabpanel" id="p-prioridades" aria-labelledby="tab-prioridades" hidden>
+        <p class="plead">Dónde actuar primero: por política, por municipio, qué peligro pesa e infraestructuras expuestas.</p>
+        <nav class="subn" aria-label="Ir a"><button type="button" data-to="pp-pol">Por política</button><button type="button" data-to="pp-mun">Municipios y peligro</button><button type="button" data-to="secinf">Infraestructuras</button><button type="button" data-to="pp-lista">Lista</button></nav><div class="grid2">
+        <section id="pp-pol"><h2>Prioridad muy alta según la política</h2><p class="note" style="margin:0 0 8px">Población de 16+ años en 2049 con los umbrales actuales; en negrita, la política elegida.</p><div class="bars" id="cmp"></div></section>
+        <section id="pp-mun"><h2>Reparto por municipio</h2><p class="note" style="margin:0 0 8px" id="munnota"></p><div id="mun"></div><h2 style="margin-top:18px">Qué peligro pesa</h2><div class="bars" id="haz"></div></section>
+      </div>
+<section style="margin-top:24px" id="secinf"><h2>Infraestructuras críticas expuestas</h2><p class="note" style="margin:0 0 8px">Número en secciones de prioridad muy alta, sobre el total del ámbito; entre paréntesis, las que están en secciones con algún peligro. Las líneas, en kilómetros.</p><div class="bars" id="infb"></div></section>
+<section style="margin-top:24px" id="pp-lista"><h2>Secciones en prioridad muy alta</h2><div class="scroll"><table id="tab"><thead><tr><th>Sección</th><th>Municipio</th><th class="n">Pob. 16+ 2049</th><th class="n" id="thv">Vulnerab.</th><th>Peligros</th><th class="n">Infraestr.</th><th class="n">Firmeza</th></tr></thead><tbody></tbody></table></div><div class="pager" id="pager"></div></section>
+
+      </section>
+      <section class="pane" role="tabpanel" id="p-hoy" aria-labelledby="tab-hoy" hidden>
+        <p class="plead">Lo que pasa ahora: avisos de AEMET en vigor, calidad del aire y últimos datos. Se actualiza dos veces al día.</p>
+        <p class="note" id="hoyvacio">Todavía no han llegado los datos de hoy (sombra digital).</p><section class="sombra" id="sombra" hidden><h2>Sombra digital: estado actual</h2><div id="sombrab"></div></section>
+
+      </section>
+      <section class="pane" role="tabpanel" id="p-metodo" aria-labelledby="tab-metodo" hidden>
+        <p class="plead">De dónde salen los datos, cuánta incertidumbre tienen, qué significa cada término y cómo citar.</p>
+        <p class="note" style="margin-top:16px" id="fuente"></p>
+<div class="glos"><h2>Glosario</h2><dl><dt>Sección censal</dt><dd>Unidad territorial del INE, de unos 1.000 a 2.500 habitantes; el gemelo trabaja con las 1.399 de Canarias.</dd><dt>Vulnerabilidad</dt><dd>Índice PENSARes v12 (media geométrica de seis criterios: socioeconómico, riesgos, edificación, demográfico, accesibilidad y climático) o los indicadores que elijas. «Alta» es estar por encima del percentil elegido.</dd><dt>Peligro</dt><dd>Exposición de la sección a incendio (ZARI, FWI), costa (PIMA, ARPSI), geotecnia, calor en la vivienda, avisos de AEMET y, si se activan, aire y RIESGOMAP.</dd><dt>Prioridad</dt><dd>Cruce de vulnerabilidad y peligro: muy alta (vulnerable y con peligro), alta (vulnerable), media (con peligro) y baja.</dd><dt>PGI</dt><dd>Modelo socioeconómico por isla que proyecta población y pobreza hasta 2049 con cada política.</dd><dt>Firmeza</dt><dd>Parte de las 200 repeticiones, moviendo umbrales (y datos, si se elige), en las que la sección sigue en «muy alta».</dd></dl></div>
+        <div class="glos"><h2>Cómo citar</h2><p id="cita">PENSARes (2026). Gemelo digital multivulnerabilidad de Canarias. Universidad de La Laguna. https://scorqui.github.io/pensares-site/gemelo/</p><button type="button" id="citab">Copiar la cita</button> <span class="note" id="citao" aria-live="polite"></span></div>
+      </section>
+    <aside class="drw" id="drw" aria-label="Ajustes avanzados" aria-hidden="true">
+      <div class="drwh"><h2>Ajustes avanzados</h2><button type="button" id="drwx">Cerrar</button></div>
+      <div class="drwb"><form class="ctl" id="f" autocomplete="off">
+      <fieldset><legend>Dónde</legend>
+        <label for="vref">Umbral de vulnerabilidad calculado sobre</label>
+        <select id="vref"><option value="isla" selected>Cada isla</option><option value="can">Toda Canarias</option><option value="amb">Solo el ámbito elegido</option></select>
+        <p class="note" id="ambnota"></p>
+      </fieldset>
+            <fieldset><legend>Cuándo y qué peligro</legend>
         <p class="note" id="hornota"></p>
         <label for="foco">Peligro que se analiza</label>
         <select id="foco"></select>
         <p class="note" id="foconota"></p>
       </fieldset>
       <fieldset id="fspgi"><legend>Escenario PGI (cada isla)</legend>
-        <label for="pol">Política</label>
-        <select id="pol"></select>
         <label for="modo">Islas</label>
         <select id="modo"><option value="acopladas">Archipiélago acoplado (comercio y migración)</option><option value="aisladas">Isla aislada</option></select>
         <label for="pga" id="pgal" hidden>Año de la proyección</label>
@@ -272,68 +477,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <div class="acts"><button type="button" id="reset">Volver a los valores por defecto</button><button type="button" id="copy">Copiar resultados (CSV)</button></div>
       <p class="note" id="copied" aria-live="polite"></p>
     </form>
-    <div class="main">
-      <section class="esc" aria-labelledby="esch"><h2 id="esch">Escenarios guiados</h2><p class="note" style="margin:0">Cada tarjeta fija los controles y explica qué supone; la cifra es la población de 16+ en prioridad muy alta. Después puedes retocar cualquier control.</p><div class="cards" id="cards"></div><p class="escv" id="escv"></p></section>
-      <div class="vistas" role="tablist" aria-label="Vista"><button type="button" role="tab" id="v2d" aria-selected="true">Secciones</button><button type="button" role="tab" id="v3d" aria-selected="false">Ciudad 3D</button></div>
-      <div class="plate">
-        <div id="p2d"><div class="seg" role="group" aria-label="Color del mapa" id="mapm"><button type="button" data-m="prio" aria-pressed="true">Prioridad</button><button type="button" data-m="cambio" aria-pressed="false">Cambio frente a A</button><button type="button" data-m="rob" aria-pressed="false">Firmeza de «muy alta»</button><button type="button" data-m="var" aria-pressed="false">Un indicador</button></div><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicador</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa de prioridad por sección censal"></svg><div class="tip" id="tip"></div></div>
-        <div class="leg" id="leg"></div></div>
-        <div id="p3d" hidden>
-          <div class="f3" id="fig3"><div class="load3" id="load3">Cargando la ciudad en 3D…</div><div class="loc3" id="loc3" aria-label="Minimapa: toca una sección para verla en 3D"><svg id="loc3svg" role="img" aria-label="Minimapa de secciones"></svg><p>Toca una sección</p></div></div>
-          <div class="leg3" id="leg3"></div>
-          <div class="c3">
-            <div><label for="c3amb">Ver</label><select id="c3amb"><option value="todo">Todo el municipio</option><option value="entorno">Una sección, con el entorno en gris</option><option value="sola">Solo una sección</option></select></div>
-            <div class="w2"><label for="c3pick_q">Sección</label><div class="pick" id="c3pick"></div><p class="hint" style="font-size:12px;color:#B9B6CC;margin:4px 0 0">Búscala por nombre, tócala en el minimapa o toca un edificio.</p><select id="c3sec" hidden aria-hidden="true" tabindex="-1"></select></div>
-            <div><label for="c3col">Color de los edificios</label><select id="c3col"><option value="prio">Prioridad de su sección (simulación)</option><option value="cambio">Cambio de prioridad frente a la referencia</option><option value="rob">Firmeza de «muy alta» con la incertidumbre</option><option value="sol">Horas de sol de tarde en la fachada</option><option value="svf">Apertura al cielo de la calle (SVF)</option><option value="anio">Año de construcción</option><option value="var">Un indicador de su sección</option></select></div><div id="c3varb" hidden><label for="c3var">Indicador</label><select id="c3var"></select></div>
-            <div class="w2"><div class="row"><label for="c3d">Día</label><output id="o_c3d"></output></div><div class="d3"><select id="c3mes" aria-label="Mes"><option value="0">enero</option><option value="1">febrero</option><option value="2">marzo</option><option value="3">abril</option><option value="4">mayo</option><option value="5" selected>junio</option><option value="6">julio</option><option value="7">agosto</option><option value="8">septiembre</option><option value="9">octubre</option><option value="10">noviembre</option><option value="11">diciembre</option></select><input type="range" id="c3d" min="1" max="31" value="21" aria-label="Día del mes"></div>
-              <div class="q3"><button type="button" data-q="2-20">Equinoccio (mar)</button><button type="button" data-q="5-21">Solsticio de verano</button><button type="button" data-q="8-22">Equinoccio (sep)</button><button type="button" data-q="11-21">Solsticio de invierno</button></div></div>
-            <div><div class="row"><label for="c3h">Hora oficial canaria</label><output id="o_c3h"></output></div><input type="range" id="c3h" min="5" max="21.5" step="0.0833333" value="17"><p class="sol3" id="sol3"></p></div>
-            <div><label class="chk"><input type="checkbox" id="c3uso" checked>Usos del suelo entre edificios (planeamiento)</label></div>
-            <div><label class="chk"><input type="checkbox" id="c3osm" checked>Calles, aceras, agua y árboles (OpenStreetMap)</label></div>
-            <div><label class="chk"><input type="checkbox" id="c3cob" checked>Cobertura del suelo fuera de la ciudad (SIOSE 2020)</label></div>
-            <div id="c3lidw" hidden><label class="chk"><input type="checkbox" id="c3lid" checked>Suelo LiDAR de 2 m con sombras reales de edificios, árboles y relieve (al elegir una sección)</label><label class="chk"><input type="checkbox" id="c3mds">Superficie LiDAR en bruto junto a la sección (en vez de los volúmenes de Catastro): árboles, pretiles y cubiertas a 2 m; de cerca se ve escalonada</label></div>
-            <div><label for="c3smod">Sombras</label><select id="c3smod"><option value="inst">En un instante</option><option value="dia">Acumuladas en el día (más oscuro, más horas de sombra)</option><option value="no">Sin sombras</option></select><button type="button" id="c3play">▶ Animar el día</button></div>
-          </div>
-          <p class="n3" id="n3cob">La ciudad 3D tiene, por ahora, los edificios de los 31 municipios de Tenerife (Catastro); las otras islas llegarán. Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
-          <p class="n3" id="n3"></p>
-        </div>
-      </div>
-      <div class="kpis" id="kpis"></div>
-      <section class="expl" id="expl" aria-labelledby="exh"><h2 id="exh">Explorar los indicadores uno a uno</h2>
-        <p class="note" style="margin:0 0 10px">Cada indicador socioeconómico, demográfico, de edificación, de riesgo o de clima por separado, en las secciones de <b id="examb"></b>: cómo se reparte, qué municipios y secciones destacan, y cómo se relaciona con la prioridad y con otro indicador.</p>
-        <div class="exc"><div><label for="ex1">Indicador</label><select id="ex1"></select></div><div><label for="ex2">Compararlo con</label><select id="ex2"></select></div></div>
-        <div class="acts" style="margin:10px 0 4px"><button type="button" id="exmapa">Verlo en el mapa</button><button type="button" id="exusar">Medir la vulnerabilidad con este indicador</button><button type="button" id="excsv">Descargar todos los indicadores (CSV)</button></div>
-        <div id="exres"></div>
-      </section>
-      <section class="ficha" id="ficha" aria-labelledby="fichah"><h2 id="fichah">Por qué cada sección está en su nivel</h2>
-        <div class="fh"><div><label for="fpick_q">Sección</label><div class="pick" id="fpick"></div><p class="note">Escribe un barrio o núcleo, una calle, un colegio, un centro de salud o el código; o toca una sección en el mapa o en las tablas.</p><select id="fsec" hidden aria-hidden="true" tabindex="-1"></select></div></div>
-        <div id="fichab"></div>
-      </section>
-      <section class="cmpp" id="cmpp" aria-labelledby="cmph"><h2 id="cmph">Comparar escenarios</h2>
-        <div class="ctr"><div><label for="refA">Referencia (A)</label><select id="refA"></select></div><button type="button" id="fijaA">Fijar lo que veo como referencia</button></div>
-        <div class="ab" id="ab"></div>
-        <div class="chg" id="chg"></div>
-        <h3 style="font-size:16px;margin:16px 0 6px">De dónde viene cada sección</h3>
-        <p class="note" style="margin:0 0 8px">Filas: prioridad en A; columnas: prioridad en B (lo que ves). Número de secciones y población de 16+ en B. A la izquierda de la diagonal (rojo), secciones que empeoran; a la derecha (azul), que mejoran.</p>
-        <div class="scroll"><table class="mat" id="mat"></table></div>
-        <h3 style="font-size:16px;margin:16px 0 6px">Secciones que cambian de nivel</h3>
-        <div class="scroll tall"><table id="ctab"><thead><tr><th>Sección</th><th>Municipio</th><th>A → B</th><th class="n">Pob. 16+ (B)</th><th>Por qué cambia</th></tr></thead><tbody></tbody></table></div>
-      </section>
-      <section class="sombra" id="sombra" hidden><h2>Sombra digital: estado actual</h2><div id="sombrab"></div></section>
-      <div class="grid2">
-        <section><h2>Prioridad muy alta según la política</h2><p class="note" style="margin:0 0 8px">Población de 16+ años en 2049 con los umbrales actuales; en negrita, la política elegida.</p><div class="bars" id="cmp"></div></section>
-        <section><h2>Reparto por municipio</h2><p class="note" style="margin:0 0 8px" id="munnota"></p><div id="mun"></div><h2 style="margin-top:18px">Qué peligro pesa</h2><div class="bars" id="haz"></div></section>
-      </div>
-      <section style="margin-top:24px" id="secinf"><h2>Infraestructuras críticas expuestas</h2><p class="note" style="margin:0 0 8px">Número en secciones de prioridad muy alta, sobre el total del ámbito; entre paréntesis, las que están en secciones con algún peligro. Las líneas, en kilómetros.</p><div class="bars" id="infb"></div></section>
-      <section style="margin-top:24px"><h2>Secciones en prioridad muy alta</h2><div class="scroll"><table id="tab"><thead><tr><th>Sección</th><th>Municipio</th><th class="n">Pob. 16+ 2049</th><th class="n" id="thv">Vulnerab.</th><th>Peligros</th><th class="n">Infraestr.</th><th class="n">Firmeza</th></tr></thead><tbody></tbody></table></div></section>
-      <p class="note" style="margin-top:16px" id="fuente"></p>
-    </div>
+</div>
+    </aside>
   </div>
 </div>
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261210h',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261210i',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -645,7 +796,7 @@ let PK=[],MATCH={};
 // una sola sección elegida para la ficha, el 3D y el minimapa
 function elige(i,{ir=false,zoom=true}={}){i=+i;FI=i;$('fsec').value=i;$('c3sec').value=i;for(const p of PK)p.set(i);ficha();loc3();
   if(DK){if(zoom&&modo3()==='todo')$('c3amb').value='entorno';pinta3();if(zoom&&modo3()!=='todo')enfoca3()}
-  if(ir)$('ficha').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+  if(ir&&window.irTab)irTab('mi-seccion');if(ir)$('ficha').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 let LOCD=null;
 function loc3(){const svg=$('loc3svg');if(!svg||!geo||!res.length)return;
   if(!LOCD){const W=300,H=207,k=Math.min(W/(geo.x1-geo.x0),H/(geo.y1-geo.y0)),ox=(W-(geo.x1-geo.x0)*k)/2,oy=(H-(geo.y1-geo.y0)*k)/2;
@@ -804,14 +955,14 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
   try{const sv=JSON.parse(localStorage.getItem('gemeloSCLL')||'null');if(sv&&sv.pol==='base'&&!sv.hor){sv.hor='hoy';sv.pol='Tendencial'}if(sv){if(sv.cats)for(const k of Object.keys(CAT))if($('c_'+k))$('c_'+k).checked=sv.cats.includes(k);}if(sv&&typeof sv.vmix==='string'&&sv.vmix){const m=sv.vmix.split(',');for(const x of document.querySelectorAll('#vmix input'))x.checked=m.includes(x.value)}if(sv)for(const[k,v]of Object.entries(sv)){const el=$(k);if(k==='vmix')continue;if(!el)continue;if(el.type==='checkbox')el.checked=v;else if([...(el.options||[])].some(o=>o.value===String(v))||el.type==='range')el.value=v}}catch(e){}
   $('fuente').textContent=d.fuente+'. Umbrales y puente: hipótesis de trabajo, no resultados validados.';
   $('load').hidden=true;$('app').hidden=false;
-  fetch(vq('sombra.json')).then(r=>r.ok?r.json():null).then(sb=>{if(sb){sombra(sb);upd()}}).catch(()=>{});
-  $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
+  fetch(vq('sombra.json')).then(r=>r.ok?r.json():null).then(sb=>{if(sb){sombra(sb);upd();$('hoyvacio').hidden=true;if(AVI.size||AVIA.size)$('tab-hoy').classList.add('alerta')}}).catch(()=>{});
+  for(const el of [$('f'),$('strip'),$('fsvul')]){el.addEventListener('input',upd);el.addEventListener('change',upd)}
   for(const b of document.querySelectorAll('[data-hor]'))b.addEventListener('click',()=>{$('hor').value=b.dataset.hor;upd()});
   for(const b of document.querySelectorAll('#mapm button'))b.addEventListener('click',()=>{MAPM=b.dataset.m;paint();upd()});
   $('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)aplica(ESC.find(x=>x.id===b.dataset.e))});
   $('refA').addEventListener('change',upd);
   for(const id of ['ex1','ex2'])$(id).addEventListener('change',explora);
-  $('exmapa').addEventListener('click',()=>{$('mvar').value=$('ex1').value;$('c3var').value=$('ex1').value;MAPM='var';vista('2d');paint();upd();$('fig').scrollIntoView({behavior:'smooth',block:'center'})});
+  $('exmapa').addEventListener('click',()=>{$('mvar').value=$('ex1').value;$('c3var').value=$('ex1').value;MAPM='var';vista('2d');paint();upd();if(window.irVista)irVista('map')});
   $('exusar').addEventListener('click',()=>{$('vmed').value='ind';$('vind').value=$('ex1').value;upd();$('fsvul').scrollIntoView({behavior:'smooth',block:'nearest'})});
   $('excsv').addEventListener('click',()=>{const b=new Blob(['\ufeff'+csvInd()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`gemelo_indicadores_${AMB}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
   $('amb').addEventListener('change',()=>{setAmb();draw()});
@@ -824,7 +975,7 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
   $('map').addEventListener('mousemove',tip);$('map').addEventListener('mouseleave',()=>$('tip').style.display='none');
   $('map').addEventListener('click',tip);
   upd();const ro=new ResizeObserver(draw);ro.observe($('map'));
-  if(location.hash==='#ciudad-3d')vista('3d');
+  if(location.hash==='#ciudad-3d'){vista('3d');history.replaceState(null,'','#mi-seccion')}window.tabsIni&&tabsIni();
 }).catch(()=>{$('load').textContent='No se pudieron cargar los datos (datos.json).'});
 
 /* ---------- vista 3D ---------- */
@@ -1208,7 +1359,7 @@ async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3
     if(esc3(sec3())!==ESC3||fuera3(sec3()))cambia3();
   }catch(e){L.style.display='';L.textContent='No se pudo cargar la vista 3D: '+e.message;cargando3=false}}
 function vista(v){const tres=v==='3d';$('v2d').setAttribute('aria-selected',!tres);$('v3d').setAttribute('aria-selected',tres);$('p2d').hidden=tres;$('p3d').hidden=!tres;
-  try{history.replaceState(null,'',tres?'#ciudad-3d':location.pathname+location.search)}catch(e){}if(tres){abrir3d();loc3()}}
+  $('mapa').classList.toggle('es3d',tres);$('c3b').hidden=!tres;if(!tres){$('c3p').hidden=true;$('c3b').setAttribute('aria-expanded','false')}if(tres){abrir3d();loc3()}}
 $('v2d').addEventListener('click',()=>vista('2d'));$('v3d').addEventListener('click',()=>vista('3d'));
 for(const id of ['c3col','c3mes','c3d','c3h','c3smod','c3uso','c3osm','c3cob','c3lid','c3mds'])$(id).addEventListener('input',pinta3);
 for(const q of document.querySelectorAll('.q3 button'))q.addEventListener('click',()=>{const[m,d]=q.dataset.q.split('-');$('c3mes').value=m;$('c3d').value=d;pinta3()});
@@ -1219,6 +1370,75 @@ $('c3play').addEventListener('click',()=>{if(juego){clearInterval(juego);juego=n
   if($('c3smod').value!=='inst')$('c3smod').value='inst';
   $('c3play').textContent='■ Parar';const el=$('c3h'),lento=matchMedia('(prefers-reduced-motion: reduce)').matches,[sa,pu]=salida3();
   juego=setInterval(()=>{let v=+el.value+(lento?.5:1/6);if(sa!=null&&(v>pu||v<sa-.25))v=Math.max(+el.min,sa-.25);if(v>+el.max)v=+el.min;el.value=v;pinta3()},lento?1200:modo3()==='sola'?90:180)});
+/* ---------- v32: pestañas, mapa fijo arriba, panel de ajustes; en el móvil, Datos | Mapa ---------- */
+{
+const TABS=['resumen','indicadores','mi-seccion','comparar','prioridades','hoy','metodo'];
+const app=$('app'),bar=$('bar'),root=document.documentElement,lento=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const movil=()=>matchMedia('(max-width:760px)').matches;
+let tabAct=null,mPrev=null,auto3=false,pg=0;const PG=25;
+// altura del mapa
+const MH={t:'26svh',m:'48svh',g:'76svh'};
+const setMh=k=>{if(!MH[k])k='m';root.style.setProperty('--mh',MH[k]);for(const b of document.querySelectorAll('[data-mh]'))b.setAttribute('aria-pressed',b.dataset.mh===k);try{localStorage.setItem('gemelo_mh',k)}catch(e){}};
+try{setMh(localStorage.getItem('gemelo_mh')||'m')}catch(e){setMh('m')}
+const fitBar=()=>root.style.setProperty('--barh',bar.offsetHeight+'px');const roBar=new ResizeObserver(fitBar);roBar.observe(bar);
+// móvil: Datos | Mapa
+window.irVista=v=>{app.classList.toggle('vmap',v==='map');app.classList.toggle('vdat',v!=='map');for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===v);if(movil())scrollTo(0,0)};
+app.classList.add('vdat');
+// el mapa sigue a la pestaña
+const bm=m=>document.querySelector(`#mapm [data-m="${m}"]`);
+function mapaPara(t){
+  if(t==='comparar'){if(MAPM!=='cambio'){mPrev=MAPM;bm('cambio').click()}}
+  else if(mPrev!==null){if(MAPM==='cambio')bm(mPrev).click();mPrev=null}
+  if(t==='mi-seccion'){if(DK&&!movil()&&$('p3d').hidden){vista('3d');auto3=true}}
+  else if(auto3){if(!$('p3d').hidden)vista('2d');auto3=false}}
+// pestañas
+function show(t,{scroll=true}={}){if(!TABS.includes(t))t='resumen';const cambia=t!==tabAct;tabAct=t;
+  for(const x of TABS){const on=x===t;$('p-'+x).hidden=!on;const a=$('tab-'+x);a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;if(on&&cambia)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+  if(cambia){mapaPara(t);if(t==='prioridades')pagina();if(t==='indicadores')syncVm()}
+  if(scroll&&cambia){const y=$('tabs').getBoundingClientRect().top+scrollY-bar.offsetHeight-(movil()?60:$('mapa').offsetHeight+18);if(scrollY>y)scrollTo(0,Math.max(0,y))}
+  try{localStorage.setItem('gemelo_tab',t)}catch(e){}}
+window.irTab=t=>{if(location.hash!=='#'+t)history.pushState(null,'','#'+t);show(t);if(movil())irVista('dat')};
+addEventListener('hashchange',()=>{show(location.hash.slice(1));if(movil())irVista('dat')});
+addEventListener('popstate',()=>show(location.hash.slice(1)));
+window.tabsIni=()=>{let t=location.hash.slice(1);if(!TABS.includes(t)){try{t=localStorage.getItem('gemelo_tab')}catch(e){}if(!TABS.includes(t))t='resumen';history.replaceState(null,'','#'+t)}show(t,{scroll:false})};
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const i=TABS.indexOf(tabAct),j=(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;irTab(TABS[j]);$('tab-'+TABS[j]).focus()});
+// cómo medir: tarjetas y buscador de indicadores
+function syncVm(){const v=$('vmed').value;for(const b of document.querySelectorAll('[data-vm]'))b.setAttribute('aria-pressed',b.dataset.vm===v);$('vq').hidden=v==='comp'}
+$('vmed').addEventListener('change',syncVm);
+const moVm=new MutationObserver(syncVm);moVm.observe($('vmednota'),{childList:true,characterData:true,subtree:true});
+$('vq').addEventListener('input',()=>{const q=sinAc($('vq').value.trim());let g=null,gv=false;
+  for(const el of $('vmix').children){if(el.classList.contains('vg')){if(g)g.hidden=!gv;g=el;gv=false;continue}const ok=!q||sinAc(el.textContent).includes(q);el.hidden=!ok;gv=gv||ok}if(g)g.hidden=!gv;
+  for(const o of $('vind').options)o.hidden=!!q&&!sinAc(o.textContent).includes(q)});
+// el escenario PGI no cuenta para «Hoy»
+const moPgi=new MutationObserver(()=>{$('spol').hidden=$('fspgi').hidden});moPgi.observe($('fspgi'),{attributes:true,attributeFilter:['hidden']});$('spol').hidden=$('fspgi').hidden;
+// lista de prioridad muy alta, de 25 en 25
+function pagina(){const tb=$('tab').tBodies[0],rs=[...tb.rows],n=rs.length,np=Math.max(1,Math.ceil(n/PG));if(pg>=np)pg=np-1;
+  rs.forEach((r,i)=>{r.hidden=i<pg*PG||i>=(pg+1)*PG});
+  $('pager').innerHTML=(n>PG?`<span>${pg*PG+1}–${Math.min(n,(pg+1)*PG)} de ${fmt(n)} secciones</span><button type="button" data-pg="-1"${pg?'':' disabled'}>Anterior</button><button type="button" data-pg="1"${pg<np-1?'':' disabled'}>Siguiente</button>`:`<span>${fmt(n)} secciones</span>`)+'<button type="button" id="pcsv">Descargar CSV</button>'}
+const moTab=new MutationObserver(()=>{pg=0;pagina()});moTab.observe($('tab').tBodies[0],{childList:true});
+$('pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b){pg+=+b.dataset.pg;pagina();$('pp-lista').scrollIntoView({behavior:lento()?'auto':'smooth'});return}
+  if(e.target.closest('#pcsv')){const bl=new Blob(['﻿'+csv()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`gemelo_resultados_${AMB}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}});
+// panel de ajustes avanzados
+const drw=$('drw'),advb=$('advb');
+const panel=o=>{drw.classList.toggle('open',o);drw.setAttribute('aria-hidden',!o);advb.setAttribute('aria-expanded',o);if(o)$('drwx').focus();else advb.focus()};
+advb.addEventListener('click',()=>panel(!drw.classList.contains('open')));$('drwx').addEventListener('click',()=>panel(false));
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(drw.classList.contains('open'))panel(false);else if(!$('c3p').hidden){$('c3p').hidden=true;$('c3b').setAttribute('aria-expanded','false');$('c3b').focus()}});
+// ajustes de la vista 3D, sobre el propio 3D
+$('c3b').addEventListener('click',()=>{const o=$('c3p').hidden;$('c3p').hidden=!o;$('c3b').setAttribute('aria-expanded',o)});
+$('c3x').addEventListener('click',()=>{$('c3p').hidden=true;$('c3b').setAttribute('aria-expanded','false');$('c3b').focus()});
+// franja en el móvil
+$('smas').addEventListener('click',()=>{const o=!$('strip').classList.contains('open');$('strip').classList.toggle('open',o);$('smas').setAttribute('aria-expanded',o)});
+// atajos
+document.addEventListener('click',e=>{const t=e.target;
+  const g=t.closest('[data-go]');if(g){irTab(g.dataset.go);if(g.dataset.foco)setTimeout(()=>$(g.dataset.foco)?.focus(),60)}
+  const h=t.closest('[data-mh]');if(h)setMh(h.dataset.mh);
+  const hg=t.closest('[data-mhgo]');if(hg){setMh(hg.dataset.mhgo);if(movil())irVista('map');else scrollTo({top:0,behavior:lento()?'auto':'smooth'})}
+  const s=t.closest('[data-to]');if(s)$(s.dataset.to)?.scrollIntoView({behavior:lento()?'auto':'smooth'});
+  const v=t.closest('[data-view]');if(v)irVista(v.dataset.view);
+  const m=t.closest('[data-vm]');if(m){$('vmed').value=m.dataset.vm;$('vmed').dispatchEvent(new Event('change',{bubbles:true}));syncVm()}});
+$('citab').addEventListener('click',()=>navigator.clipboard.writeText($('cita').textContent).then(()=>$('citao').textContent='Cita copiada.',()=>$('citao').textContent='El navegador no permitió copiar.'));
+}
+
 }
 </script>
 </body>
