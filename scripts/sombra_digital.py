@@ -15,6 +15,8 @@ Fuentes (todas abiertas y sin clave):
   catastro    Catastro INSPIRE edificios, servicio ATOM mensual: fecha de cada municipio y cuales han cambiado. Semanal.
   incendios   EFFIS (Copernicus): areas quemadas del ano en Canarias y secciones que tocan. Diario.
   puertos     Puertos del Estado (THREDDS): series de boyas y mareografos de Canarias y su ultimo fichero. Semanal.
+  aire        Gobierno de Canarias: calidad del aire en tiempo real (ICA por estacion); la seccion toma la estacion mas
+              cercana (< 10 km) y, si esta desfavorable o peor, cuenta hoy como peligro de calidad del aire. Diario.
 
 Por cada fuente:
   1. descarga a datos/sombra/<fuente>/raw/<AAAAMMDDTHHMM>_<fichero>, anota SHA-256 en SHA256SUMS y una fila en
@@ -297,7 +299,10 @@ def seccionado(estado):
     hay = {}
     for y in range(2025, AHORA.year + 2):
         url = f"https://www.ine.es/prodyser/cartografia/seccionado_{y}.zip"
-        cod, _ = pedir(url, 60, "HEAD")
+        try:
+            cod, _ = pedir(url, 20, "HEAD")
+        except Exception as e:   # desde los servidores de GitHub www.ine.es a veces no contesta: se anota y se sigue
+            raise RuntimeError(f"www.ine.es no contesta ({e}); el aviso de secciones nuevas del censo sigue funcionando")
         hay[y] = cod
     pub = [y for y, c in hay.items() if c == 200]
     print(f"seccionado: códigos {hay}; publicado(s) {pub or 'ninguno nuevo'}")
@@ -412,7 +417,7 @@ def puertos(estado):
         if url in vistos or prof > 3 or len(vistos) > 60:
             return
         vistos.add(url)
-        cod, x = pedir(url, 60)
+        cod, x = pedir(url, 20)
         if cod != 200:
             return
         if prof == 0:
@@ -441,8 +446,55 @@ def puertos(estado):
                                     "cambio": False, "series": sorted(ult.values(), key=lambda v: v["nombre"])[:40]}
 
 
+AIRE_GC = "https://www3.gobiernodecanarias.org/calidadambiental/calidadaire/assets/data/realtime.json"
+ICA_MAL = {"UNFAVOURABLE", "VERY_UNFAVOURABLE", "EXTREMELY_UNFAVOURABLE"}
+ICA_KM = 10
+
+
+def aire(estado):
+    """Gobierno de Canarias, Red de Control y Vigilancia de la Calidad del Aire: datos horarios en tiempo real de sus
+    estaciones con el índice de calidad del aire (ICA) por estación. Cada sección toma la estación activa con dato más
+    cercana a menos de 10 km; si su ICA es desfavorable o peor, cuenta hoy como peligro de calidad del aire (como los
+    avisos de polvo de AEMET). El bruto se guarda comprimido (gzip), unos 80 KB por consulta."""
+    import gzip
+    cod, x = pedir(AIRE_GC, 120)
+    if cod != 200:
+        raise RuntimeError(f"calidad del aire (Gobierno de Canarias): HTTP {cod}")
+    j = json.loads(x)
+    ref = j.get("referenceTimestamp", "")
+    f, nuevo = guardar("aire", f"realtime_{ref[:13].replace(':', '')}.json.gz", gzip.compress(x, mtime=0), AIRE_GC,
+                       "Gobierno de Canarias, Red de Control y Vigilancia de la Calidad del Aire (tiempo real)",
+                       "Gobierno de Canarias, datos abiertos con cita de la fuente")
+    est = [s for s in j.get("stations", []) if s.get("active") and (s.get("ica") or {}).get("icaValue") not in (None, "NO_DATA")]
+    if not est:
+        raise RuntimeError("ninguna estación activa con ICA")
+    E = gpd.GeoDataFrame({"nombre": [s["name"] for s in est], "ica": [s["ica"]["icaValue"] for s in est],
+                          "fecha": [s.get("temporalDate") for s in est],
+                          "detalle": [{g["parameter"]: g["icaValue"] for g in s["ica"].get("signals", []) if g["icaValue"] != "NO_DATA"} for s in est]},
+                         geometry=[Point(s["coordinates"]["longitude"], s["coordinates"]["latitude"]) for s in est], crs=4326).to_crs(32628)
+    sec = secciones()
+    pts = gpd.GeoDataFrame({"CUSEC": sec.CUSEC}, geometry=sec.geometry.representative_point(), crs=sec.crs)
+    J = gpd.sjoin_nearest(pts, E, how="left", max_distance=ICA_KM * 1000, distance_col="d")
+    J = J.drop_duplicates("CUSEC")
+    n = 0
+    for r in J.itertuples():
+        e = estado["secciones"].setdefault(r.CUSEC, {})
+        if isinstance(r.ica, str):
+            e.update(ica=r.ica, ica_est=r.nombre, ica_km=round(r.d / 1000, 1), ica_detalle=r.detalle)
+            n += r.ica in ICA_MAL
+        else:
+            for k in ("ica", "ica_est", "ica_km", "ica_detalle"):
+                e.pop(k, None)
+    malas = sorted({s["name"] for s in est if s["ica"]["icaValue"] in ICA_MAL})
+    print(f"aire: {len(est)} estaciones con ICA a las {ref}; desfavorables: {len(malas)}; secciones afectadas: {n}; "
+          f"bruto {'nuevo' if nuevo else 'sin cambios'}")
+    estado["fuentes"]["aire"] = {"nombre": "Gobierno de Canarias, calidad del aire en tiempo real (ICA por estación)",
+                                 "periodo": ref, "consulta": AHORA.isoformat(timespec="minutes"), "cambio": nuevo,
+                                 "estaciones": len(est), "desfavorables": malas, "secciones_desfavorables": n, "km": ICA_KM}
+
+
 FUENTES = {"censo": censo, "renta": renta, "avisos": avisos, "seccionado": seccionado, "catastro": catastro,
-           "incendios": incendios, "puertos": puertos}
+           "incendios": incendios, "puertos": puertos, "aire": aire}
 
 if __name__ == "__main__":
     pedidas = sys.argv[1:] or list(FUENTES)

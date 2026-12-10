@@ -236,7 +236,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="row"><label for="calpct">Calor: % mínimo de viviendas expuestas en la sección</label><output id="o_calpct"></output></div><input type="range" id="calpct" min="10" max="80" step="5" value="40">
         <p class="note">El criterio climático de la vulnerabilidad v12 ya incluye calor; aquí se mide la exposición de cada edificio.</p>
         <div id="avibox"><label class="chk"><input type="checkbox" id="avi" checked>Avisos de AEMET en vigor en la sección (sombra digital)</label>
-        <label class="chk"><input type="checkbox" id="avpo" checked>Contar el polvo en suspensión (calima) como peligro para la salud</label>
+        <label class="chk"><input type="checkbox" id="avpo" checked>Contar la mala calidad del aire (calima de AEMET; índice desfavorable en la estación del Gobierno de Canarias más cercana) como peligro para la salud</label>
         <p class="note" id="avinota">Se activa cuando hay avisos de costeros, temperaturas, lluvias o polvo en suspensión que tocan el ámbito.</p></div>
         <label class="chk"><input type="checkbox" id="aes">Calidad del aire medida (estación de la EEA más cercana, media 2019–2023)</label>
         <label for="aec">Aire: contaminante y referencia</label>
@@ -333,7 +333,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261210c',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261210d',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -365,12 +365,16 @@ const SIMK=['hor','pga','vref','vmed','vind','vmix','anyos','foco','pol','modo',
 const fechaES=t=>t?new Date(t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Atlantic/Canary'}):'';
 const NIV={amarillo:'#f2c500',naranja:'#f08a24',rojo:'#d7263d'};
 // avisos sin tipo en sombra.json anteriores a la v18: el polvo en suspensión (VS) es calidad del aire
-const PELA={VS:'aire'},HZT=k=>k==='aire'?'calidad del aire (polvo en suspensión)':HZ[k]||k;
+const PELA={VS:'aire'},HZT=k=>k==='aire'?'calidad del aire (polvo o ICA desfavorable)':HZ[k]||k;
 function sombra(sb){SB=sb;const F=sb.fuentes||{},av=(sb.avisos||[]).map(a=>({...a,peligro:a.peligro||PELA[a.fenomeno]})).filter(a=>a.peligro),ahora=new Date().toISOString();
   AVI=new Set(av.filter(a=>a.peligro!=='aire').flatMap(a=>a.secciones));AVIA=new Set(av.filter(a=>a.peligro==='aire').flatMap(a=>a.secciones));
   // sombra.json anterior a la v18: las secciones nuevas del seccionado 2024 toman los avisos de su padre
   for(const a of av)if(!S.some(x=>x.nueva_2024&&a.secciones.includes(x.CUSEC)))a.secciones=[...a.secciones,...S.filter(x=>x.nueva_2024&&a.secciones.includes(x.padre_2024)).map(x=>x.CUSEC)];
   AVI=new Set(av.filter(a=>a.peligro!=='aire').flatMap(a=>a.secciones));AVIA=new Set(av.filter(a=>a.peligro==='aire').flatMap(a=>a.secciones));AVIP=new Map();for(const a of av)for(const c of a.secciones){if(!AVIP.has(c))AVIP.set(c,new Set());AVIP.get(c).add(a.peligro)}
+  // v30: calidad del aire en tiempo real del Gobierno de Canarias (ICA de la estación más cercana, < 10 km). Si es
+  // desfavorable o peor y el dato tiene menos de 12 h, la sección cuenta hoy con peligro de calidad del aire, como un aviso de polvo
+  const FA=F.aire,ICAM=new Set(['UNFAVOURABLE','VERY_UNFAVOURABLE','EXTREMELY_UNFAVOURABLE']),ICAOK=FA&&FA.periodo&&Date.now()-new Date(FA.periodo)<12*3600e3;
+  if(ICAOK)for(const[c,e]of Object.entries(sb.secciones||{}))if(ICAM.has(e.ica)){AVIA.add(c);if(!AVIP.has(c))AVIP.set(c,new Set());AVIP.get(c).add('aire')}
   // poblacion base: si el censo anual trae un ano posterior al del gemelo, pasa a ser la base
   const c=F.censo;if(c&&c.periodo>ANYO_BASE){for(const x of S){const e=sb.secciones[x.CUSEC];if(e&&e.anyo_censo===c.periodo&&e.pob16!=null){x.pob16_2024=e.pob16}}ANYO_BASE=c.periodo;
   }
@@ -386,10 +390,12 @@ function sombra(sb){SB=sb;const F=sb.fuentes||{},av=(sb.avisos||[]).map(a=>({...
   const sc=F.seccionado;if(sc)li.push(sc.periodo>sc.en_gemelo?`<b>El INE ya ha publicado el seccionado ${sc.periodo}</b>; el gemelo usa el de ${sc.en_gemelo}: hay que descargarlo en el Mac y pasar scripts/secciones_nuevas_2024.py.`:`Seccionado del INE: el gemelo usa el último publicado (${sc.en_gemelo}).`);
   const ct=F.catastro;if(ct&&ct.municipios)li.push(`Catastro (edificios INSPIRE): ${Object.keys(ct.municipios).length} municipios con fecha${ct.periodo?`, la más reciente ${ct.periodo}`:''}.`+(ct.cambiados?.length?` <b>Han cambiado ${ct.cambiados.length}</b> (${ct.cambiados.map(c=>esc(MUN[c]||c)).join(', ')}): conviene rehacer sus edificios 3D en el Mac.`:' Sin cambios desde la consulta anterior.'));
   const fi=F.incendios,AS=new Set(S.filter((x,i)=>!IN.length||IN[i]).map(x=>x.CUSEC)),IL=(sb.incendios||[]).filter(x=>x.secciones?.some(c=>AS.has(c)));if(fi)li.push(IL.length?`<b>${IL.length} área(s) quemada(s)</b> este año en el ámbito (EFFIS): `+IL.slice(0,5).map(x=>`${esc(x.lugar||'')} ${new Date(x.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}${x.ha?`, ${fmt(Math.round(x.ha))} ha`:''} (${fmt(x.secciones.length)} secc.)`).join(' · ')+'.':`EFFIS: ninguna área quemada este año en el ámbito${fi.en_canarias?` (${fi.en_canarias} en Canarias)`:''}.`);
+  if(FA){const na=S.filter((x,i)=>(!IN.length||IN[i])&&ICAM.has(sb.secciones?.[x.CUSEC]?.ica)).length;
+    li.push(`Calidad del aire ahora (Gobierno de Canarias, ${fechaES(FA.periodo)}): ${FA.desfavorables?.length?`<b>${FA.desfavorables.length} de ${FA.estaciones} estaciones con índice desfavorable o peor</b> (${FA.desfavorables.slice(0,8).map(esc).join(', ')}${FA.desfavorables.length>8?'…':''})`:`ninguna de ${FA.estaciones} estaciones con índice desfavorable`}; ${fmt(na)} secciones del ámbito a menos de ${FA.km} km de una de ellas${ICAOK?' (cuentan hoy como peligro de calidad del aire)':' (dato de hace más de 12 h: no se usa)'}.`)}
   const pu=F.puertos;if(pu&&pu.series)li.push(`Puertos del Estado: ${pu.series.length} series de boyas y mareógrafos de Canarias en el catálogo (solo se anotan; servirán para contrastar la cota de inundación costera).`);
   const err=Object.entries(F).filter(([k,v])=>v.error).map(([k,v])=>`${k}: ${esc(v.error)}`);
   $('sombrab').innerHTML='<ul>'+li.map(x=>`<li>${x}</li>`).join('')+'</ul>'+`<p class="note" style="margin:8px 0 0">Última actualización ${fechaES(sb.actualizado)} (hora canaria). Fuentes consultadas solas: ${Object.entries(F).map(([k,v])=>`${k} ${fechaES(v.consulta)}`).join(' · ')}.${err.length?' Errores: '+err.join('; '):''}</p>`;
-  $('sombra').hidden=false;$('avinota').textContent=av.length?`Ahora: ${av.length} aviso(s), ${new Set([...AVI,...AVIA]).size} secciones${AVIA.size?` (polvo en suspensión: ${AVIA.size})`:''}.`:'Ahora no hay avisos en el ámbito; la casilla no cambia nada.'}
+  $('sombra').hidden=false;$('avinota').textContent=av.length||AVIA.size?`Ahora: ${av.length} aviso(s) de AEMET${ICAOK&&FA.desfavorables?.length?` y ${FA.desfavorables.length} estaciones con calidad del aire desfavorable`:''}; ${new Set([...AVI,...AVIA]).size} secciones${AVIA.size?` (calidad del aire: ${AVIA.size})`:''}.`:'Ahora no hay avisos en el ámbito; la casilla no cambia nada.'}
 const pctl=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p/100,l=Math.floor(i);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(i-l)};
 function par(){const o={};for(const id of ['hor','foco','pol','modo','clima','costa','fwi','vref','anyos','pga',...RNG])o[id]=$(id).value;o.uncd=$('uncd').checked;o.aes=$('aes').checked;o.aec=$('aec').value;o.vmed=$('vmed').value;o.vind=$('vind').value;o.vmix=[...document.querySelectorAll('#vmix input:checked')].map(x=>x.value).join(',');o.comb=$('comb').checked;o.rm=$('rm').checked;o.cal=$('cal').checked;o.avi=$('avi').checked;o.avpo=$('avpo').checked;o.calsvf=$('calsvf').checked;o.inf=$('inf').checked;o.lin=$('lin').checked;o.cats=Object.keys(CAT).filter(k=>$('c_'+k)?.checked);for(const k of RNG)o[k]=+o[k];return o}
 function pgiRow(o,n='Tenerife'){if(o.pol==='base')return{poblacion:0,pobreza:o.pb,paro:null};const r=P.find(r=>r.politica===o.pol&&r.modo===o.modo&&(r.isla||'Tenerife')===n);const PS=D&&D.pgi_series,a=+(o.pga||2049);if(!PS||a===PS.anyos[PS.anyos.length-1])return r;

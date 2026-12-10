@@ -1,6 +1,6 @@
 # Sombra digital y publicación del gemelo en GitHub Pages.
 #  - Dos veces al día (07:43 y 19:43 UTC; en Canarias 7:43/19:43 en invierno, 8:43/20:43 en verano) descarga los
-#    avisos de AEMET y las áreas quemadas de EFFIS; los lunes por la mañana también el censo y la renta del INE, si hay
+#    avisos de AEMET, la calidad del aire en tiempo real del Gobierno de Canarias y las áreas quemadas de EFFIS; los lunes por la mañana también el censo y la renta del INE, si hay
 #    seccionado nuevo del INE, las fechas del ATOM de Catastro y las series de Puertos del Estado (v30).
 #  - Guarda los brutos nuevos (datos/sombra, con SHA256SUMS y 00_REGISTRO_DESCARGAS.csv), actualiza
 #    simulador/sombra.json y lo deja registrado en el historial del repositorio (nada se borra).
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       fuentes:
-        description: "Fuentes a actualizar, separadas por espacios (avisos censo renta seccionado catastro incendios puertos). Vacío = todas"
+        description: "Fuentes a actualizar, separadas por espacios (avisos aire censo renta seccionado catastro incendios puertos). Vacío = todas"
         required: false
         default: ""
   push:
@@ -49,8 +49,8 @@ jobs:
         run: |
           F="$FUENTES"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            F="avisos incendios"
-            if [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" -lt 12 ]; then F="avisos incendios censo renta seccionado catastro puertos"; fi
+            F="avisos aire incendios"
+            if [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" -lt 12 ]; then F="avisos aire incendios censo renta seccionado catastro puertos"; fi
           fi
           echo "Fuentes: ${F:-todas}"
           python scripts/sombra_digital.py $F || echo "::warning::Alguna fuente ha fallado; queda anotado en sombra.json"
