@@ -502,7 +502,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261210k',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261210l',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -1269,10 +1269,10 @@ function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSE
     ...(ARB&&ARB.length&&osmOn()?[new deck.ColumnLayer({id:'arboles',data:lidAct()?ARB.filter(t=>t[0]<LP.r[0]||t[0]>LP.r[2]||t[1]<LP.r[1]||t[1]>LP.r[3]):ARB,diskResolution:8,radius:2.4,extruded:true,
       getPosition:t=>[t[0],t[1],zT(t[0],t[1])],getElevation:t=>t[2]||6,getFillColor:[92,134,76],coordinateSystem:CS,coordinateOrigin:O,material:{ambient:.5,diffuse:.6,shininess:1,specularColor:[0,0,0]}})]:[]),
     new deck.SolidPolygonLayer({id:'sombra',data:SOMB,getPolygon:d=>d,parameters:{depthWriteEnabled:false},updateTriggers:{getFillColor:SALPHA},coordinateSystem:CS,coordinateOrigin:O,getFillColor:$('c3smod').value==='dia'?[38,50,72,SALPHA]:[146,156,170]}),
-    ...(ROT&&ROT.length&&ROTV&&osmOn()?[new deck.TextLayer({id:'calles',data:ROT,getText:d=>d.t,getPosition:d=>[d.x,d.y,TER?zT(d.x,d.y)+1.2:.6],getAngle:d=>d.a,
-      billboard:false,sizeUnits:'meters',getSize:8,sizeMinPixels:11,sizeMaxPixels:24,characterSet:'auto',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontWeight:600,
-      getColor:[34,34,40],fontSettings:{sdf:true},outlineWidth:4,outlineColor:[255,255,255,230],coordinateSystem:CS,coordinateOrigin:O,
-      parameters:{depthWriteEnabled:false,depthBias:-80,depthBiasSlopeScale:-6}})]:[]),
+    ...(ROT&&ROT.length&&ROTV&&osmOn()?[new deck.TextLayer({id:'calles',data:window.rotVis?rotVis():ROT,getText:d=>d.t,getPosition:d=>[d.x,d.y,(TER?zT(d.x,d.y):0)+3],getAngle:0,
+      billboard:true,sizeUnits:'pixels',getSize:14,characterSet:'auto',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontWeight:600,
+      getColor:[34,34,40],fontSettings:{sdf:true},outlineWidth:5,outlineColor:[255,255,255,240],coordinateSystem:CS,coordinateOrigin:O,
+      parameters:{depthWriteEnabled:false,depthCompare:'always'}})]:[]),
     new deck.PolygonLayer({id:'edif',data:bldV(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
       material:{ambient:.45,diffuse:.55,shininess:8,specularColor:[40,40,40]},updateTriggers:{getFillColor:v+modo3()+sec3()}}),
     ...(FI<0?[]:[...(window.av3s?[new deck.PathLayer({id:'avisos3',data:av3s(),getPath:d=>d.p,getColor:d=>d.c,getWidth:8,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})]:[]),new deck.PathLayer({id:'limite',data:lim3(),getPath:d=>d,getColor:[255,196,0],getWidth:3,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})])]}
@@ -1373,7 +1373,7 @@ async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3
   try{await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='deck.gl-9.3.11.min.js';sc.onload=ok;sc.onerror=ko;document.head.append(sc)});
     try{const re=await fetch(vq('3d/escenas.json'));ESCS=re.ok?await re.json():null}catch(e){ESCS=null}
     await escena3(esc3(sec3()));
-    DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,onViewStateChange:({viewState:w})=>{const z=w.zoom>=15.6;if(z!==ROTV){ROTV=z;if(ROT)setTimeout(()=>DK.setProps({layers:capas3()}),0)}},getTooltip:i=>tip3(pick3(i)),onClick:i=>{const b=pick3(i).object;if(!b)return;elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
+    DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,onViewStateChange:({viewState:w})=>{if(window.rotSched)rotSched();const z=w.zoom>=15.6;if(z!==ROTV){ROTV=z;if(ROT)setTimeout(()=>DK.setProps({layers:capas3()}),0)}},getTooltip:i=>tip3(pick3(i)),onClick:i=>{const b=pick3(i).object;if(!b)return;elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
       effects:[efecto3()]});
     cargando3=false;leyenda3();if(modo3()!=='todo')enfoca3();window.camara3=v=>DK.setProps({initialViewState:{maxPitch:80,...v}});
     if(esc3(sec3())!==ESC3||fuera3(sec3()))cambia3();
@@ -1542,6 +1542,18 @@ function calles2d(){let g=svg.querySelector('#cal2');if(!g){g=document.createEle
   g.innerHTML=(d0?`<path class="c0" fill-rule="evenodd" d="${d0}"/>`:'')+(d2?`<path class="c2" fill-rule="evenodd" d="${d2}"/>`:'')+tx;$('mosm').hidden=!(d0||d2)}
 let F3=-1;const _vista=vista;vista=function(v){_vista(v);if(v==='3d'&&DK&&modo3()!=='todo'&&F3!==FI){F3=FI;setTimeout(enfoca3,60)}};
 {const _e=enfoca3;enfoca3=function(){F3=FI;return _e()}}
+let RVK=null,RVF=[],rvt=0;
+window.rotSched=()=>{clearTimeout(rvt);rvt=setTimeout(()=>{RVK=null;if(DK&&ROTV&&ROT)DK.setProps({layers:capas3()})},140)};
+window.rotVis=()=>{if(!DK||!ROT)return ROT||[];if(RVK===ROT)return RVF;RVK=ROT;const vp=DK.getViewports()[0];if(!vp)return RVF=ROT;
+  const[lo0,la0]=M3.origen_lonlat,k=6378137*Math.PI/180,kx=k*Math.cos(la0*Math.PI/180),W=vp.width,H=vp.height,c=[],box=[],ult=new Map();
+  for(const d of ROT){const[x,y]=vp.project([lo0+d.x/kx,la0+d.y/k,(TER?zT(d.x,d.y):0)+3]);if(x<-50||y<-20||x>W+50||y>H+20)continue;
+    const pr=(/^(Avenida|Autopista|Carretera|Rambla|Paseo|Autovía)/.test(d.t)?0:1e6)+Math.hypot(x-W/2,y-H/2);c.push({d,x,y,pr})}
+  c.sort((a,b)=>a.pr-b.pr);const out=[];
+  for(const q of c){const w=q.d.t.length*7+14,h=20,b=[q.x-w/2,q.y-h/2,q.x+w/2,q.y+h/2];if(box.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
+    const u=ult.get(q.d.t);if(u&&u.some(([a,e])=>Math.hypot(a-q.x,e-q.y)<300))continue;
+    box.push(b);ult.set(q.d.t,[...(u||[]),[q.x,q.y]]);out.push(q.d);if(out.length>=120)break}
+  return RVF=out};
+{const _c3=capas3;capas3=function(){const L=_c3(),i=L.findIndex(l=>l&&l.id==='calles');if(i>=0)L.push(L.splice(i,1)[0]);return L}}
 const _leg=leg2d;leg2d=function(){_leg();avleg()};
 $('avb').addEventListener('click',()=>{AVON=!AVON;avUser=true;avg2d()});
 window.avAuto=()=>{if(!avUser&&AVI.size&&!AVON){AVON=true;avg2d()}};
