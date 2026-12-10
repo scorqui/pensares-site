@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemelo digital multivulnerabilidad de Canarias · PENSARes</title>
+<meta name="claude:search" content="Simulador interactivo de un gemelo digital de multivulnerabilidad por sección censal para los 88 municipios de Canarias (todo el archipiélago, una isla, el área metropolitana de Tenerife o un municipio). Se elige una política del modelo macroeconómico, el escenario climático y los umbrales de peligro y vulnerabilidad con deslizadores, y un mapa coropleta, cifras de población y una comparación de políticas se recalculan al momento. Una vista 3D muestra los edificios con su altura, coloreados por prioridad, sol o apertura al cielo, con sombras según el día y la hora. Parecido a un panel de escenarios o una mesa de planificación territorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a planning desk for researchers comparing scenarios
+   IDEA an atlas plate of the two municipalities that redraws itself as the scenario dials move
+   PICTURE the census-section choropleth by priority quadrant, large, with the live finding as headline
+   COLOUR PENSARes (v19): warm paper ground, deep indigo map plate, crimson / terracotta / sand / stone quadrants,
+          the group's blue-terracotta-crimson gradient as signature
+   TYPE Playfair Display for title and headings + DM Sans text and figures (as the PENSARes site)
+   LAYOUT laptop: controls column left, map plate and results right; phone: title, map, controls */
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F0,#121318);--surf:light-dark(#FFFFFF,#1A1C23);--ink:light-dark(#1B1B24,#EDEAE3);--mute:light-dark(#5E6272,#A3A6B2);--rule:light-dark(#E4DFD5,#2E313B);--panel:light-dark(#F1EEE7,#22252E);--sea:light-dark(#141B3C,#0B1029);--seal:#2E3A6E;--seat:#E9E7F2;--q1:#A11D3A;--q2:#E0896A;--q3:light-dark(#F0DDB5,#7A5E3A);--q4:light-dark(#D6D2C8,#3A3D4A);--acc:#F2A541;--pzb:light-dark(#1740B0,#7FA0F0);--terra:light-dark(#B34B27,#E0896A);--grad:linear-gradient(135deg,#1740B0 0%,#B34B27 55%,#A11D3A 100%);--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Playfair Display',Georgia,serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);border-top:5px solid transparent;border-image:var(--grad) 1}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin:0 0 10px}.eyebrow a{color:inherit;text-decoration:none}.eyebrow a:hover{color:var(--q1)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h1 b{font-weight:600;color:var(--q1)}
+h2{font-family:var(--serif);font-size:21px;margin:0 0 10px;font-weight:600}
+.sub{color:var(--mute);margin:0;max-width:72ch}
+.wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:start}
+.ctl{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+fieldset{border:1px solid var(--rule);border-radius:12px;margin:0 0 14px;padding:12px 14px;background:var(--surf)}
+legend{font-weight:700;padding:0 6px;font-size:15px}
+label{display:block;font-size:14px;margin:10px 0 2px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row output{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+select{width:100%;font:16px var(--sans);padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--surf);color:var(--ink);min-height:44px}
+input[type=range]{width:100%;accent-color:var(--terra);height:32px}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.chk input{width:20px;height:20px;accent-color:var(--terra)}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+button{font:15px var(--sans);min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--surf);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.plate{background:var(--sea);border-radius:14px;padding:14px;color:var(--seat)}
+.fig{position:relative;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig path{stroke:#141B3C;stroke-width:.6;cursor:pointer;transition:fill .35s}
+.fig path:hover{stroke:#fff;stroke-width:1.6}
+.fig circle{stroke:#141B3C;stroke-width:1;cursor:pointer}
+.fig circle:hover{stroke:#fff;stroke-width:2}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.cats .chk{margin:5px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #141B3C;flex:none}
+@media(prefers-reduced-motion:reduce){.fig path{transition:none}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.sombra{margin-top:18px;border:1px solid #2E3A6E;border-radius:10px;padding:12px 14px}.sombra h2{margin-top:0}
+.sombra ul{margin:6px 0 0;padding-left:18px}.sombra li{margin:3px 0}.sombra .av{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tip button{pointer-events:auto;margin-top:6px;font:inherit;font-size:12px;padding:3px 8px;border-radius:6px;border:1px solid #1B1B24;background:#1B1B24;color:#fff;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#1B1B24;border-radius:8px;padding:8px 10px;font-size:13px;max-width:260px;box-shadow:0 4px 14px #0005;display:none;z-index:2}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:18px 0}
+.kpi{border-top:3px solid var(--rule);padding-top:8px}
+.kpi.k1{border-color:var(--q1)}
+.kpi b{font-family:var(--serif)}
+.kpi b{display:block;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-top:8px}
+.bars .b{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(5.5em,auto);gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.bars .t{height:18px;background:var(--panel);border-radius:3px;overflow:hidden}
+.bars .t>div{height:100%;transition:width .35s}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .b.cur{font-weight:700}
+.stk{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:4px 0 12px}
+.stk div{transition:flex .35s}
+#mun.lst{max-height:460px;overflow:auto;padding-right:6px}
+#mun.lst .stk{height:12px;margin:2px 0 8px}
+#mun .row .lnk{font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#load{padding:40px 0;color:var(--mute)}
+.vistas{display:flex;gap:6px;margin:0 0 10px}
+.vistas button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.f3{position:relative;height:clamp(420px,64vh,700px);border-radius:8px;overflow:hidden;background:#cfd6dd}
+.f3 canvas{outline:none}
+.load3{position:absolute;inset:0;display:grid;place-items:center;color:#1B1B24;font-size:15px;padding:20px;text-align:center;z-index:3;background:rgba(240,243,246,.72)}
+.c3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 16px;margin-top:10px;align-items:start}
+.c3 .w2{grid-column:span 2}@media (max-width:560px){.c3 .w2{grid-column:auto}}
+.c3 label{color:#E9E7F2}.c3 .chk{color:#E9E7F2}
+.c3 output{color:#fff}
+.d3{display:flex;gap:8px;align-items:center}.d3 select{flex:0 0 7.5em}.d3 input{flex:1;min-width:0}
+.q3{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.q3 button{font:inherit;font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid #5A6290;background:transparent;color:#E9E7F2;cursor:pointer}
+.q3 button[aria-pressed="true"]{background:#E9E7F2;color:#1B1B24}.sol3{margin:4px 0 0;font-size:12px;color:#C9C6DA}
+#c3play{margin-top:6px}
+.n3{font-size:13px;color:#B9B6CC;margin:8px 0 0}
+.leg3{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
+.leg3 i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.seg{display:flex;gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}.seg button{flex:1;border:0;border-radius:0;min-height:44px;padding:0 10px;background:var(--bg)}.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plate .seg{border-color:#2E3A6E;margin-bottom:10px}.plate .seg button{background:transparent;color:#E9E7F2}.plate .seg button+button{border-color:#2E3A6E}.plate .seg button[aria-pressed=true]{background:#E9E7F2;color:#1B1B24}
+.esc{margin:0 0 16px}.esc h2{margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:10px;margin-top:8px}
+.card{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:4px;padding:10px 12px;min-height:0;border:1px solid var(--rule);border-left:4px solid var(--q4);border-radius:12px;background:var(--surf);color:var(--ink);font-size:14px;line-height:1.35}
+.card b{font-size:15px}.card .cd{color:var(--mute);font-size:13px}.card .cn{margin-top:auto;padding-top:4px;font-variant-numeric:tabular-nums}.card .cn strong{font-weight:700}
+.card.hoy{border-left-color:#2E7D5B}.card.fut{border-left-color:var(--q2)}.card.eq{border-left-color:#7A5BC7}.card .au{font-size:11px;color:var(--mute)}
+.card[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.escv{font-size:14px;margin:2px 0 0;color:var(--mute)}
+.cmpp{margin-top:22px;border:1px solid var(--rule);border-radius:12px;padding:14px;background:var(--surf)}
+.cmpp .ctr{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.cmpp .ctr>div{flex:1 1 16em}.cmpp .ctr button{flex:none}
+.ab{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px;margin:12px 0}.ab b{font-variant-numeric:tabular-nums}
+.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:12px 0}
+.chg div{border-top:3px solid var(--rule);padding-top:6px;font-size:13px;color:var(--mute)}.chg b{display:block;font-size:24px;font-weight:400;font-family:var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.mat td,.mat th{text-align:center;font-variant-numeric:tabular-nums}.mat th:first-child{text-align:left}.mat td.d{background:var(--panel)}.mat td.up{background:color-mix(in srgb,#A11D3A 16%,transparent)}.mat td.dn{background:color-mix(in srgb,#1740B0 18%,transparent)}
+.mat small{display:block;color:var(--mute);font-size:12px}
+.scroll.tall{max-height:30em;overflow:auto}.scroll.tall thead th{position:sticky;top:0;background:var(--bg)}
+.ficha{margin-top:22px;border:1px solid var(--rule);border-radius:12px;padding:14px;background:var(--surf)}
+.ficha .fh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin-bottom:10px}.ficha .fh>div{flex:1 1 16em}
+.ficha .por{font-size:16px;line-height:1.45;margin:4px 0 14px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px}
+.f2 h3,.ficha h3{font-size:15px;margin:0 0 6px}
+.cr{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.cr .t{position:relative;height:14px;background:var(--panel);border-radius:3px}.cr .t>div{height:100%;border-radius:3px;background:var(--q4)}
+.cr.hi .t>div{background:var(--q2)}.cr.hi span:first-child{font-weight:700}
+.cr .t>i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.7}
+.cr .v{text-align:right;font-variant-numeric:tabular-nums}
+.hz td,.hz th{font-size:13px;padding:5px 6px}.hz .ok{color:#A11D3A;font-weight:700}.hz tr.fuera td{opacity:.45}
+.fq{display:flex;height:20px;border-radius:4px;overflow:hidden;margin:6px 0}.fq div{display:grid;place-items:center;font-size:11px;font-weight:700;color:#1B1B24;overflow:hidden}
+.ficha ul{margin:6px 0 0;padding-left:18px;font-size:14px}.ficha li{margin:3px 0}
+.lnk{min-height:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:3px;cursor:pointer}
+.kpi .rg{display:block;font-size:13px;color:var(--mute)}
+.pick{position:relative}
+.pick input{width:100%;font:16px var(--sans);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.pick ul{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px #0004;max-height:22em;overflow:auto}
+.pick li button{display:grid;grid-template-columns:5.2em 1fr;gap:2px 8px;align-items:center;width:100%;min-height:40px;padding:6px 8px;border:0;border-radius:6px;background:none;color:inherit;text-align:left;font-size:14px;line-height:1.3}
+.pick li button:hover,.pick li button.on{background:var(--panel)}
+.pick li .lv{justify-self:start}.pick li small{grid-column:2;color:var(--mute);font-size:12px}
+.pick .hint{font-size:12px;color:var(--mute);margin:4px 0 0}
+.plate .pick .hint{color:#B9B6CC}
+.loc3{position:absolute;left:8px;top:8px;width:min(230px,42%);aspect-ratio:1.45;background:#141B3Ce6;border:1px solid #2E3A6E;border-radius:8px;z-index:3;padding:4px}
+.loc3 svg{width:100%;height:100%;display:block}.loc3 path{stroke:#141B3C;stroke-width:.4;cursor:pointer}.loc3 path:hover{stroke:#fff;stroke-width:1.2}
+.loc3 path.sel{stroke:#ffc400;stroke-width:2.2}
+.loc3 p{position:absolute;left:8px;bottom:4px;margin:0;font-size:11px;color:#C9C6DA;pointer-events:none}
+.secnom{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.lv{display:inline-block;white-space:nowrap;padding:0 6px;border-radius:4px;font-size:12px;font-weight:700;color:#1B1B24}
+.dk{font-size:12px;font-weight:700;margin-left:6px}.dk.up{color:#A11D3A}.dk.dn{color:#1740B0}
+.expl{margin-top:22px;border:1px solid var(--rule);border-radius:10px;padding:14px;background:var(--surf)}
+.expl h3{font-size:15px;margin:14px 0 6px}
+.exc{display:flex;flex-wrap:wrap;gap:10px}.exc>div{flex:1 1 16em}
+.exk{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin:12px 0 4px}
+.exk div{border-top:3px solid var(--rule);padding-top:6px}.exk div:first-child{border-color:var(--pzb)}
+.exk b{display:block;font-size:22px;font-weight:400;font-variant-numeric:tabular-nums}.exk span{font-size:13px;color:var(--mute)}
+.exs,.exd{width:100%;height:auto;display:block;overflow:visible}
+.exs text,.exd text{font:12px var(--sans);fill:var(--mute)}.exd .tt{font-size:13px;fill:var(--ink)}
+.exs .iq{fill:var(--panel)}.exs .md{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}.exs .ax{stroke:var(--rule)}.exd .gr{stroke:var(--rule)}
+.exs circle,.exd circle{stroke:var(--surf);stroke-width:.6;cursor:pointer}.exs circle:hover,.exd circle:hover{stroke:var(--ink);stroke-width:1.5}
+.exs circle.sel,.exd circle.sel{stroke:var(--ink);stroke-width:2.2}
+.sw{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin:0 4px 0 2px;vertical-align:-1px}
+.exm.lst{max-height:26em;overflow:auto;padding-right:6px}
+.exr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em 4.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.exr .t{position:relative;height:14px;background:var(--panel);border-radius:3px}.exr .t>div{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--pzb) 35%,transparent);border-radius:3px}
+.exr .t>i{position:absolute;top:-2px;width:10px;height:18px;margin-left:-5px;border-radius:50%;background:var(--pzb)}
+.exr .v{text-align:right;font-variant-numeric:tabular-nums}.exr .note{margin:0}
+.vmix{max-height:16em;overflow:auto;border:1px solid var(--rule);border-radius:8px;padding:2px 8px;margin-top:6px;background:var(--bg)}
+.vmix .vg{font-size:12px;font-weight:700;color:var(--mute);margin:8px 0 0;text-transform:uppercase;letter-spacing:.04em}.vmix .chk{margin:4px 0;font-size:13px}
+@media(max-width:600px){.exr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 5.5em}.exr .note{display:none}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.ctl{position:static;max-height:none;order:2}.main{order:1}}
+@media(max-width:600px){.fig{min-height:340px}.bars .b{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+<script>try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+</head>
+<body>
+<div class="band">
+  <p class="eyebrow"><a href="https://pensares.webs.ull.es/" target="_top">PENSARes</a> · Gemelo digital multivulnerabilidad de Canarias · <b>versión anterior (v31, diciembre de 2026)</b> · <a href="./">ir a la versión nueva</a></p>
+  <h1 id="titulo">Gemelo digital de Canarias: simulación a 2049</h1>
+  <p class="sub" id="lead">1.392 secciones censales de Canarias, cruzando peligros y vulnerabilidad: el índice PENSARes v12 (criterio socioeconómico recalculado con la renta y el censo de 2024) o los indicadores que elijas, uno a uno o combinados. <b>Hoy</b> usa el censo y los avisos de AEMET en vigor; <b>2049</b> usa el modelo PGI y las proyecciones climáticas. Elige un escenario guiado o ajusta los controles, y compáralo con otro.</p>
+  <div id="load">Cargando datos de las secciones…</div>
+  <div class="wrap" id="app" hidden>
+    <form class="ctl" id="f" autocomplete="off">
+      <fieldset><legend>Dónde</legend>
+        <label for="amb">Ámbito</label>
+        <select id="amb"></select>
+        <label for="vref">Umbral de vulnerabilidad calculado sobre</label>
+        <select id="vref"><option value="isla" selected>Cada isla</option><option value="can">Toda Canarias</option><option value="amb">Solo el ámbito elegido</option></select>
+        <p class="note" id="ambnota"></p>
+      </fieldset>
+      <fieldset id="fsvul"><legend>Cómo se mide la vulnerabilidad</legend>
+        <label for="vmed">Medir la vulnerabilidad con</label>
+        <select id="vmed"><option value="comp" selected>Índice compuesto PENSARes (6 criterios)</option><option value="ind">Un solo indicador</option><option value="mix">Varios indicadores combinados</option></select>
+        <div id="vindb" hidden><label for="vind">Indicador</label><select id="vind"></select></div>
+        <div id="vmixb" hidden><p class="note" style="margin-top:8px">Marca los indicadores que quieres combinar. Cada uno se pasa a su percentil en su isla (en Canarias, si el umbral es de toda Canarias), en el sentido en que es desfavorable, y se hace la media.</p><div class="vmix" id="vmix"></div></div>
+        <div class="row"><label for="pct">Vulnerabilidad alta: percentil del año base</label><output id="o_pct"></output></div><input type="range" id="pct" min="50" max="95" step="1" value="75">
+        <p class="note" id="vmednota"></p>
+      </fieldset>
+      <fieldset><legend>Cuándo y qué peligro</legend>
+        <select id="hor" hidden aria-hidden="true" tabindex="-1"><option value="hoy">Hoy</option><option value="fut" selected>2049</option></select>
+        <div class="seg" role="group" aria-label="Horizonte"><button type="button" data-hor="hoy" aria-pressed="false">Hoy</button><button type="button" data-hor="fut" aria-pressed="true">2049 (proyección)</button></div>
+        <p class="note" id="hornota"></p>
+        <label for="foco">Peligro que se analiza</label>
+        <select id="foco"></select>
+        <p class="note" id="foconota"></p>
+      </fieldset>
+      <fieldset id="fspgi"><legend>Escenario PGI (cada isla)</legend>
+        <label for="pol">Política</label>
+        <select id="pol"></select>
+        <label for="modo">Islas</label>
+        <select id="modo"><option value="acopladas">Archipiélago acoplado (comercio y migración)</option><option value="aisladas">Isla aislada</option></select>
+        <label for="pga" id="pgal" hidden>Año de la proyección</label>
+        <select id="pga" hidden><option>2049</option></select>
+        <p class="note" id="pgiv"></p>
+      </fieldset>
+      <fieldset><legend>Clima y peligros</legend>
+        <p class="note" id="hoysel" hidden>Hoy: vulnerabilidad con el clima histórico e incendio con el FWI 1980–2009. La inundación costera PIMA solo tiene proyecciones (2050 y 2100), así que hoy no cuenta; el riesgo costero actual entra por las zonas ARPSI.</p>
+        <div id="futsel">
+        <label for="clima">Criterio climático de la vulnerabilidad (v12)</label>
+        <select id="clima"><option value="HIS">Histórico</option><option value="12M">SSP1-2.6 · M</option><option value="12E">SSP1-2.6 · E</option><option value="58M" selected>SSP5-8.5 · M</option><option value="58E">SSP5-8.5 · E</option></select>
+        <label for="costa">Inundación costera PIMA (periodo de retorno 100 años)</label>
+        <select id="costa"><option value="M09">2050 · subida media</option><option value="M14" selected>2050 · subida extrema</option><option value="M19">2100 · subida media</option><option value="M24">2100 · subida extrema</option></select>
+        <label for="fwi">Peligro meteorológico de incendio (FWI)</label>
+        <select id="fwi"><option value="1980_2009">1980–2009</option><option value="2030_2059_rcp45">2030–2059 · RCP4.5</option><option value="2030_2059_rcp85">2030–2059 · RCP8.5</option><option value="2070_2099_rcp45">2070–2099 · RCP4.5</option><option value="2070_2099_rcp85" selected>2070–2099 · RCP8.5</option></select>
+        </div>
+      </fieldset>
+      <fieldset><legend>Umbrales de peligro</legend>
+        <div class="row"><label for="zari">ZARI: % mínimo de la sección</label><output id="o_zari"></output></div><input type="range" id="zari" min="0" max="50" step="1" value="5">
+        <div class="row"><label for="fwiu">FWI mínimo</label><output id="o_fwiu"></output></div><input type="range" id="fwiu" min="5" max="30" step="0.5" value="20">
+        <label class="chk"><input type="checkbox" id="comb" checked>FWI solo con combustible (ZARI o riesgo de incendio)</label>
+        <div class="row"><label for="pima">Costa: índice PIMA mínimo</label><output id="o_pima"></output></div><input type="range" id="pima" min="0" max="0.5" step="0.01" value="0">
+        <div class="row"><label for="arpsi">ARPSI: km mínimos en la sección</label><output id="o_arpsi"></output></div><input type="range" id="arpsi" min="0" max="0.5" step="0.01" value="0">
+        <div class="row"><label for="geo">Geotecnia T3: % mínimo</label><output id="o_geo"></output></div><input type="range" id="geo" min="10" max="100" step="5" value="50">
+        <label class="chk"><input type="checkbox" id="cal" checked>Calor en la vivienda (sol de tarde y SVF de los edificios)</label>
+        <div class="row"><label for="calsol">Calor: horas mínimas de sol de tarde en la fachada</label><output id="o_calsol"></output></div><input type="range" id="calsol" min="2" max="6" step="0.5" value="4">
+        <label class="chk"><input type="checkbox" id="calsvf">…o calle cerrada (SVF del cañón bajo)</label>
+        <div class="row"><label for="calsvfu">Calor: SVF máximo de calle cerrada</label><output id="o_calsvfu"></output></div><input type="range" id="calsvfu" min="0.2" max="0.6" step="0.05" value="0.4">
+        <div class="row"><label for="calpct">Calor: % mínimo de viviendas expuestas en la sección</label><output id="o_calpct"></output></div><input type="range" id="calpct" min="10" max="80" step="5" value="40">
+        <p class="note">El criterio climático de la vulnerabilidad v12 ya incluye calor; aquí se mide la exposición de cada edificio.</p>
+        <div id="avibox"><label class="chk"><input type="checkbox" id="avi" checked>Avisos de AEMET en vigor en la sección (sombra digital)</label>
+        <label class="chk"><input type="checkbox" id="avpo" checked>Contar la mala calidad del aire (calima de AEMET; índice desfavorable en la estación del Gobierno de Canarias más cercana) como peligro para la salud</label>
+        <p class="note" id="avinota">Se activa cuando hay avisos de costeros, temperaturas, lluvias o polvo en suspensión que tocan el ámbito.</p></div>
+        <label class="chk"><input type="checkbox" id="aes">Calidad del aire medida (estación de la EEA más cercana, media 2019–2023)</label>
+        <label for="aec">Aire: contaminante y referencia</label>
+        <select id="aec"><option value="no2:20" selected>NO₂ por encima del valor límite UE 2030 (20 µg/m³)</option><option value="no2:10">NO₂ por encima de la guía OMS 2021 (10 µg/m³)</option><option value="pm10:20">PM10 por encima del valor límite UE 2030 (20 µg/m³)</option><option value="pm10:15">PM10 por encima de la guía OMS 2021 (15 µg/m³)</option><option value="pm25:10">PM2,5 por encima del valor límite UE 2030 (10 µg/m³)</option><option value="pm25:5">PM2,5 por encima de la guía OMS 2021 (5 µg/m³)</option></select>
+        <div class="row"><label for="aed">Aire: distancia máxima a la estación</label><output id="o_aed"></output></div><input type="range" id="aed" min="1" max="15" step="0.5" value="5">
+        <p class="note" id="aenota"></p>
+        <label class="chk"><input type="checkbox" id="rm">Añadir RIESGOMAP al eje de peligro (ya está en la vulnerabilidad v12)</label>
+        <div class="row"><label for="rmu">RIESGOMAP: % en riesgo alto</label><output id="o_rmu"></output></div><input type="range" id="rmu" min="1" max="50" step="1" value="2"><p class="note" style="margin:2px 0 6px">Umbral calibrado en la v30 (antes 10 %): con el 2 % de la superficie en riesgo alto la sección coincide mejor con las que tienen viviendas en peligro alto según Catastro.</p>
+        <div class="row"><label for="nmin">Peligros mínimos para «con peligro»</label><output id="o_nmin"></output></div><input type="range" id="nmin" min="1" max="4" step="1" value="1">
+      </fieldset>
+      <fieldset><legend>Datos y puente a 2049</legend>
+        <label for="anyos">Datos de renta, paro y estudios</label>
+        <select id="anyos"><option value="2024" selected>2024 (renta del INE publicada en 2026)</option><option value="2023">2023 (PENSARes v12)</option></select>
+        <p class="note">El criterio socioeconómico se recalcula con el mismo método de la v12 (rangos en las 1.387 secciones de Canarias) y los datos de 2024; los otros cinco criterios no cambian.</p>
+        <div class="row"><label for="alfa">Peso de la tendencia local 2021–24 (α)</label><output id="o_alfa"></output></div><input type="range" id="alfa" min="0" max="1" step="0.05" value="0.5">
+        <div class="row"><label for="eps">Elasticidad pobreza → criterio socioeconómico (ε)</label><output id="o_eps"></output></div><input type="range" id="eps" min="0" max="2" step="0.1" value="1">
+        <div class="row"><label for="pb">Pobreza del año base (%)</label><output id="o_pb"></output></div><input type="range" id="pb" min="20" max="35" step="0.1" value="29.9">
+        <p class="note">29,9 % es Canarias en el año base del PGI; el de cada isla no está publicado. La pobreza de 2049 es la de cada isla en el PGI.</p>
+      </fieldset>
+      <fieldset><legend>Incertidumbre</legend>
+        <label for="unc">Cuánto se mueven los umbrales</label>
+        <select id="unc"><option value="0">Nada (un solo cálculo)</option><option value="0.1">Poco: ± 10 % del recorrido</option><option value="0.2" selected>Medio: ± 20 % del recorrido</option><option value="0.35">Mucho: ± 35 % del recorrido</option></select>
+        <p class="note">Se repite el cálculo 200 veces moviendo a la vez, al azar, cada umbral y parámetro del puente alrededor del valor elegido. Así se ve qué parte del resultado es firme y qué parte depende de dónde se ponga el corte.</p>
+        <label class="chk"><input type="checkbox" id="uncd">Incluir también la incertidumbre de los datos</label>
+        <p class="note">En cada repetición se mueve además el dato de cada sección: el criterio socioeconómico, tanto como cambió de verdad de 2023 a 2024 en las secciones de su isla (desviación medida en los datos); los otros criterios de vulnerabilidad ± 5 %; y los peligros cartografiados (ZARI, FWI, PIMA, ARPSI, geotecnia, RIESGOMAP) ± 15 %, por la escala y la fecha de cada cartografía. El calor en la vivienda no se mueve. Los ± 5 % y ± 15 % son hipótesis de trabajo.</p>
+      </fieldset>
+      <fieldset id="fsinf"><legend>Infraestructuras críticas (OSM)</legend>
+        <label class="chk"><input type="checkbox" id="inf" checked>Mostrar en el mapa</label>
+        <div class="cats" id="cats"></div>
+        <label class="chk" id="linw" hidden><input type="checkbox" id="lin">Red viaria principal y tendidos eléctricos (líneas)<span class="dot" style="background:#E9C46A;margin-left:6px"></span><span class="dot" style="background:#f72585"></span></label>
+        <p class="note">Salud y educación: registros oficiales (REGCESS del Ministerio de Sanidad y Catálogo Nacional de Hospitales; centros educativos del Gobierno de Canarias, noviembre de 2026), más farmacias y universidades de OpenStreetMap. El resto, OpenStreetMap (extracto 16-09-2026). Líneas: carreteras principales (autopistas, autovías, primarias y secundarias) y tendidos eléctricos de OpenStreetMap; «en peligro» es el tramo en riesgo alto de RIESGOMAP (volcánico, sísmico, ladera, incendio o inundación) o en zona ZARI. OSM no trae las redes de agua. Sirven para medir exposición; no cambian la prioridad.</p>
+      </fieldset>
+      <div class="acts"><button type="button" id="reset">Volver a los valores por defecto</button><button type="button" id="copy">Copiar resultados (CSV)</button></div>
+      <p class="note" id="copied" aria-live="polite"></p>
+    </form>
+    <div class="main">
+      <section class="esc" aria-labelledby="esch"><h2 id="esch">Escenarios guiados</h2><p class="note" style="margin:0">Cada tarjeta fija los controles y explica qué supone; la cifra es la población de 16+ en prioridad muy alta. Después puedes retocar cualquier control.</p><div class="cards" id="cards"></div><p class="escv" id="escv"></p></section>
+      <div class="vistas" role="tablist" aria-label="Vista"><button type="button" role="tab" id="v2d" aria-selected="true">Secciones</button><button type="button" role="tab" id="v3d" aria-selected="false">Ciudad 3D</button></div>
+      <div class="plate">
+        <div id="p2d"><div class="seg" role="group" aria-label="Color del mapa" id="mapm"><button type="button" data-m="prio" aria-pressed="true">Prioridad</button><button type="button" data-m="cambio" aria-pressed="false">Cambio frente a A</button><button type="button" data-m="rob" aria-pressed="false">Firmeza de «muy alta»</button><button type="button" data-m="var" aria-pressed="false">Un indicador</button></div><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicador</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa de prioridad por sección censal"></svg><div class="tip" id="tip"></div></div>
+        <div class="leg" id="leg"></div></div>
+        <div id="p3d" hidden>
+          <div class="f3" id="fig3"><div class="load3" id="load3">Cargando la ciudad en 3D…</div><div class="loc3" id="loc3" aria-label="Minimapa: toca una sección para verla en 3D"><svg id="loc3svg" role="img" aria-label="Minimapa de secciones"></svg><p>Toca una sección</p></div></div>
+          <div class="leg3" id="leg3"></div>
+          <div class="c3">
+            <div><label for="c3amb">Ver</label><select id="c3amb"><option value="todo">Todo el municipio</option><option value="entorno">Una sección, con el entorno en gris</option><option value="sola">Solo una sección</option></select></div>
+            <div class="w2"><label for="c3pick_q">Sección</label><div class="pick" id="c3pick"></div><p class="hint" style="font-size:12px;color:#B9B6CC;margin:4px 0 0">Búscala por nombre, tócala en el minimapa o toca un edificio.</p><select id="c3sec" hidden aria-hidden="true" tabindex="-1"></select></div>
+            <div><label for="c3col">Color de los edificios</label><select id="c3col"><option value="prio">Prioridad de su sección (simulación)</option><option value="cambio">Cambio de prioridad frente a la referencia</option><option value="rob">Firmeza de «muy alta» con la incertidumbre</option><option value="sol">Horas de sol de tarde en la fachada</option><option value="svf">Apertura al cielo de la calle (SVF)</option><option value="anio">Año de construcción</option><option value="var">Un indicador de su sección</option></select></div><div id="c3varb" hidden><label for="c3var">Indicador</label><select id="c3var"></select></div>
+            <div class="w2"><div class="row"><label for="c3d">Día</label><output id="o_c3d"></output></div><div class="d3"><select id="c3mes" aria-label="Mes"><option value="0">enero</option><option value="1">febrero</option><option value="2">marzo</option><option value="3">abril</option><option value="4">mayo</option><option value="5" selected>junio</option><option value="6">julio</option><option value="7">agosto</option><option value="8">septiembre</option><option value="9">octubre</option><option value="10">noviembre</option><option value="11">diciembre</option></select><input type="range" id="c3d" min="1" max="31" value="21" aria-label="Día del mes"></div>
+              <div class="q3"><button type="button" data-q="2-20">Equinoccio (mar)</button><button type="button" data-q="5-21">Solsticio de verano</button><button type="button" data-q="8-22">Equinoccio (sep)</button><button type="button" data-q="11-21">Solsticio de invierno</button></div></div>
+            <div><div class="row"><label for="c3h">Hora oficial canaria</label><output id="o_c3h"></output></div><input type="range" id="c3h" min="5" max="21.5" step="0.0833333" value="17"><p class="sol3" id="sol3"></p></div>
+            <div><label class="chk"><input type="checkbox" id="c3uso" checked>Usos del suelo entre edificios (planeamiento)</label></div>
+            <div><label class="chk"><input type="checkbox" id="c3osm" checked>Calles, aceras, agua y árboles (OpenStreetMap)</label></div>
+            <div><label class="chk"><input type="checkbox" id="c3cob" checked>Cobertura del suelo fuera de la ciudad (SIOSE 2020)</label></div>
+            <div id="c3lidw" hidden><label class="chk"><input type="checkbox" id="c3lid" checked>Suelo LiDAR de 2 m con sombras reales de edificios, árboles y relieve (al elegir una sección)</label><label class="chk"><input type="checkbox" id="c3mds">Superficie LiDAR en bruto junto a la sección (en vez de los volúmenes de Catastro): árboles, pretiles y cubiertas a 2 m; de cerca se ve escalonada</label></div>
+            <div><label for="c3smod">Sombras</label><select id="c3smod"><option value="inst">En un instante</option><option value="dia">Acumuladas en el día (más oscuro, más horas de sombra)</option><option value="no">Sin sombras</option></select><button type="button" id="c3play">▶ Animar el día</button></div>
+          </div>
+          <p class="n3" id="n3cob">La ciudad 3D tiene, por ahora, los edificios de los 31 municipios de Tenerife (Catastro); las otras islas llegarán. Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
+          <p class="n3" id="n3"></p>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <section class="expl" id="expl" aria-labelledby="exh"><h2 id="exh">Explorar los indicadores uno a uno</h2>
+        <p class="note" style="margin:0 0 10px">Cada indicador socioeconómico, demográfico, de edificación, de riesgo o de clima por separado, en las secciones de <b id="examb"></b>: cómo se reparte, qué municipios y secciones destacan, y cómo se relaciona con la prioridad y con otro indicador.</p>
+        <div class="exc"><div><label for="ex1">Indicador</label><select id="ex1"></select></div><div><label for="ex2">Compararlo con</label><select id="ex2"></select></div></div>
+        <div class="acts" style="margin:10px 0 4px"><button type="button" id="exmapa">Verlo en el mapa</button><button type="button" id="exusar">Medir la vulnerabilidad con este indicador</button><button type="button" id="excsv">Descargar todos los indicadores (CSV)</button></div>
+        <div id="exres"></div>
+      </section>
+      <section class="ficha" id="ficha" aria-labelledby="fichah"><h2 id="fichah">Por qué cada sección está en su nivel</h2>
+        <div class="fh"><div><label for="fpick_q">Sección</label><div class="pick" id="fpick"></div><p class="note">Escribe un barrio o núcleo, una calle, un colegio, un centro de salud o el código; o toca una sección en el mapa o en las tablas.</p><select id="fsec" hidden aria-hidden="true" tabindex="-1"></select></div></div>
+        <div id="fichab"></div>
+      </section>
+      <section class="cmpp" id="cmpp" aria-labelledby="cmph"><h2 id="cmph">Comparar escenarios</h2>
+        <div class="ctr"><div><label for="refA">Referencia (A)</label><select id="refA"></select></div><button type="button" id="fijaA">Fijar lo que veo como referencia</button></div>
+        <div class="ab" id="ab"></div>
+        <div class="chg" id="chg"></div>
+        <h3 style="font-size:16px;margin:16px 0 6px">De dónde viene cada sección</h3>
+        <p class="note" style="margin:0 0 8px">Filas: prioridad en A; columnas: prioridad en B (lo que ves). Número de secciones y población de 16+ en B. A la izquierda de la diagonal (rojo), secciones que empeoran; a la derecha (azul), que mejoran.</p>
+        <div class="scroll"><table class="mat" id="mat"></table></div>
+        <h3 style="font-size:16px;margin:16px 0 6px">Secciones que cambian de nivel</h3>
+        <div class="scroll tall"><table id="ctab"><thead><tr><th>Sección</th><th>Municipio</th><th>A → B</th><th class="n">Pob. 16+ (B)</th><th>Por qué cambia</th></tr></thead><tbody></tbody></table></div>
+      </section>
+      <section class="sombra" id="sombra" hidden><h2>Sombra digital: estado actual</h2><div id="sombrab"></div></section>
+      <div class="grid2">
+        <section><h2>Prioridad muy alta según la política</h2><p class="note" style="margin:0 0 8px">Población de 16+ años en 2049 con los umbrales actuales; en negrita, la política elegida.</p><div class="bars" id="cmp"></div></section>
+        <section><h2>Reparto por municipio</h2><p class="note" style="margin:0 0 8px" id="munnota"></p><div id="mun"></div><h2 style="margin-top:18px">Qué peligro pesa</h2><div class="bars" id="haz"></div></section>
+      </div>
+      <section style="margin-top:24px" id="secinf"><h2>Infraestructuras críticas expuestas</h2><p class="note" style="margin:0 0 8px">Número en secciones de prioridad muy alta, sobre el total del ámbito; entre paréntesis, las que están en secciones con algún peligro. Las líneas, en kilómetros.</p><div class="bars" id="infb"></div></section>
+      <section style="margin-top:24px"><h2>Secciones en prioridad muy alta</h2><div class="scroll"><table id="tab"><thead><tr><th>Sección</th><th>Municipio</th><th class="n">Pob. 16+ 2049</th><th class="n" id="thv">Vulnerab.</th><th>Peligros</th><th class="n">Infraestr.</th><th class="n">Firmeza</th></tr></thead><tbody></tbody></table></div></section>
+      <p class="note" style="margin-top:16px" id="fuente"></p>
+    </div>
+  </div>
+</div>
+<script>
+{
+// v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
+const VD='20261210h',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('es-ES');
+let MUN={'38038':'Santa Cruz','38023':'La Laguna'},IN=[],BASEA=[],AMB='CAN',ISN=['Tenerife'],ISL=[];
+// v21: islas (código del ámbito -> nombre)
+const IC={TF:'Tenerife',GC:'Gran Canaria',LZ:'Lanzarote',FV:'Fuerteventura',LP:'La Palma',LG:'La Gomera',EH:'El Hierro'},ICR=Object.fromEntries(Object.entries(IC).map(([k,v])=>[v,k]));
+const Q=[{k:'1',t:'Muy alta: vulnerable y con peligro',c:'var(--q1)'},{k:'2',t:'Alta: vulnerable',c:'var(--q2)'},{k:'3',t:'Media: con peligro',c:'var(--q3)'},{k:'4',t:'Baja',c:'var(--q4)'}];
+const HZ={aviso:'Aviso AEMET en vigor',calor:'Calor en la vivienda',zari:'ZARI',fwi:'Incendio (FWI)',costa:'Costa PIMA',arpsi:'ARPSI',geo:'Geotecnia T3',aire:'Calidad del aire (EEA)',rm:'RIESGOMAP'};
+const AEN={no2:'NO₂',pm10:'PM10',pm25:'PM2,5',o3:'O₃'},aeq=q=>{const[c,u]=String(q.aec||'no2:20').split(':');return{c,u:+u}};
+const RNG=['zari','fwiu','pima','arpsi','geo','calsol','calsvfu','calpct','rmu','aed','nmin','pct','alfa','eps','pb'];
+let LIN=null;const LCOL=['#E9C46A','#f72585'];
+const CAT={salud:['Salud','#4cc9f0'],emergencias:['Emergencias','#ffd60a'],educacion:['Educación','#a78bfa'],social:['Social','#b5e48c'],agua:['Agua','#4361ee'],energia:['Energía','#f72585'],telecomunicaciones:['Telecomunicaciones','#ffffff'],transporte:['Transporte','#2ec4b6'],combustibles:['Combustibles','#111111']};
+const CDEF=['salud','emergencias','educacion','social'];
+const SUB={centro_salud:'centro de salud (SCS)',consultorio:'consultorio de atención primaria',salud_mental:'salud mental',otro_sanitario:'centro sanitario',ceip:'colegio de infantil y primaria (CEIP)',ies:'instituto (IES)',infantil:'escuela infantil',integrado:'centro de varias etapas (CEO, concertado)',fp:'formación profesional',especial:'educación especial',adultos:'educación de adultos',regimen_especial:'idiomas, música, artes o deportes',school:'colegio',pharmacy:'farmacia',reservoir_covered:'depósito cubierto',university:'universidad',fuel:'gasolinera',water_works:'instalación de agua',substation:'subestación',clinic:'centro de salud',community_centre:'centro comunitario',tower:'torre',storage_tank:'tanque',police:'policía',hospital:'hospital',wastewater_plant:'depuradora',doctors:'consulta médica',kindergarten:'escuela infantil',pumping_station:'bombeo',mast:'mástil',group_home:'residencia',nursing_home:'residencia de mayores',fire_station:'bomberos',college:'centro de FP',bus_station:'estación de guaguas',ferry_terminal:'terminal de ferris',generator:'generador',outreach:'atención social',social_facility:'servicio social',assisted_living:'vivienda asistida',healthcare:'atención sanitaria',workshop:'taller',aerodrome:'aeródromo'};
+const DEF={};let D,S,P,I=[],base,res=[],resA=[],SB=null,AVI=new Set(),AVIA=new Set(),AVIP=new Map(),ANYO_BASE=2024,DEFO=null,MAPM='prio';
+// grupos de peligro para el analisis por tema
+const FOCO={todos:['Todos los peligros',null],aire:['Calidad del aire: contaminación, polvo y calima',['aire']],calor:['Calor en la vivienda',['calor']],agua:['Agua: mar, lluvias y barrancos',['costa','arpsi']],fuego:['Incendio forestal',['zari','fwi']],suelo:['Terreno: geotecnia y RIESGOMAP',['geo','rm']]};
+const FOCOD={todos:'Cuenta cualquier peligro del gemelo.',aire:'La calidad del aire medida en la estación de la EEA más cercana (activa la casilla en «Umbrales de peligro») y, hoy, los avisos de AEMET por polvo en suspensión (calima). Afecta a la salud, sobre todo de mayores, niños y personas con enfermedades respiratorias o cardíacas. En 2049 se mantienen los niveles medidos en 2019–2023: no hay proyecciones por sección.',calor:'Solo el calor en la vivienda (sol de tarde en fachada y calles cerradas) y los avisos de temperatura.',agua:'Solo la inundación costera PIMA, las zonas ARPSI (fluviales y costeras) y los avisos de costeros o lluvias.',fuego:'Solo las zonas de alto riesgo de incendio (ZARI) y el índice meteorológico FWI.',suelo:'Solo la geotecnia desfavorable (T3) y, si lo activas, RIESGOMAP.'};
+// escenarios guiados: solo cambian lo que se indica; el resto queda en los valores por defecto
+const ESC=[
+ {id:'hoy',c:'hoy',t:'Hoy',d:'Censo más reciente, clima histórico y avisos de AEMET en vigor. Es el punto de partida.',p:{hor:'hoy'}},
+ {id:'tend',c:'fut',t:'2049 tendencial, emisiones altas',d:'Cada isla sigue como hasta ahora según el PGI (más población; pobreza del 24 % al 29 %, según la isla) con clima SSP5-8.5 y mar extremo en 2050.',p:{hor:'fut'}},
+ {id:'verde',c:'fut',t:'2049 transición verde, emisiones bajas',d:'Política «Finanzas locales con REF Verde» del PGI (pobreza del 10 % al 19 %, según la isla) con clima SSP1-2.6 y mar medio en 2050.',p:{hor:'fut',pol:'Finanzas locales con REF Verde',clima:'12M',costa:'M09',fwi:'2030_2059_rcp45'}},
+ {id:'calor',c:'fut',t:'Calor en casa, 2049',d:'Solo calor en la vivienda: fachadas con 4 h o más de sol de tarde o calles cerradas, con el clima extremo.',p:{hor:'fut',foco:'calor',clima:'58E',calsvf:true}},
+ {id:'mar',c:'fut',t:'Mar y lluvias, 2100 extremo',d:'Solo agua: inundación costera PIMA con la subida extrema del mar en 2100 y zonas ARPSI.',p:{hor:'fut',foco:'agua',costa:'M24'}},
+ {id:'fuego',c:'fut',t:'Incendio forestal, fin de siglo',d:'Solo fuego: zonas ZARI y FWI 2070–2099 con emisiones altas, en la interfaz urbano-forestal.',p:{hor:'fut',foco:'fuego'}}];
+const SIMK=['hor','pga','vref','vmed','vind','vmix','anyos','foco','pol','modo','clima','costa','fwi','comb','rm','cal','avi','avpo','calsvf','aes','aec',...['zari','fwiu','pima','arpsi','geo','calsol','calsvfu','calpct','rmu','aed','nmin','pct','alfa','eps','pb']];
+// --- sombra digital (scripts/sombra_digital.py): estado actual de las fuentes que entran solas ---
+const fechaES=t=>t?new Date(t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Atlantic/Canary'}):'';
+const NIV={amarillo:'#f2c500',naranja:'#f08a24',rojo:'#d7263d'};
+// avisos sin tipo en sombra.json anteriores a la v18: el polvo en suspensión (VS) es calidad del aire
+const PELA={VS:'aire'},HZT=k=>k==='aire'?'calidad del aire (polvo o ICA desfavorable)':HZ[k]||k;
+function sombra(sb){SB=sb;const F=sb.fuentes||{},av=(sb.avisos||[]).map(a=>({...a,peligro:a.peligro||PELA[a.fenomeno]})).filter(a=>a.peligro),ahora=new Date().toISOString();
+  AVI=new Set(av.filter(a=>a.peligro!=='aire').flatMap(a=>a.secciones));AVIA=new Set(av.filter(a=>a.peligro==='aire').flatMap(a=>a.secciones));
+  // sombra.json anterior a la v18: las secciones nuevas del seccionado 2024 toman los avisos de su padre
+  for(const a of av)if(!S.some(x=>x.nueva_2024&&a.secciones.includes(x.CUSEC)))a.secciones=[...a.secciones,...S.filter(x=>x.nueva_2024&&a.secciones.includes(x.padre_2024)).map(x=>x.CUSEC)];
+  AVI=new Set(av.filter(a=>a.peligro!=='aire').flatMap(a=>a.secciones));AVIA=new Set(av.filter(a=>a.peligro==='aire').flatMap(a=>a.secciones));AVIP=new Map();for(const a of av)for(const c of a.secciones){if(!AVIP.has(c))AVIP.set(c,new Set());AVIP.get(c).add(a.peligro)}
+  // v30: calidad del aire en tiempo real del Gobierno de Canarias (ICA de la estación más cercana, < 10 km). Si es
+  // desfavorable o peor y el dato tiene menos de 12 h, la sección cuenta hoy con peligro de calidad del aire, como un aviso de polvo
+  const FA=F.aire,ICAM=new Set(['UNFAVOURABLE','VERY_UNFAVOURABLE','EXTREMELY_UNFAVOURABLE']),ICAOK=FA&&FA.periodo&&Date.now()-new Date(FA.periodo)<12*3600e3;
+  if(ICAOK)for(const[c,e]of Object.entries(sb.secciones||{}))if(ICAM.has(e.ica)){AVIA.add(c);if(!AVIP.has(c))AVIP.set(c,new Set());AVIP.get(c).add('aire')}
+  // poblacion base: si el censo anual trae un ano posterior al del gemelo, pasa a ser la base
+  const c=F.censo;if(c&&c.periodo>ANYO_BASE){for(const x of S){const e=sb.secciones[x.CUSEC];if(e&&e.anyo_censo===c.periodo&&e.pob16!=null){x.pob16_2024=e.pob16}}ANYO_BASE=c.periodo;
+  }
+  let dr='';const r=F.renta;if(r){const v=S.map(x=>[x.renta_mediana_uc_24||x.eco_renta_mediana_uc,sb.secciones[x.CUSEC]?.renta_mediana_uc]).filter(([a,b])=>a&&b).map(([a,b])=>b/a-1).sort((a,b)=>a-b);
+    if(v.length)dr=`; mediana del cambio frente a la renta del gemelo: ${(100*v[v.length>>1]).toFixed(1).replace('.',',')} % (${fmt(v.filter(x=>x<0).length)} secciones bajan)${r.periodo>2024?'. La vulnerabilidad aún usa la renta de 2024: hay que volver a ejecutar vulnerabilidad_2024.py':''}`}
+  const nuevas=(c?.secciones_nuevas||[]).filter(n=>!S.some(x=>x.CUSEC===n.CUSEC)),yaN=S.filter(x=>x.nueva_2024).length;
+  const li=[];
+  li.push(av.length?`<b>${av.length} aviso${av.length>1?'s':''} de AEMET</b> afecta${av.length>1?'n':''} al ámbito:<ul>`+av.map(a=>`<li><span class="av" style="background:${NIV[a.nivel]||'#999'}"></span>${esc(a.titular)} · ${fechaES(a.inicio)} → ${fechaES(a.fin)} · ${fmt(a.secciones.length)} secciones (cuenta como ${HZT(a.peligro)})</li>`).join('')+'</ul>'
+    :`Ningún aviso de AEMET afecta al ámbito${F.avisos?.en_canarias?` (${F.avisos.en_canarias} en otras zonas de Canarias)`:''}.`);
+  if(c)li.push(`Población: ${esc(c.nombre)}, año ${c.periodo}${c.periodo>2024?' (ya es la base del simulador)':' (la misma que usa el gemelo)'}.`+(nuevas.length?` <b>El INE ha creado ${nuevas.length} secciones nuevas</b> (${nuevas.map(n=>n.CUSEC).join(', ')}; ${fmt(nuevas.reduce((a,n)=>a+n.pob16,0))} hab. de 16+) que el gemelo aún no tiene: hay que actualizar la geometría (scripts/secciones_nuevas_2024.py).`:yaN?` Las ${yaN} secciones nuevas del seccionado 2024 ya están en el gemelo.`:''));
+  if(r)li.push(`Renta: ${esc(r.nombre)}, año ${r.periodo}${dr}.`);
+  // v30: fuentes nuevas de la sombra digital (solo informan; no cambian el cálculo)
+  const sc=F.seccionado;if(sc)li.push(sc.periodo>sc.en_gemelo?`<b>El INE ya ha publicado el seccionado ${sc.periodo}</b>; el gemelo usa el de ${sc.en_gemelo}: hay que descargarlo en el Mac y pasar scripts/secciones_nuevas_2024.py.`:`Seccionado del INE: el gemelo usa el último publicado (${sc.en_gemelo}).`);
+  const ct=F.catastro;if(ct&&ct.municipios)li.push(`Catastro (edificios INSPIRE): ${Object.keys(ct.municipios).length} municipios con fecha${ct.periodo?`, la más reciente ${ct.periodo}`:''}.`+(ct.cambiados?.length?` <b>Han cambiado ${ct.cambiados.length}</b> (${ct.cambiados.map(c=>esc(MUN[c]||c)).join(', ')}): conviene rehacer sus edificios 3D en el Mac.`:' Sin cambios desde la consulta anterior.'));
+  const fi=F.incendios,AS=new Set(S.filter((x,i)=>!IN.length||IN[i]).map(x=>x.CUSEC)),IL=(sb.incendios||[]).filter(x=>x.secciones?.some(c=>AS.has(c)));if(fi)li.push(IL.length?`<b>${IL.length} área(s) quemada(s)</b> este año en el ámbito (EFFIS): `+IL.slice(0,5).map(x=>`${esc(x.lugar||'')} ${new Date(x.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}${x.ha?`, ${fmt(Math.round(x.ha))} ha`:''} (${fmt(x.secciones.length)} secc.)`).join(' · ')+'.':`EFFIS: ninguna área quemada este año en el ámbito${fi.en_canarias?` (${fi.en_canarias} en Canarias)`:''}.`);
+  if(FA){const na=S.filter((x,i)=>(!IN.length||IN[i])&&ICAM.has(sb.secciones?.[x.CUSEC]?.ica)).length;
+    li.push(`Calidad del aire ahora (Gobierno de Canarias, ${fechaES(FA.periodo)}): ${FA.desfavorables?.length?`<b>${FA.desfavorables.length} de ${FA.estaciones} estaciones con índice desfavorable o peor</b> (${FA.desfavorables.slice(0,8).map(esc).join(', ')}${FA.desfavorables.length>8?'…':''})`:`ninguna de ${FA.estaciones} estaciones con índice desfavorable`}; ${fmt(na)} secciones del ámbito a menos de ${FA.km} km de una de ellas${ICAOK?' (cuentan hoy como peligro de calidad del aire)':' (dato de hace más de 12 h: no se usa)'}.`)}
+  const pu=F.puertos;if(pu&&pu.series)li.push(`Puertos del Estado: ${pu.series.length} series de boyas y mareógrafos de Canarias en el catálogo (solo se anotan; servirán para contrastar la cota de inundación costera).`);
+  const err=Object.entries(F).filter(([k,v])=>v.error).map(([k,v])=>`${k}: ${esc(v.error)}`);
+  $('sombrab').innerHTML='<ul>'+li.map(x=>`<li>${x}</li>`).join('')+'</ul>'+`<p class="note" style="margin:8px 0 0">Última actualización ${fechaES(sb.actualizado)} (hora canaria). Fuentes consultadas solas: ${Object.entries(F).map(([k,v])=>`${k} ${fechaES(v.consulta)}`).join(' · ')}.${err.length?' Errores: '+err.join('; '):''}</p>`;
+  $('sombra').hidden=false;$('avinota').textContent=av.length||AVIA.size?`Ahora: ${av.length} aviso(s) de AEMET${ICAOK&&FA.desfavorables?.length?` y ${FA.desfavorables.length} estaciones con calidad del aire desfavorable`:''}; ${new Set([...AVI,...AVIA]).size} secciones${AVIA.size?` (calidad del aire: ${AVIA.size})`:''}.`:'Ahora no hay avisos en el ámbito; la casilla no cambia nada.'}
+const pctl=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p/100,l=Math.floor(i);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(i-l)};
+function par(){const o={};for(const id of ['hor','foco','pol','modo','clima','costa','fwi','vref','anyos','pga',...RNG])o[id]=$(id).value;o.uncd=$('uncd').checked;o.aes=$('aes').checked;o.aec=$('aec').value;o.vmed=$('vmed').value;o.vind=$('vind').value;o.vmix=[...document.querySelectorAll('#vmix input:checked')].map(x=>x.value).join(',');o.comb=$('comb').checked;o.rm=$('rm').checked;o.cal=$('cal').checked;o.avi=$('avi').checked;o.avpo=$('avpo').checked;o.calsvf=$('calsvf').checked;o.inf=$('inf').checked;o.lin=$('lin').checked;o.cats=Object.keys(CAT).filter(k=>$('c_'+k)?.checked);for(const k of RNG)o[k]=+o[k];return o}
+function pgiRow(o,n='Tenerife'){if(o.pol==='base')return{poblacion:0,pobreza:o.pb,paro:null};const r=P.find(r=>r.politica===o.pol&&r.modo===o.modo&&(r.isla||'Tenerife')===n);const PS=D&&D.pgi_series,a=+(o.pga||2049);if(!PS||a===PS.anyos[PS.anyos.length-1])return r;
+  // v30: serie anual del PGI (exportada del modelo en el Mac); el último año coincide con la tabla de 2049
+  const j=PS.anyos.indexOf(a),f=PS.filas.find(x=>x.politica===o.pol&&x.modo===o.modo&&x.isla===n);if(j<0||!f)return r;return{...r,poblacion:f.poblacion[j],pobreza:f.pobreza[j],paro:f.paro?f.paro[j]:null}}
+const PGA=o=>o.pol==='base'?'2049':String(o.pga||2049);
+const ISA=()=>ISN.filter(n=>S.some((s,i)=>IN[i]&&ISL[i]===n));
+function pgiTxt(o){if(o.pol==='base')return'Sin proyección: población 2024 y pobreza del año base.';const f=x=>x.toFixed(1).replace('.',','),sg=x=>(x>0?'+':'')+f(x),is=ISA();if(is.length===1){const p=pgiRow(o,is[0]);return`${is[0]} 2019→${PGA(o)}: población ${sg(p.poblacion)} %, pobreza ${f(p.pobreza)} %, paro ${f(p.paro)} %.`}return`2019→${PGA(o)}, población y pobreza: `+is.map(n=>{const p=pgiRow(o,n);return`${n} ${sg(p.poblacion)} % y ${f(p.pobreza)} %`}).join(' · ')+'.'}
+// "hoy" y "2049" no se mezclan: hoy no hay proyecciones; en 2049 no cuentan los avisos de hoy
+function eff(o){return o.hor==='hoy'?{...o,pol:'base',clima:'HIS',fwi:'1980_2009',costa:null}:{...o,avi:false}}
+// año de los datos socioeconómicos: 2024 recalculado (vulnerabilidad_2024.py) o 2023 de la v12
+const A23=q=>q.anyos==='2023',SOC=(s,q)=>A23(q)?s['crit_socioeconómico']:(s['crit_socioeconómico_24']??s['crit_socioeconómico']),CMP=(s,a)=>a==='2023'?s.compuesto_geo_HIS:(s.compuesto_geo_HIS_24??s.compuesto_geo_HIS);
+let BY=null;function setBase(a){BY=a||'2024';base=S.map(s=>CMP(s,BY));BASEA=IN?S.filter((s,i)=>IN[i]).map(s=>CMP(s,BY)):[]}
+// ruido de los datos para la incertidumbre: z = [socio, otros 5 criterios, peligros] por sección
+const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+let SDSOC=null;function sdSoc(){if(SDSOC==null){SDSOC={};for(const n of ISN){const d=S.filter((s,i)=>ISL[i]===n).map(s=>s['crit_socioeconómico_24']-s['crit_socioeconómico']).filter(x=>!isNaN(x)),m=d.reduce((a,b)=>a+b,0)/d.length;SDSOC[n]=d.length>1?Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/(d.length-1)):0}}return SDSOC}
+function ruido(r){const sd=sdSoc();return S.map((s,i)=>{const v=[sd[ISL[i]]*gauss(r)];for(let j=0;j<5;j++)v.push(1+.05*(2*r()-1));v.push(1+.15*(2*r()-1));return v})}
+// ---------- vulnerabilidad medida con indicadores sueltos (v19) ----------
+// Cada indicador se pasa a su percentil (rango medio) entre las secciones de su isla con dato (v21; o de toda Canarias
+// si el umbral es de Canarias), orientado para que
+// 1 sea lo más desfavorable; con varios, se promedian (hace falta dato en al menos la mitad). El umbral es el mismo
+// percentil del deslizador, en cada isla, en Canarias o en el ámbito.
+const VMIXD=['renta_mediana_uc_24','pct_65_24','pct_hogares_unipersonales_24','tasa_paro_24','pct_primaria_24'];
+const vById=id=>VS.find(v=>v.id===id),VUSA=()=>VS.filter(v=>v.dir!==0&&v.g!=='Criterios de vulnerabilidad (0 a 1)');
+const RKC=new Map(),VSC=new Map();
+const RKM=q=>q&&q.vref==='can'?'can':'isla';
+function rango(v,q){const md=RKM(q),k=v.id+'|'+md;if(RKC.has(k))return RKC.get(k);const xs=S.map(s=>vval(v,s)),r=xs.map(()=>null),ix=S.map((s,i)=>i);
+  for(const g of md==='can'?[ix]:ISN.map(n=>ix.filter(i=>ISL[i]===n))){const ok=g.map(i=>xs[i]).filter(x=>x!=null).sort((a,b)=>a-b),n=ok.length;
+    for(const i of g){const x=xs[i];if(x==null)continue;let lo=0,hi=n;while(lo<hi){const m=(lo+hi)>>1;if(ok[m]<x)lo=m+1;else hi=m}let e=lo;while(e<n&&ok[e]===x)e++;const p=(lo+e)/2/n;r[i]=v.dir===-1?1-p:p}}
+  RKC.set(k,r);return r}
+function vids(q){return q.vmed==='ind'?[q.vind]:q.vmed==='mix'?String(q.vmix||'').split(',').filter(Boolean):[]}
+function vscore(q){if(!q.vmed||q.vmed==='comp')return null;const vs=vids(q).map(vById).filter(Boolean);if(!vs.length)return null;
+  const k=vs.map(v=>v.id).join(',')+'|'+RKM(q);if(VSC.has(k))return VSC.get(k);const R=vs.map(v=>rango(v,q));
+  const out=S.map((s,i)=>{const a=R.map(r=>r[i]).filter(x=>x!=null);return a.length&&2*a.length>=vs.length?a.reduce((x,y)=>x+y,0)/a.length:null});VSC.set(k,out);return out}
+// v21: el umbral es un valor por sección: el de su isla (por defecto), el de toda Canarias o el del ámbito
+function umbral(q){const v=vscore(q)||base,ok=(x,i,f)=>x!=null&&f(i);
+  if(q.vref==='amb'||q.vref==='can'){const t=pctl(v.filter((x,i)=>ok(x,i,j=>q.vref!=='amb'||IN[j])),q.pct);return S.map(()=>t)}
+  const T={};for(const n of ISN){const a=v.filter((x,i)=>ok(x,i,j=>ISL[j]===n));T[n]=a.length?pctl(a,q.pct):Infinity}return S.map((s,i)=>T[ISL[i]])}
+const UMN=(q,i)=>q.vref==='amb'?ambNom():q.vref==='can'?'toda Canarias':ISL[i]||'su isla',RKN=(q,i)=>q.vref==='can'?'Canarias':ISL[i]||'su isla';
+function vmedNom(q){const vs=vids(q).map(vById).filter(Boolean);return !vs.length||q.vmed==='comp'?'el índice compuesto PENSARes':vs.length===1?vs[0].t.toLowerCase():`${vs.length} indicadores combinados`}
+const VTX=(c,q)=>c==null?'s. d.':q&&q.vmed&&q.vmed!=='comp'?String(Math.round(100*c)):c.toFixed(3).replace('.',',');
+function sim(o,pol,Z){
+  const q=eff(pol?{...o,pol}:o),FL=FOCO[q.foco]?.[1];if((q.anyos||'2024')!==BY)setBase(q.anyos);
+  // v21: cada isla con su PGI (crecimiento, reparto entre sus secciones según la tendencia relativa a la isla, y pobreza)
+  const GI={};for(const n of ISN){const p=pgiRow(q,n)||pgiRow(q);GI[n]={g:p.poblacion/100,f:(p.pobreza/q.pb)**q.eps,a:0,b:0,t:0}}
+  S.forEach((s,i)=>{const G=GI[ISL[i]];G.a+=s.pob16_2024;G.b+=s.pob16_2021||s.pob16_2024});
+  let pob=S.map((s,i)=>{const G=GI[ISL[i]],r=s.pob16_2021?s.pob16_2024/s.pob16_2021:1;const rel=Math.min(2,Math.max(.5,(r/(G.a/G.b))**(q.alfa*25/3)));return s.pob16_2024*(1+G.g)*(q.pol==='base'?1:rel)});
+  pob.forEach((v,i)=>GI[ISL[i]].t+=v);for(const G of Object.values(GI))G.T=G.a*(1+G.g);pob=pob.map((v,i)=>{const G=GI[ISL[i]];return v*G.T/G.t});
+  const UM=umbral(q),SC=vscore(q);
+  return S.map((s,i)=>{const z=Z?Z[i]:null,hz=z?z[6]:1;
+    const cs=[Math.min(1,Math.max(0,SOC(s,q)+(z?z[0]:0))*GI[ISL[i]].f),s.crit_riesgos,s['crit_edificación'],s['crit_demográfico'],s.crit_accesibilidad,s['crit_climático_'+q.clima]];
+    if(z)for(let j=1;j<6;j++)cs[j]=Math.min(1,cs[j]*z[j]);
+    const comp=SC?(SC[i]==null?null:Math.min(1,SC[i]*(z?z[1]:1))):Math.exp(cs.reduce((a,c)=>a+Math.log(Math.max(c,1e-6)),0)/6);
+    const h=[];
+    if(hz*s.zari_pct>q.zari&&s.zari_pct>0)h.push('zari');
+    if(hz*(s['fwi_'+q.fwi]??0)>q.fwiu&&(!q.comb||s.zari_pct>0||s.rm_RT_IF_pct_alto>0))h.push('fwi');
+    if(q.costa&&hz*(s['pima_'+q.costa+'_NI_max']??0)>q.pima&&s['pima_'+q.costa+'_NI_max']!=null)h.push('costa');
+    if(hz*(s.arpsi_fluvial_km+s.arpsi_costera_km)>q.arpsi&&s.arpsi_fluvial_km+s.arpsi_costera_km>0)h.push('arpsi');
+    if(hz*s.geotec_T3_pct>q.geo)h.push('geo');
+    if(q.cal&&s.calor&&s.calor.length){let t=0,x=0;for(const[a,b,n]of s.calor){t+=n;if((a>=0&&a/2>=q.calsol)||(q.calsvf&&b>=0&&(b+1)/20<=q.calsvfu+1e-9))x+=n}if(t&&100*x/t>=q.calpct)h.push('calor')}
+    if(q.avi&&(AVI.has(s.CUSEC)||q.avpo!==false&&AVIA.has(s.CUSEC)))h.push('aviso');
+    if(q.rm&&['VOL','SIS','LAD','IF','INUF','INUC'].some(k=>hz*(s['rm_RT_'+k+'_pct_alto']??0)>q.rmu))h.push('rm');
+    if(q.aes){const{c,u}=aeq(q),v=s['aire_'+c],d=s['aire_'+c+'_km'];if(v!=null&&d!=null&&d<=q.aed&&hz*v>u)h.push('aire')}
+    if(FL){const hh=h.filter(k=>k==='aviso'?[...(AVIP.get(s.CUSEC)||[])].some(t=>FL.includes(t)&&(t!=='aire'||q.avpo!==false)):FL.includes(k));h.length=0;h.push(...hh)}
+    const V=comp!=null&&comp>=UM[i],Pz=h.length>=(FL?Math.min(q.nmin,FL.length):q.nmin);
+    return{s,i,pob:pob[i],comp,cs,h,V,Pz,q:V&&Pz?'1':V?'2':Pz?'3':'4'};
+  });
+}
+let geo;
+function draw(){
+  const svg=$('map'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const pad=8,sx=(W-2*pad)/(geo.x1-geo.x0),sy=(H-2*pad)/(geo.y1-geo.y0),k=Math.min(sx,sy);
+  const ox=(W-(geo.x1-geo.x0)*k)/2,oy=(H-(geo.y1-geo.y0)*k)/2;
+  const X=x=>((x-geo.x0)*k+ox).toFixed(1),Y=y=>((geo.y1-y)*k+oy).toFixed(1);
+  svg.innerHTML='<defs><pattern id="sd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e4e7eb"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a94a3" stroke-width="1.5"/></pattern></defs>'+S.map((s,i)=>!IN[i]?'':`<path data-i="${i}" d="${s.anillos.map(r=>'M'+r.map(([x,y])=>X(x)+','+Y(y)).join('L')+'Z').join('')}"/>`).join('')
+    +(LIN?'<g id="lin" fill="none" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke">'+[0,1].map(c=>{let d='';for(const l of LIN.l){if(l[0]!==c||!IN[l[1]])continue;let x=l[4],y=l[5];d+='M'+X(x)+','+Y(y);for(let k=6;k<l.length;k+=2){x+=l[k];y+=l[k+1];d+='L'+X(x)+','+Y(y)}}return d?`<path d="${d}" style="fill:none;stroke:${LCOL[c]};stroke-width:${AMB==='CAN'?.8:1.4}px;stroke-opacity:.95;pointer-events:none"/>`:''}).join('')+'</g>':'')
+    +'<g id="pts">'+I.map((p,j)=>!IN[p[5]]?'':`<circle data-j="${j}" cx="${X(p[0])}" cy="${Y(p[1])}" r="${AMB==='CAN'?1.5:W<500?3:4}" fill="${CAT[p[2]][1]}"/>`).join('')+'</g>';
+  paint();pts();
+}
+function pts(){const o=par(),c=new Set(o.cats);{const g=document.querySelector('#lin');if(g)g.style.display=o.lin?'':'none'}for(const e of document.querySelectorAll('#pts circle'))e.style.display=o.inf&&c.has(I[e.dataset.j][2])?'':'none'}
+// cambio de prioridad A -> B (1 = muy alta ... 4 = baja)
+const CH=[{k:'in',t:'Entra en muy alta',c:'#6E0F28'},{k:'up',t:'Sube de nivel',c:'#E0896A'},{k:'eq',t:'Igual',c:'var(--q4)'},{k:'dn',t:'Baja de nivel',c:'#7FA0F0'},{k:'out',t:'Sale de muy alta',c:'#1740B0'}];
+function cambio(i){const a=+resA[i]?.q,b=+res[i]?.q;if(!a||!b||a===b)return 'eq';if(b<a)return b===1?'in':'up';return a===1?'out':'dn'}
+const RB=[{k:4,t:'Muy alta casi siempre (≥ 90 %)',c:'#6E0F28'},{k:3,t:'Muy alta a menudo (50–90 %)',c:'#A11D3A'},{k:2,t:'Muy alta a veces (10–50 %)',c:'#E0896A'},{k:1,t:'Rara vez (< 10 %)',c:'#F0DDB5'},{k:0,t:'Nunca',c:'var(--q4)'}];
+function rob(i){if(!MC)return +res[i]?.q===1?4:0;const f=MC.cnt[i][0]/MC.N;return f>=.9?4:f>=.5?3:f>=.1?2:f>0?1:0}
+// ---------- indicadores sueltos en el mapa ----------
+// [clave o función, nombre, unidad, decimales, sentido (1: más alto es peor; -1: más bajo es peor; 0: neutro), fuente]
+const VG=[
+ ['Renta (INE, 2024)',[['renta_mediana_uc_24','Renta mediana por unidad de consumo','€',0,-1,'ADRH 2024'],['renta_media_persona_24','Renta media por persona','€',0,-1,'ADRH 2024'],['pct_bajo_10k_uc_24','Población con menos de 10.000 € por unidad de consumo','%',1,1,'ADRH 2024'],['pct_renta_salarios_24','Parte de la renta que viene de salarios','%',1,-1,'ADRH 2024'],['pct_renta_pensiones_24','Parte de la renta que viene de pensiones','%',1,0,'ADRH 2024'],['pct_renta_prestaciones_24','Parte de la renta que viene de otras prestaciones','%',1,1,'ADRH 2024'],['eco_renta_mediana_uc','Renta mediana por unidad de consumo, 2023 (v12)','€',0,-1,'ADRH 2023']]],
+ ['Desigualdad (INE, 2024)',[['gini_24','Índice de Gini','',1,1,'ADRH 2024'],['p80_20_24','Distribución de la renta P80/P20','',1,1,'ADRH 2024']]],
+ ['Demografía',[['pob16_2024','Población de 16 años o más','hab.',0,0,'INE, censo anual 2024'],[s=>s.pob16_2021?100*(s.pob16_2024/s.pob16_2021-1):null,'Cambio de población de 16+ entre 2021 y 2024','%',1,0,'INE, censo anual'],['pct_65_24','Población de 65 años o más','%',1,1,'ADRH 2024'],['pct_menor18_24','Población menor de 18 años','%',1,0,'ADRH 2024'],['edad_media_24','Edad media','años',1,0,'ADRH 2024'],['pct_hogares_unipersonales_24','Hogares de una persona','%',1,1,'ADRH 2024'],['tam_hogar_24','Tamaño medio del hogar','pers.',1,0,'ADRH 2024'],['pct_espanoles_24','Población de nacionalidad española','%',1,0,'ADRH 2024']]],
+ ['Trabajo y estudios (INE, 2024)',[['tasa_paro_24','Tasa de paro','%',1,1,'censo anual 2024'],['pct_primaria_24','Población con estudios de primaria o menos','%',1,1,'censo anual 2024'],['pct_superior_24','Población con estudios superiores','%',1,-1,'censo anual 2024']]],
+ ['Edificación',[['edi_pct_viv_pre1980','Viviendas en edificios anteriores a 1980','%',1,1,'Catastro (v12)'],['edi_pct_viv_altas_sin_ascensor','Viviendas en plantas altas sin ascensor','%',1,1,'Catastro (v12)'],['edi_horas_sol_tarde','Horas de sol de tarde en fachada (media)','h',2,1,'modelo 3D (v12)']]],
+ ['Exposición física (Catastro, edificios del gemelo 3D)',[['exp_edificios','Edificios','edif.',0,0,'Catastro INSPIRE (v30)'],['exp_viviendas','Viviendas','viv.',0,0,'Catastro INSPIRE (v30)'],['exp_viv_ha','Viviendas por hectárea','viv./ha',1,0,'Catastro (v30)'],['exp_huella_pct','Suelo ocupado por edificios','%',1,0,'Catastro (v30)'],['exp_techo_m2_ha','Superficie construida estimada por hectárea','m²/ha',0,0,'Catastro y alturas del 3D (v30)'],['exp_altura_media_m','Altura media de los edificios','m',1,0,'Catastro y LiDAR (v30)'],['exp_viv_pre1980_pct','Viviendas en edificios anteriores a 1980','%',1,1,'Catastro (v30)'],['exp_viv_pre1960_pct','Viviendas en edificios anteriores a 1960','%',1,1,'Catastro (v30)'],['exp_viv_4plantas_pct','Viviendas en edificios de 4 plantas o más','%',1,0,'Catastro y alturas del 3D (v30)']]],
+ ['Capital construido expuesto (canal clima → capital)',[['cap_techo_m2','Superficie construida','m²',0,0,'Catastro y alturas del 3D (v30)'],['cap_pct_peligro','Superficie construida en algún peligro de hoy','%',1,1,'RIESGOMAP alto o ZARI, edificio a edificio (v30)'],['cap_pct_SIS','… en peligro sísmico alto','%',1,1,'RIESGOMAP (v30)'],['cap_pct_LAD','… en ladera inestable','%',1,1,'RIESGOMAP (v30)'],['cap_pct_IF','… en riesgo alto de incendio','%',1,1,'RIESGOMAP (v30)'],['cap_pct_INU','… en riesgo alto de inundación','%',1,1,'RIESGOMAP (v30)'],['cap_pct_ZARI','… en zona ZARI','%',1,1,'ZARI (v30)'],['cap_pct_costa_M14','… inundable por el mar, 2050 extremo','%',1,1,'PIMA Adapta Costas (v30)'],['cap_pct_costa_M24','… inundable por el mar, 2100 extremo','%',1,1,'PIMA Adapta Costas (v30)']]],
+ ['Peligro por posición (cribado propio: cota y pendiente)',[['pel_pct_tsu5','Superficie construida bajo 5 m y a menos de 1 km del mar','%',1,1,'MDT25 de las escenas 3D; cribado de tsunami y temporal, no es mapa oficial (v31)'],['pel_pct_tsu10','… bajo 10 m y a menos de 1 km del mar','%',1,1,'MDT25 (v31)'],['pel_pct_ladera','Superficie construida en ladera (pendiente > 30° a menos de 100 m, o > 15° sobre material flojo)','%',1,1,'MDT25 y Mapa Geotécnico de Canarias; cribado de deslizamiento y desprendimiento (v31)'],['pel_pct_pend30','… con pendiente > 30° a menos de 100 m','%',1,1,'MDT25 (v31)'],['pel_pct_t3','Superficie construida sobre terreno geotécnico desfavorable (T3)','%',1,1,'Mapa Geotécnico de Canarias (v31)'],['pel_pct_vol2','Superficie construida a menos de 2 km de un cono volcánico','%',1,1,'440 centros eruptivos de OpenStreetMap; solo cercanía, sin edad ni tipo de erupción (v31)'],['pel_pct_vol5','… a menos de 5 km de un cono volcánico','%',1,1,'OpenStreetMap (v31)']]],
+ ['Infraestructuras lineales (OSM)',[['lin_km_viaria','Red viaria principal dentro de la sección','km',2,0,'OpenStreetMap (v30)'],['lin_km_viaria_peligro','Red viaria principal en zona de peligro','km',2,1,'OSM, RIESGOMAP y ZARI (v30)'],['lin_km_energia','Tendido eléctrico dentro de la sección','km',2,0,'OpenStreetMap (v30)'],['lin_km_energia_peligro','Tendido eléctrico en zona de peligro','km',2,1,'OSM, RIESGOMAP y ZARI (v30)']]],
+ ['Riesgos',[['rie_pct_viv_sismico','Viviendas en peligro sísmico alto','%',1,1,'RIESGOMAP (v12)'],['rie_pct_viv_volcanico','Viviendas en peligro volcánico alto','%',1,1,'RIESGOMAP (v12)'],['rie_pct_viv_ladera','Viviendas en ladera inestable','%',1,1,'RIESGOMAP (v12)'],['rie_pct_viv_incendio','Viviendas en riesgo de incendio','%',1,1,'RIESGOMAP (v12)'],['rie_pct_viv_inundacion','Viviendas en zona inundable','%',1,1,'RIESGOMAP (v12)'],['rm_n_alto','Peligros de RIESGOMAP con riesgo alto en más del 2 % de la sección (de 6)','',0,1,'RIESGOMAP, umbral calibrado (v30)'],['zari_pct','Superficie en zona de alto riesgo de incendio (ZARI)','%',1,1,'Gobierno de Canarias'],['fwi_1980_2009','Índice meteorológico de incendio FWI, 1980–2009','',1,1,'AEMET / Copernicus'],['fwi_2070_2099_rcp85','FWI 2070–2099, RCP8.5','',1,1,'Copernicus'],['geotec_T3_pct','Suelo con geotecnia desfavorable (T3)','%',1,1,'IGME / Grafcan'],[s=>s.arpsi_fluvial_km+s.arpsi_costera_km,'Tramo de zona ARPSI dentro de la sección','km',2,1,'Consejo Insular de Aguas'],['pima_M14_NI_max','Inundación costera PIMA, 2050 extremo (índice máximo)','',2,1,'PIMA Adapta Costas']]],
+ ['Clima',[['cli_noches_tropicales_HIS','Noches tropicales al año, clima histórico','noches',0,1,'v12'],['cli_noches_tropicales_58E','Noches tropicales al año, SSP5-8.5 extremo','noches',0,1,'v12'],['cli_dias_ola_calor_HIS','Días de ola de calor al año, histórico','días',1,1,'v12'],['cli_dias_ola_calor_58E','Días de ola de calor al año, SSP5-8.5 extremo','días',1,1,'v12'],['cli_isla_calor_nocturna','Isla de calor nocturna','°C',2,1,'v12']]],
+ ['Accesibilidad',[['acc_min_refugio_verde','Minutos a pie hasta un refugio verde','min',1,1,'v12'],['acc_min_refugio_interior','Minutos a pie hasta un refugio climático interior','min',1,1,'v12']]],
+ ['Calidad del aire (EEA, estación más cercana, 2019–2023)',[['aire_no2','Dióxido de nitrógeno (NO₂), media anual','µg/m³',1,1,'EEA, estación más cercana'],['aire_pm10','Partículas PM10, media anual','µg/m³',1,1,'EEA, estación más cercana'],['aire_pm25','Partículas PM2,5, media anual','µg/m³',1,1,'EEA, estación más cercana'],['aire_o3','Ozono (O₃), media anual','µg/m³',1,1,'EEA, estación más cercana'],['aire_no2_km','Distancia a la estación de NO₂','km',1,0,'EEA']]],
+ ['Criterios de vulnerabilidad (0 a 1)',[[s=>SOC(s,par()),'Criterio socioeconómico (año elegido)','',3,1,'PENSARes'],['crit_riesgos','Criterio de riesgos','',3,1,'PENSARes v12'],['crit_edificación','Criterio de edificación','',3,1,'PENSARes v12'],['crit_demográfico','Criterio demográfico','',3,1,'PENSARes v12'],['crit_accesibilidad','Criterio de accesibilidad','',3,1,'PENSARes v12'],['crit_climático_HIS','Criterio climático, histórico','',3,1,'PENSARes v12'],[s=>CMP(s,par().anyos),'Índice compuesto de vulnerabilidad (año elegido)','',3,1,'PENSARes']]]];
+const VS=VG.flatMap(([g,l])=>l.map(v=>({g,f:typeof v[0]==='function'?v[0]:(s=>s[v[0]]),id:typeof v[0]==='function'?'f_'+v[1]:v[0],t:v[1],u:v[2],d:v[3],dir:v[4],src:v[5]})));
+const VPAL=['#f1eef6','#bdc9e1','#74a9cf','#2b8cbe','#045a8d'];
+let VK=null;
+const vval=(v,s)=>{const x=v.f(s);return x==null||isNaN(x)?null:+x};
+const vfmt=(v,x)=>x==null?'sin dato':(v.u==='€'||v.u==='hab.'?fmt(Math.round(x)):F1(x,v.d))+(v.u?(v.u==='%'?' %':' '+v.u):'');
+function vcur(){return VS.find(v=>v.id===$('mvar').value)||VS[0]}
+// clases por cuantiles en el ámbito; si hay muchos ceros, los ceros van aparte
+function vclases(){const v=vcur(),xs=S.map((s,i)=>IN[i]?vval(v,s):null),ok=xs.filter(x=>x!=null).sort((a,b)=>a-b);
+  if(!ok.length)return VK={v,xs,br:[],z:false};
+  const z=ok.filter(x=>x===0).length>=.2*ok.length,pos=z?ok.filter(x=>x!==0):ok,n=z?4:5;
+  let br=[];for(let k=1;k<n;k++)if(pos.length)br.push(pctl(pos,100*k/n));br=[...new Set(br)];
+  return VK={v,xs,br,z,mn:pos[0],mx:pos[pos.length-1]}}
+function vk(i){const x=VK.xs[i];if(x==null)return -1;if(VK.z&&x===0)return 0;let k=0;while(k<VK.br.length&&x>VK.br[k])k++;return VK.z?k+1:k}
+function vcol(i){const k=vk(i);if(k<0)return'url(#sd)';const nc=(VK.z?1:0)+VK.br.length+1,j=VK.z?(k===0?0:1+Math.round((k-1)*(VPAL.length-2)/Math.max(1,nc-2))):Math.round(k*(VPAL.length-1)/Math.max(1,nc-1));return VPAL[Math.min(VPAL.length-1,j)]}
+function vleg(){const v=VK.v,nc=(VK.z?1:0)+VK.br.length+1,cnt=Array(nc).fill(0);let sd=0;VK.xs.forEach((x,i)=>{if(!IN[i])return;const k=vk(i);if(k<0)sd++;else cnt[k]++});
+  const lim=[VK.mn,...VK.br,VK.mx],it=[];if(VK.z)it.push(['0',0]);
+  for(let k=0;k<VK.br.length+1;k++){const a=lim[k],b=lim[k+1];it.push([`${k?'más de ':''}${vfmt(v,a)}${b!==a?' a '+vfmt(v,b):''}`,(VK.z?1:0)+k])}
+  return it.map(([t,k])=>{const i=VK.xs.findIndex((x,j)=>IN[j]&&vk(j)===k);return`<span><i style="background:${i>=0?vcol(i):'#fff'}"></i>${t} · ${cnt[k]}</span>`}).join('')+(sd?`<span><i style="background:#e4e7eb;border:1px dashed #8a94a3"></i>sin dato · ${sd}</span>`:'')
+    +`<span class="note" style="margin:0">Cinco grupos de tamaño parecido (cuantiles de las secciones de ${esc(ambNom())})${VK.z?' (los ceros, aparte)':''}; más oscuro, valor más alto${v.dir===-1?' (aquí, lo menos vulnerable)':v.dir===1?' (más desfavorable)':''}.</span>`}
+function vnota(){const v=vcur();$('mvarn').textContent=`${v.g} · fuente: ${v.src}.`}
+function paint(){if(MAPM==='var')vclases();const ps=$('map').children;for(const p of ps){const i=p.dataset.i,r=res[i];if(!r)continue;p.style.fill=MAPM==='var'?vcol(i):MAPM==='cambio'?CH.find(x=>x.k===cambio(i)).c:MAPM==='rob'?RB.find(x=>x.k===rob(i)).c:Q[+r.q-1].c}}
+function leg2d(){$('mvarb').hidden=MAPM!=='var';if(MAPM==='var'){if(!VK)vclases();vnota();$('leg').innerHTML=vleg();return}$('leg').innerHTML=MAPM==='cambio'?CH.map(x=>`<span><i style="background:${x.c}"></i>${x.t} · ${res.filter((r,i)=>IN[i]&&cambio(i)===x.k).length}</span>`).join('')+`<span class="note" style="margin:0">Referencia A: ${esc(refNom())}</span>`
+  :MAPM==='rob'?RB.map(x=>`<span><i style="background:${x.c}"></i>${x.t} · ${res.filter((r,i)=>IN[i]&&rob(i)===x.k).length}</span>`).join('')+`<span class="note" style="margin:0">${MC?`Porcentaje de ${MC.N} repeticiones moviendo ${mcQue()} en que la sección queda en muy alta`:'Sin incertidumbre: elige cuánto se mueven los umbrales o los datos'}</span>`
+  :Q.map(x=>`<span><i style="background:${x.c}"></i>${x.t} · ${res.filter(r=>IN[r.i]&&r.q===x.k).length}</span>`).join('')}
+function bars(el,rows,max,cls){el.innerHTML=rows.map(r=>`<div class="b ${r.cur?'cur':''}"><span>${esc(r.l)}</span><div class="t"><div style="width:${max?100*r.v/max:0}%;background:${r.c}"></div></div><span class="v">${esc(r.f??fmt(r.v))}</span></div>`).join('')}
+function upd(){
+  const o=par();for(const k of RNG)$('o_'+k).textContent=k==='pct'?'p'+o[k]:k==='pb'?o[k].toFixed(1)+' %':k==='calsol'?String(o[k]).replace('.',',')+' h':k==='aed'?String(o[k]).replace('.',',')+' km':k==='zari'||k==='geo'||k==='rmu'||k==='calpct'?o[k]+' %':String(o[k]).replace('.',',');
+  const hoy=o.hor==='hoy',FL=FOCO[o.foco]?.[1];
+  for(const b of document.querySelectorAll('[data-hor]'))b.setAttribute('aria-pressed',b.dataset.hor===o.hor);
+  $('fspgi').hidden=hoy;$('futsel').hidden=hoy;$('hoysel').hidden=!hoy;$('avibox').hidden=!hoy;
+  $('hornota').textContent=hoy?`Población del censo ${ANYO_BASE} y pobreza del año base, sin proyecciones. Los avisos de AEMET en vigor cuentan como peligro.`:'Población y pobreza de cada isla en 2049 según el modelo PGI, con el clima y el nivel del mar que elijas. Los avisos de hoy no cuentan.';
+  $('foconota').textContent=FOCOD[o.foco]+(FL&&o.nmin>FL.length?` Con este tema basta${FL.length>1?'n':''} ${FL.length} peligro${FL.length>1?'s':''} para «con peligro».`:'');
+  const cus=o.vmed!=='comp';$('vindb').hidden=o.vmed!=='ind';$('vmixb').hidden=o.vmed!=='mix';$('eps').disabled=cus;$('pb').disabled=cus;
+  $('vmednota').textContent=cus?`${o.vmed==='mix'?`${vids(o).length} indicador${vids(o).length===1?'':'es'} marcados. `:''}Es vulnerable la sección cuya puntuación alcanza el percentil elegido.${o.hor!=='hoy'?' En 2049 los indicadores se mantienen en su último valor (el PGI no los proyecta por sección); cambian la población y los peligros.':''} Para el año de los datos, elige indicadores de 2024 o de 2023.`
+    :'Media geométrica de los criterios socioeconómico, de riesgos, de edificación, demográfico, de accesibilidad y climático (PENSARes v12).';
+  $('aec').disabled=!o.aes;$('aed').disabled=!o.aes;
+  {const{c,u}=aeq(o),n=S.filter((s,i)=>IN[i]&&s['aire_'+c]!=null&&s['aire_'+c+'_km']<=o.aed&&s['aire_'+c]>u).length,lej=S.filter((s,i)=>IN[i]&&s['aire_'+c+'_km']>o.aed).length;
+   $('aenota').textContent=`${o.aes?'Cuenta':'Contaría'} como peligro en ${n} secciones de ${ambNom()}: su estación más cercana supera ${u} µg/m³ de ${AEN[c]} (media 2019–2023) y está a ${String(o.aed).replace('.',',')} km o menos. ${lej} secciones tienen la estación más lejos y no cuentan. Es la estación más cercana, no un mapa interpolado.`}
+  $('modo').disabled=o.pol==='base';$('rmu').disabled=!o.rm;for(const k of ['calsol','calsvf','calpct'])$(k).disabled=!o.cal;$('calsvfu').disabled=!o.cal||!o.calsvf;
+  $('pgiv').textContent=hoy?'':pgiTxt(o);
+  res=sim(o);resA=sim(refO());paint();pts();
+  const rv=res.filter(r=>IN[r.i]),rvA=resA.filter(r=>IN[r.i]);
+  const tot=rv.reduce((a,r)=>a+r.pob,0),cnt=k=>rv.filter(r=>r.q===k),pq=k=>cnt(k).reduce((a,r)=>a+r.pob,0);
+  const n1=cnt('1').length,p1=pq('1'),yr=hoy?`hoy (censo ${ANYO_BASE})`:o.pol==='base'?'2049 sin cambio de población':PGA(o),tema=FL?` por ${FOCO[o.foco][0].toLowerCase()}`:'';
+  $('titulo').innerHTML=`${hoy?'Hoy':'En 2049'}, en ${esc(ambNom())}, <b>${n1} secciones</b> y ${fmt(p1)} habitantes de 16+ están en prioridad muy alta${esc(tema)}`;
+  const sA=f=>rvA.filter(f).reduce((a,r)=>a+r.pob,0),dl=(b,a)=>{const d=Math.round(b-a);return d?`<span class="dk ${d>0?'up':'dn'}">${d>0?'+':'−'}${fmt(Math.abs(d))} frente a A</span>`:'<span class="dk">igual que A</span>'};
+  $('kpis').innerHTML=[['k1',p1,sA(r=>r.q==='1'),`hab. 16+ en prioridad muy alta (${(100*p1/tot).toFixed(1).replace('.',',')} %)`],['',rv.filter(r=>r.V).reduce((a,r)=>a+r.pob,0),sA(r=>r.V),'hab. 16+ en vulnerabilidad alta'],['',rv.filter(r=>r.Pz).reduce((a,r)=>a+r.pob,0),sA(r=>r.Pz),`hab. 16+ con peligro${tema}`],['',tot,sA(()=>true),`hab. 16+ en ${esc(ambNom())}, ${yr}`]].map(([c,v,a,t],j)=>`<div class="kpi ${c}"><b>${fmt(v)}</b><span>${t}</span>${dl(v,a)}${j?'':'<span class="rg" id="rango"></span>'}</div>`).join('');
+  for(const b of document.querySelectorAll('#mapm button'))b.setAttribute('aria-pressed',b.dataset.m===MAPM);
+  leg2d();
+  $('cmp').closest('section').hidden=hoy;
+  const pols=[{v:'base',l:'Sin cambio de población ni pobreza'},...[...new Set(P.map(r=>r.politica))].map(v=>({v,l:v}))];
+  const cr=pols.map(x=>{const rr=sim(o,x.v);return{l:x.l,v:rr.filter(r=>r.q==='1'&&IN[r.i]).reduce((a,r)=>a+r.pob,0),c:x.v===o.pol?'var(--q1)':'var(--q2)',cur:x.v===o.pol}});
+  bars($('cmp'),cr,Math.max(...cr.map(r=>r.v)));
+  const mr=Object.entries(MUN).map(([c,n])=>{const rr=rv.filter(r=>r.s.CUSEC.startsWith(c)),t=rr.reduce((a,r)=>a+r.pob,0),v=Q.map(x=>rr.filter(r=>r.q===x.k).reduce((a,r)=>a+r.pob,0));return{c,n,t,v,ns:rr.length}}).filter(m=>m.ns).sort((a,b)=>b.v[0]/b.t-a.v[0]/a.t||b.t-a.t);
+  $('mun').classList.toggle('lst',mr.length>8);
+  $('munnota').textContent=mr.length>1?'Ordenados por la parte de su población en prioridad muy alta. Toca un municipio para verlo solo.':`${mr[0]?.ns||0} secciones.`;
+  $('mun').innerHTML=mr.map(m=>`<div class="row">${mr.length>1?`<button type="button" class="lnk" data-amb="${m.c}">${esc(m.n)}</button>`:`<b>${esc(m.n)}</b>`}<span class="note">${fmt(m.t)} hab. 16+ · ${(100*m.v[0]/(m.t||1)).toFixed(0)} % muy alta</span></div><div class="stk" aria-label="${esc(m.n)}">${Q.map((x,j)=>`<div style="flex:${m.v[j]};background:${x.c}" title="${x.t}: ${fmt(m.v[j])}"></div>`).join('')}</div>`).join('');
+  const hz=Object.keys(HZ).filter(k=>(k!=='rm'||o.rm)&&(k!=='aire'||o.aes)&&(k!=='calor'||o.cal)&&(k!=='aviso'||hoy&&o.avi)&&(k!=='costa'||!hoy)&&(!FL||k==='aviso'||FL.includes(k))).map(k=>({l:HZ[k],v:rv.filter(r=>r.h.includes(k)).reduce((a,r)=>a+r.pob,0),c:'var(--q1)'}));
+  bars($('haz'),hz,Math.max(1,...hz.map(r=>r.v)));
+  const cs=new Set(o.cats),ninf=res.map(()=>0);for(const p of I)if(cs.has(p[2]))ninf[p[5]]++;res.forEach((r,i)=>r.ni=ninf[i]);
+  const ib=Object.keys(CAT).filter(k=>cs.has(k)).map(k=>{const a=I.filter(p=>p[2]===k&&IN[p[5]]),v=a.filter(p=>res[p[5]].q==='1').length,h=a.filter(p=>res[p[5]].Pz).length;return{l:CAT[k][0],v,f:`${v} / ${a.length} (${h})`,c:CAT[k][1]==='#111111'?'var(--ink)':CAT[k][1]}});
+  if(LIN){for(const[c,nm]of[[0,'Red viaria principal (km)'],[1,'Tendido eléctrico (km)']]){let t=0,v=0,h=0;for(const l of LIN.l){if(l[0]!==c||!IN[l[1]])continue;t+=l[2];if(res[l[1]].q==='1')v+=l[2];if(res[l[1]].Pz)h+=l[2]}if(t)ib.push({l:nm,v,f:`${F1(v)} / ${F1(t)} km (${F1(h)})`,c:LCOL[c]})}}
+  $('secinf').hidden=!I.some(p=>IN[p[5]])&&!LIN;bars($('infb'),ib.length?ib:[{l:'Ninguna categoría elegida',v:0,f:'',c:''}],Math.max(1,...ib.map(r=>r.v)));
+  const top=rv.filter(r=>r.q==='1').sort((a,b)=>b.comp-a.comp);$('thv').textContent=o.vmed==='comp'?'Vulnerab.':'Puntuación';
+  $('tab').tBodies[0].innerHTML=top.length?top.map(r=>`<tr><td><button type="button" class="lnk" data-fi="${r.i}">${esc(zona(r.i))}</button><span class="secnom">${esc(r.s.CUSEC)}${NOM[r.s.CUSEC]?.ref?' · '+esc(NOM[r.s.CUSEC].ref):''}</span></td><td>${MUN[r.s.CUSEC.slice(0,5)]}</td><td class="n">${fmt(r.pob)}</td><td class="n">${VTX(r.comp,o)}</td><td>${r.h.map(k=>HZ[k]).join(', ')}</td><td class="n">${r.ni}</td><td class="n rb" data-i="${r.i}">…</td></tr>`).join(''):'<tr><td colspan="7">Ninguna sección cumple las dos condiciones con estos umbrales.</td></tr>';
+  tarjetas(o);compara(o);explora();if(FI<0&&top.length){FI=top[0].i;$('c3sec').value=FI}ficha();loc3();clearTimeout(tInc);tInc=setTimeout(incert,120);
+  try{localStorage.setItem('gemeloSCLL',JSON.stringify(o))}catch(e){}
+  if(typeof pinta3==='function')pinta3();
+}
+// ---------- escenarios guiados y comparación ----------
+function escO(e){const o=par();return{...DEFO,...e.p,vref:o.vref,vmed:o.vmed,vind:o.vind,vmix:o.vmix}}
+function iguales(a,b){return SIMK.every(k=>String(a[k])===String(b[k]))}
+function resumen(o){const q=eff(o),c={HIS:'clima histórico','12M':'SSP1-2.6 (M)','12E':'SSP1-2.6 (E)','58M':'SSP5-8.5 (M)','58E':'SSP5-8.5 (E)'}[q.clima],
+  pm={M09:'mar 2050 medio',M14:'mar 2050 extremo',M19:'mar 2100 medio',M24:'mar 2100 extremo'}[q.costa],fw=$('fwi').querySelector(`option[value="${q.fwi}"]`)?.textContent;
+  return(o.vmed&&o.vmed!=='comp'?['vulnerabilidad: '+vmedNom(o)]:[]).concat(o.hor==='hoy'?[`Hoy (censo ${ANYO_BASE})`,c,o.avi?'avisos AEMET en vigor':'sin avisos']:[PGA(q),q.pol==='base'?'sin cambio de población':`${q.pol}, ${q.modo==='acopladas'?'archipiélago acoplado':'isla aislada'}`,c,pm,'FWI '+fw]).concat(FOCO[o.foco]?.[1]?['solo '+FOCO[o.foco][0].toLowerCase()]:[]).join(' · ')}
+function tarjetas(o){const el=$('cards');if(!el.children.length)el.innerHTML=ESC.map(e=>`<button type="button" class="card ${e.c}" data-e="${e.id}" aria-pressed="false"><b>${esc(e.t)}</b><span class="cd">${esc(e.d)}</span>${e.au?`<span class="au">Escenario del equipo · ${esc(e.au)}</span>`:''}<span class="cn"></span></button>`).join('');
+  for(const b of el.children){const e=ESC.find(x=>x.id===b.dataset.e),eo=escO(e),r=sim(eo).filter(x=>x.q==='1'&&IN[x.i]);
+    b.setAttribute('aria-pressed',iguales(o,eo));b.querySelector('.cn').innerHTML=`<strong>${fmt(r.reduce((a,x)=>a+x.pob,0))}</strong> hab. · ${r.length} secciones`}
+  const act=ESC.find(e=>iguales(o,escO(e)));$('escv').innerHTML=`<b>Lo que ves:</b> ${act?esc(act.t)+' — ':'escenario propio — '}${esc(resumen(o))}`}
+function aplica(e){for(const[k,v]of Object.entries(DEF)){const el=$(k);if(!el||['vref','vmed','vind'].includes(k))continue;if(el.type==='checkbox')el.checked=v;else el.value=v}
+  for(const[k,v]of Object.entries(e.p)){const el=$(k);if(el.type==='checkbox')el.checked=v;else el.value=v}upd()}
+let MIA=null;
+function refO(){const v=$('refA').value;if(v==='mia'&&MIA)return MIA;const e=ESC.find(x=>x.id===v)||ESC[0];return escO(e)}
+function refNom(){const v=$('refA').value;return v==='mia'&&MIA?'tu referencia fijada':(ESC.find(x=>x.id===v)||ESC[0]).t}
+function refOpts(){const v=$('refA').value||'hoy';$('refA').innerHTML=ESC.map(e=>`<option value="${e.id}">${esc(e.t)}</option>`).join('')+(MIA?'<option value="mia">Tu referencia fijada</option>':'');$('refA').value=[...$('refA').options].some(x=>x.value===v)?v:'hoy'}
+const LV=q=>`<span class="lv" style="background:${Q[+q-1].c}${+q===1?';color:#fff':''}">${Q[+q-1].t.split(':')[0]}</span>`;
+function porque(a,b){const out=[];
+  if(a.V!==b.V)out.push(b.V?'pasa a vulnerabilidad alta':'deja la vulnerabilidad alta');
+  else if(a.comp!=null&&b.comp!=null&&Math.abs(b.comp-a.comp)>.002&&b.V)out.push(`vulnerab. ${VTX(a.comp,par())} → ${VTX(b.comp,par())}`);
+  const mas=b.h.filter(k=>!a.h.includes(k)),men=a.h.filter(k=>!b.h.includes(k));
+  if(mas.length)out.push('gana '+mas.map(k=>HZ[k]).join(', '));if(men.length)out.push('pierde '+men.map(k=>HZ[k]).join(', '));
+  return out.join('; ')||'mismo peligro y vulnerabilidad'}
+function compara(o){const A=refO(),same=iguales(o,A);
+  $('ab').innerHTML=`<span>A</span><b>${esc(refNom())}</b><span></span><span class="note" style="margin:0">${esc(resumen(A))}</span><span>B</span><b>Lo que ves</b><span></span><span class="note" style="margin:0">${esc(resumen(o))}</span>`+(A.foco!==o.foco?`<span></span><span class="note" style="margin:0;color:var(--ink)">Ojo: A y B miran peligros distintos (${esc(FOCO[A.foco][0].toLowerCase())} frente a ${esc(FOCO[o.foco][0].toLowerCase())}); parte del cambio viene solo de eso.</span>`:'');
+  const n={};for(const x of CH)n[x.k]={s:0,p:0};res.forEach((r,i)=>{if(!IN[i])return;const k=cambio(i);n[k].s++;n[k].p+=r.pob});
+  $('chg').innerHTML=same?'<div><b>=</b>A y B son el mismo escenario: elige otra referencia o cambia los controles.</div>':CH.map(x=>`<div style="border-color:${x.c}"><b>${fmt(n[x.k].s)}</b>${x.t} · ${fmt(n[x.k].p)} hab.</div>`).join('');
+  const M=[0,1,2,3].map(()=>[0,1,2,3].map(()=>({s:0,p:0})));res.forEach((r,i)=>{if(!IN[i])return;const c=M[+resA[i].q-1][+r.q-1];c.s++;c.p+=r.pob});
+  $('mat').innerHTML=`<thead><tr><th>A ↓ · B →</th>${Q.map(x=>`<th>${LV(x.k)}</th>`).join('')}<th>Total A</th></tr></thead><tbody>`+M.map((row,a)=>`<tr><th>${LV(a+1)}</th>${row.map((c,b)=>`<td class="${a===b?'d':b<a?'up':'dn'}">${c.s?`${c.s}<small>${fmt(c.p)} hab.</small>`:'·'}</td>`).join('')}<td>${row.reduce((t,c)=>t+c.s,0)}</td></tr>`).join('')+'</tbody>';
+  const ch=res.map((r,i)=>({r,a:resA[i],k:cambio(i)})).filter(x=>x.k!=='eq'&&IN[x.r.i]).sort((x,y)=>+x.r.q-+y.r.q||+x.a.q-+y.a.q||y.r.pob-x.r.pob);
+  $('ctab').tBodies[0].innerHTML=ch.length?ch.map(x=>`<tr><td><button type="button" class="lnk" data-fi="${x.r.i}">${esc(zona(x.r.i))}</button><span class="secnom">${esc(x.r.s.CUSEC)}${NOM[x.r.s.CUSEC]?.ref?' · '+esc(NOM[x.r.s.CUSEC].ref):''}</span></td><td>${MUN[x.r.s.CUSEC.slice(0,5)]}</td><td style="white-space:nowrap">${LV(x.a.q)} → ${LV(x.r.q)}</td><td class="n">${fmt(x.r.pob)}</td><td>${esc(porque(x.a,x.r))}</td></tr>`).join(''):'<tr><td colspan="5">Ninguna sección cambia de nivel.</td></tr>';
+  try{localStorage.setItem('gemeloSCLL_ref',JSON.stringify({v:$('refA').value,mia:MIA}))}catch(e){}}
+// ---------- incertidumbre y ficha ----------
+const UNC=['pct','zari','fwiu','pima','arpsi','geo','calsol','calsvfu','calpct','rmu','alfa','eps'];
+const CRIT=['Socioeconómico','Riesgos','Edificación','Demográfico','Accesibilidad','Climático'];
+const F1=(v,d=1)=>v==null||isNaN(v)?'s. d.':(+v).toFixed(d).replace('.',','),PC=x=>Math.round(100*x)+' %';
+const lab=k=>document.querySelector(`label[for="${k}"]`)?.textContent||k;
+let MC=null,tInc=0,FI=-1,NOM={};
+const sinAc=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function ambNom(){return AMB==='CAN'?'Canarias':IC[AMB]?IC[AMB]:AMB==='SC_LL'?'Santa Cruz y La Laguna':MUN[AMB]||AMB}
+const cobN=k=>{const c=D?.cobertura?.[k]||['38038','38023'],I=D?.islas;if(!I)return c.map(x=>MUN[x]).join(' y ');const p=[];let todas=1;for(const[i,ms]of Object.entries(I)){const h=ms.filter(x=>c.includes(x));if(h.length<ms.length)todas=0;if(h.length)p.push(h.length===ms.length?i:h.map(x=>MUN[x]).join(', '))}return todas?'toda Canarias':p.join(' y ')};
+// ámbito: qué secciones se ven y cuentan (el cálculo es siempre de toda la isla; el ámbito filtra)
+function setAmb(){AMB=$('amb').value||'CAN';const cs=AMB==='CAN'?null:IC[AMB]?(D?.islas?.[IC[AMB]]||null):AMB==='SC_LL'?['38038','38023']:[AMB];
+  IN=S.map(s=>!cs||cs.includes(s.CUSEC.slice(0,5)));const ss=S.filter((s,i)=>IN[i]);BASEA=ss.map(s=>CMP(s,BY||'2024'));
+  const xs=ss.flatMap(s=>s.anillos.flat().map(p=>p[0])),ys=ss.flatMap(s=>s.anillos.flat().map(p=>p[1]));
+  geo={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};LOCD=null;
+  const nm=[...new Set(ss.map(s=>s.CUSEC.slice(0,5)))],falta=k=>{const c=D?.cobertura?.[k]||['38038','38023'];return nm.filter(x=>!c.includes(x)).length},fc=falta('calor'),fi=falta('infra');
+  $('lead').innerHTML=`${fmt(ss.length)} secciones censales de ${esc(ambNom())}${nm.length>1?` (${nm.length} municipios)`:''}, cruzando peligros y vulnerabilidad: el índice PENSARes v12 (criterio socioeconómico recalculado con la renta y el censo de 2024) o los indicadores que elijas, uno a uno o combinados. <b>Hoy</b> usa el censo y los avisos de AEMET en vigor; <b>2049</b> usa el modelo PGI y las proyecciones climáticas. Elige un escenario guiado o ajusta los controles, y compáralo con otro.`;
+  $('ambnota').textContent=(fc===nm.length&&fi===nm.length?`En ${ambNom()} aún no hay calor en la vivienda ni infraestructuras; cuentan los demás peligros. `:[['calor','calor en la vivienda',fc],['infra','infraestructuras',fi]].filter(x=>x[2]).map(([k,t,f])=>f===nm.length?`En ${ambNom()} aún no hay ${t}. `:`${t[0].toUpperCase()+t.slice(1)}: por ahora solo en ${cobN(k)}. `).join(''))
+    +'Umbral de cada isla: cada sección se compara con las de su isla. De toda Canarias: un mismo corte para el archipiélago. Del ámbito: lo más vulnerable dentro de él.';
+  if(FI>=0&&!IN[FI])FI=-1;
+  try{localStorage.setItem('gemeloSCLL_amb',AMB)}catch(e){}}
+function nombre(i){const s=S[i],n=NOM[s?.CUSEC];if(!n)return MUN[s.CUSEC.slice(0,5)];return n.zona+(n.ref?` · ${n.cerca?'cerca de ':''}${n.ref}`:'')}
+function zona(i){const n=NOM[S[i]?.CUSEC];return n?n.zona:MUN[S[i].CUSEC.slice(0,5)]}
+// buscador de secciones: por núcleo, lugar con nombre o código
+function picker(id,onPick){const el=$(id);el.innerHTML=`<input type="search" id="${id}_q" placeholder="Barrio, calle, colegio, centro de salud o código…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}_l"><ul id="${id}_l" role="listbox" hidden></ul>`;
+  const inp=el.querySelector('input'),ul=el.querySelector('ul');let hits=[],on=0;
+  const show=()=>{const t=sinAc(inp.value).split(/\s+/).filter(Boolean);
+    const pts=i=>{const n=NOM[S[i].CUSEC]||{},et=sinAc(nombre(i)+' '+S[i].CUSEC),lu=(n.lug||[]).concat(CAL?.[S[i].CUSEC]||[]).map(x=>[x,sinAc(x)]);
+      if(!t.every(w=>(et+' '+sinAc(MUN[S[i].CUSEC.slice(0,5)])+' '+lu.map(x=>x[1]).join(' ')).includes(w)))return null;
+      const enEt=t.filter(w=>et.includes(w)).length,todo=lu.find(([x,s])=>t.every(w=>s.includes(w))),ph=t.join(' '),fl=t.length>1&&lu.find(([x,s])=>s.includes(ph)),fe=t.length>1&&et.includes(ph),lm=!t.every(w=>et.includes(w))&&(todo||lu.find(([x,s])=>t.some(w=>s.includes(w))));return{i,sc:enEt+(todo&&enEt<t.length?.5:0)+(fe||fl?t.length+1:0),lm:fe||(enEt===t.length&&!fl)?null:(fl||lm)?.[0]}};
+    const H=S.map((s,i)=>!IN[i]?null:t.length?pts(i):{i,sc:0}).filter(Boolean);MATCH={};for(const x of H)MATCH[x.i]=x.lm;
+    H.sort((a,b)=>b.sc-a.sc||+res[a.i].q-+res[b.i].q||res[b.i].pob-res[a.i].pob);hits=H.map(x=>x.i);
+    hits=hits.slice(0,40);on=0;
+    ul.innerHTML=hits.length?hits.map((i,k)=>`<li><button type="button" role="option" data-i="${i}" class="${k?'':'on'}">${LV(res[i].q)}<span>${esc(nombre(i))}</span><small>${MATCH[i]?'contiene: '+esc(MATCH[i])+' · ':''}${esc(S[i].CUSEC)} · ${MUN[S[i].CUSEC.slice(0,5)]} · ${fmt(res[i].pob)} hab.</small></button></li>`).join(''):'<li class="note" style="padding:8px">Nada coincide. Prueba con otro nombre o con el código.</li>';
+    ul.hidden=false;inp.setAttribute('aria-expanded','true')};
+  const pick=i=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');inp.value='';inp.blur();onPick(+i)};
+  inp.addEventListener('focus',show);inp.addEventListener('input',show);
+  inp.addEventListener('keydown',e=>{const bs=ul.querySelectorAll('button');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;on=(on+(e.key==='ArrowDown'?1:bs.length-1))%bs.length;bs.forEach((b,k)=>b.classList.toggle('on',k===on));bs[on].scrollIntoView({block:'nearest'})}
+    else if(e.key==='Enter'){e.preventDefault();if(hits.length)pick(hits[on])}else if(e.key==='Escape'){ul.hidden=true}});
+  ul.addEventListener('mousedown',e=>e.preventDefault());
+  ul.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pick(b.dataset.i)});
+  inp.addEventListener('blur',()=>setTimeout(()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false')},150));
+  return{set:i=>{inp.placeholder=i>=0?`${nombre(i)} (${S[i].CUSEC}) — busca otra…`:'Barrio, calle, colegio, centro de salud o código…'}}}
+let PK=[],MATCH={};
+// una sola sección elegida para la ficha, el 3D y el minimapa
+function elige(i,{ir=false,zoom=true}={}){i=+i;FI=i;$('fsec').value=i;$('c3sec').value=i;for(const p of PK)p.set(i);ficha();loc3();
+  if(DK){if(zoom&&modo3()==='todo')$('c3amb').value='entorno';pinta3();if(zoom&&modo3()!=='todo')enfoca3()}
+  if(ir)$('ficha').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+let LOCD=null;
+function loc3(){const svg=$('loc3svg');if(!svg||!geo||!res.length)return;
+  if(!LOCD){const W=300,H=207,k=Math.min(W/(geo.x1-geo.x0),H/(geo.y1-geo.y0)),ox=(W-(geo.x1-geo.x0)*k)/2,oy=(H-(geo.y1-geo.y0)*k)/2;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    svg.innerHTML=S.map((s,i)=>!IN[i]?'':`<path data-i="${i}" d="${s.anillos.map(r=>'M'+r.filter((p,j)=>j%3===0||j===r.length-1).map(([x,y])=>((x-geo.x0)*k+ox).toFixed(1)+','+((geo.y1-y)*k+oy).toFixed(1)).join('L')+'Z').join('')}"><title>${esc(nombre(i))} (${S[i].CUSEC})</title></path>`).join('');LOCD=1}
+  for(const p of svg.children){const i=+p.dataset.i,r=res[i];p.style.fill=r?Q[+r.q-1].c:'#999';p.classList.toggle('sel',i===FI)}
+  const sp=svg.querySelector('path.sel');if(sp)svg.appendChild(sp)}
+const mcQue=()=>!MC?'':MC.amp&&MC.dat?`los umbrales (± ${Math.round(100*MC.amp)} %) y los datos`:MC.amp?`los umbrales (± ${Math.round(100*MC.amp)} %)`:'los datos';
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function extremos(o,k,amp){const el=$(k),sp=el.max-el.min;return[Math.max(+el.min,o[k]-amp*sp),Math.min(+el.max,o[k]+amp*sp)]}
+function incert(){const o=par(),amp=+$('unc').value,dat=o.uncd;
+  if(!amp&&!dat){MC=null}else{const rnd=mulberry(20261208),N=200,cnt=S.map(()=>[0,0,0,0]),tot=[];
+    for(let n=0;n<N;n++){const q={...o};if(amp)for(const k of UNC){const[a,b]=extremos(o,k,amp);q[k]=a+rnd()*(b-a)}
+      let p=0;sim(q,null,dat?ruido(rnd):null).forEach((x,i)=>{cnt[i][+x.q-1]++;if(x.q==='1'&&IN[i])p+=x.pob});tot.push(p)}
+    tot.sort((a,b)=>a-b);MC={cnt,N,amp,dat,p10:tot[Math.floor(.1*N)],p50:tot[N>>1],p90:tot[Math.floor(.9*N)]}}
+  const rg=$('rango');if(rg)rg.textContent=MC?`entre ${fmt(MC.p10)} y ${fmt(MC.p90)} si se mueven ${mcQue()} (8 de cada 10 combinaciones)`:'';
+  for(const td of document.querySelectorAll('#tab td.rb')){const i=+td.dataset.i;td.textContent=MC?PC(MC.cnt[i][0]/MC.N):'—'}
+  if(MAPM==='rob'){paint();leg2d()}ficha();if(typeof pinta3==='function'&&$('c3col').value==='rob')pinta3()}
+// cada peligro de la sección: valor, umbral y si cuenta
+function detalle(s,q){const R=[],add=(k,val,thr,ok,nota)=>R.push({k,val,thr,ok,nota});
+  add('zari',F1(s.zari_pct)+' % de la sección',`> ${q.zari} %`,s.zari_pct>q.zari&&s.zari_pct>0);
+  const fw=s['fwi_'+q.fwi],cb=!q.comb||s.zari_pct>0||s.rm_RT_IF_pct_alto>0;
+  add('fwi','FWI '+F1(fw),`> ${F1(q.fwiu)}`+(q.comb?' y con combustible':''),(fw??0)>q.fwiu&&cb,q.comb&&!cb&&(fw??0)>q.fwiu?'supera el FWI pero no tiene combustible (ni ZARI ni riesgo de incendio)':'');
+  if(q.costa){const v=s['pima_'+q.costa+'_NI_max'];add('costa',v==null?'fuera de la zona estudiada':'índice '+F1(v,2),`> ${F1(q.pima,2)}`,v!=null&&v>q.pima)}
+  const ak=s.arpsi_fluvial_km+s.arpsi_costera_km;add('arpsi',F1(ak,2)+' km de tramo',`> ${F1(q.arpsi,2)} km`,ak>q.arpsi&&ak>0);
+  add('geo',F1(s.geotec_T3_pct,0)+' % del suelo en T3',`> ${q.geo} %`,s.geotec_T3_pct>q.geo);
+  if(q.cal){let t=0,x=0;for(const[a,b,n]of s.calor||[]){t+=n;if((a>=0&&a/2>=q.calsol)||(q.calsvf&&b>=0&&(b+1)/20<=q.calsvfu+1e-9))x+=n}
+    add('calor',t?F1(100*x/t,0)+' % de las viviendas':s.calor?'sin viviendas con dato':'sin dato: por ahora solo en '+cobN('calor'),`≥ ${q.calpct} % (sol de tarde ≥ ${F1(q.calsol)} h${q.calsvf?' o calle cerrada':''})`,t>0&&100*x/t>=q.calpct)}
+  if(q.avi){const t=[...(AVIP.get(s.CUSEC)||[])].filter(t=>t!=='aire'||q.avpo!==false),si=AVI.has(s.CUSEC)||q.avpo!==false&&AVIA.has(s.CUSEC);add('aviso',si?'sí: '+t.map(HZT).join(', '):AVIA.has(s.CUSEC)?'solo polvo en suspensión (no se cuenta)':'no','aviso en vigor',si)}
+  if(q.aes){const{c,u}=aeq(q),v=s['aire_'+c],d=s['aire_'+c+'_km'],e=s['aire_'+c+'_est'];add('aire',v==null?'sin dato':`${AEN[c]} ${F1(v)} µg/m³ (estación ${e}, a ${F1(d)} km)`,`> ${u} µg/m³, estación a ≤ ${F1(q.aed)} km`,v!=null&&d<=q.aed&&v>u,v!=null&&d>q.aed&&v>u?'supera la referencia, pero la estación está demasiado lejos para representar la sección':'')}
+  if(q.rm){const m=Math.max(...['VOL','SIS','LAD','IF','INUF','INUC'].map(k=>s['rm_RT_'+k+'_pct_alto']??0));add('rm',F1(m,0)+' % en riesgo alto',`> ${q.rmu} %`,m>q.rmu)}
+  const FL=FOCO[q.foco]?.[1];return R.map(r=>({...r,fuera:!!FL&&!(r.k==='aviso'?[...(AVIP.get(s.CUSEC)||[])].some(t=>FL.includes(t)&&(t!=='aire'||q.avpo!==false)):FL.includes(r.k))}))}
+function ficha(){if(FI<0||!res[FI])return;const o=par(),q=eff(o),r=res[FI],s=r.s,um=umbral(q)[FI],FL=FOCO[q.foco]?.[1],nmin=FL?Math.min(q.nmin,FL.length):q.nmin;
+  $('fsec').value=FI;for(const p of PK)p.set(FI);
+  const SCQ=vscore(q),dnd=`percentil ${q.pct} del año base en ${esc(UMN(q,FI))}`;
+  const vt=SCQ?(r.comp==null?`<b>no tiene dato</b> de ${esc(vmedNom(q))}, así que no puede clasificarse como vulnerable`
+      :`${r.V?'es <b>vulnerable</b>':'<b>no llega a vulnerable</b>'} según ${esc(vmedNom(q))}: su puntuación ${VTX(r.comp,q)} (sobre 100: parte de las secciones de ${esc(RKN(q,FI))} en mejor situación${q.vmed==='mix'?', media de los indicadores':''}) ${r.V?'alcanza':'queda por debajo de'} el umbral ${VTX(um,q)} (${dnd})`)
+    :r.V?`es <b>vulnerable</b>: su índice ${F1(r.comp,3)} supera en un ${PC(r.comp/um-1)} el umbral ${F1(um,3)} (percentil ${q.pct} del año base en ${esc(UMN(q,FI))})`
+    :`<b>no llega a vulnerable</b>: su índice ${F1(r.comp,3)} queda un ${PC(1-r.comp/um)} por debajo del umbral ${F1(um,3)} (percentil ${q.pct} del año base en ${esc(UMN(q,FI))})`;
+  const pt=r.Pz?`tiene <b>${r.h.length} peligro${r.h.length>1?'s':''}</b> (${esc(r.h.map(k=>HZ[k]).join(', '))}; hace falta ${nmin})`
+    :r.h.length?`tiene ${r.h.length} peligro (${esc(r.h.map(k=>HZ[k]).join(', '))}), <b>menos de los ${nmin} exigidos</b>`:`<b>no tiene ningún peligro</b> con estos umbrales${FL?' y este tema':''}`;
+  const med=CRIT.map((c,j)=>pctl(res.filter(x=>IN[x.i]).map(x=>x.cs[j]),50));
+  const cr=r.cs.map((v,j)=>`<div class="cr ${v>med[j]?'hi':''}"><span>${CRIT[j]}</span><div class="t"><div style="width:${Math.min(100,100*v)}%"></div><i style="left:${100*med[j]}%" title="Mediana del ámbito"></i></div><span class="v">${F1(v,2)}</span></div>`).join('');
+  const arr=CRIT.filter((c,j)=>r.cs[j]>med[j]).map(c=>c.toLowerCase());
+  const dt=detalle(s,q);
+  const hz=`<table class="hz"><thead><tr><th>Peligro</th><th>En la sección</th><th>Umbral</th><th></th></tr></thead><tbody>${dt.map(d=>`<tr class="${d.fuera?'fuera':''}"><td>${esc(HZ[d.k])}</td><td>${esc(d.val)}${d.nota?`<br><span class="note">${esc(d.nota)}</span>`:''}</td><td>${esc(d.thr)}</td><td class="${d.ok&&!d.fuera?'ok':''}">${d.fuera?'no cuenta en este tema':d.ok?'cuenta':'no'}</td></tr>`).join('')}</tbody></table>`;
+  let inc='<p class="note">Elige cuánto se mueven los umbrales o activa la incertidumbre de los datos (panel de controles) para ver si este resultado es firme.</p>';
+  if(MC){const c=MC.cnt[FI],amp=MC.amp,cam=[];
+    if(amp)for(const k of UNC){const[a,b]=extremos(o,k,amp);for(const v of[a,b]){if(Math.abs(v-o[k])<1e-9)continue;const x=sim({...o,[k]:v})[FI];if(x.q!==r.q)cam.push(`${esc(lab(k))}: con ${F1(v,k==='pima'||k==='arpsi'?2:k==='calsvfu'||k==='alfa'||k==='eps'?2:1)} pasa a ${LV(x.q)}`)}}
+    inc=`<div class="fq">${c.map((n,j)=>n?`<div style="flex:${n};background:${Q[j].c};color:${j?'#1B1B24':'#fff'}" title="${Q[j].t}: ${PC(n/MC.N)}">${n/MC.N>=.12?PC(n/MC.N):''}</div>`:'').join('')}</div>
+      <p class="note" style="margin:0">En ${MC.N} repeticiones moviendo ${mcQue()}: ${c.map((n,j)=>n?`${Q[j].t.split(':')[0].toLowerCase()} ${PC(n/MC.N)}`:'').filter(Boolean).join(' · ')}.</p>
+      ${amp?`<h3 style="margin-top:10px">Umbrales que la cambian de nivel por sí solos</h3>`:''}${!amp?'':cam.length?'<ul>'+cam.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p class="note">Ninguno: moviendo un solo umbral hasta el borde del rango, la sección no cambia de nivel.</p>'}`}
+  const ra=resA[FI];
+  $('fichab').innerHTML=`<p class="por"><b>${esc(nombre(FI))}</b><br><span class="note" style="font-size:14px">Sección ${esc(s.CUSEC)} · ${MUN[s.CUSEC.slice(0,5)]} · ${fmt(r.pob)} hab. de 16+</span> ${LV(r.q)}<br>Está en <b>${Q[+r.q-1].t.split(':')[0].toLowerCase()}</b> porque ${vt}, y ${pt}.${ra?` En la referencia A (${esc(refNom())}) está en ${LV(ra.q)}${ra.q!==r.q?': '+esc(porque(ra,r)):''}.`:''}</p>
+    <div class="f2"><div>${SCQ?`<h3>Vulnerabilidad: ${esc(vmedNom(q))}</h3>${indBarras(FI,q)}`:`<h3>Vulnerabilidad: los seis criterios (0 a 1)</h3>${cr}<p class="note">El índice es la media geométrica de los seis: un criterio bajo lo hunde más de lo que uno alto lo sube. La raya es la mediana del ámbito.${arr.length?` Por encima de la mediana: ${arr.join(', ')}.`:''}</p>`}</div>
+    <div><h3>Peligros</h3><div class="scroll">${hz}</div></div></div>
+    <h3 style="margin-top:16px">¿Es firme este nivel?</h3>${inc}
+    <details class="ind" style="margin-top:16px"><summary><b>Todos los indicadores de la sección</b></summary>${indTabla(FI)}</details>`}
+function indBarras(i,q){const vs=vids(q).map(vById).filter(Boolean);
+  return vs.map(v=>{const r=rango(v,q),x=vval(v,S[i]),p=r[i],md=pctl(r.filter((y,j)=>y!=null&&IN[j]),50);return`<div class="cr ${p!=null&&p>md?'hi':''}"><span title="${esc(v.t)}">${esc(v.t)}</span><div class="t"><div style="width:${p==null?0:100*p}%"></div><i style="left:${100*md}%" title="Mediana del ámbito"></i></div><span class="v">${p==null?'s. d.':Math.round(100*p)}</span></div><p class="note" style="margin:-2px 0 6px">${vfmt(v,x)} · ${v.dir===-1?'cuanto más bajo, más desfavorable':'cuanto más alto, más desfavorable'} · ${esc(v.src)}</p>`}).join('')
+    +`<p class="note">Barra: percentil en ${esc(RKN(q,i))} en el sentido desfavorable (100 = la sección en peor situación). La raya es la mediana del ámbito.${q.hor!=='hoy'?' En 2049 los indicadores se mantienen en su último valor: el PGI no los proyecta por sección; cambian la población y los peligros.':''}</p>`}
+function indTabla(i){const s=S[i];return'<div class="scroll"><table class="hz"><thead><tr><th>Indicador</th><th>Valor</th><th>Percentil en su isla</th></tr></thead><tbody>'+VG.map(([g])=>`<tr><th colspan="3" style="text-align:left;padding-top:10px">${esc(g)}</th></tr>`+VS.filter(v=>v.g===g).map(v=>{const x=vval(v,s);let pc='';if(x!=null){const all=S.filter((t,j)=>ISL[j]===ISL[i]).map(t=>vval(v,t)).filter(y=>y!=null);pc=Math.round(100*all.filter(y=>y<x).length/all.length)+''}return`<tr><td>${esc(v.t)}</td><td class="n">${vfmt(v,x)}</td><td class="n">${pc}</td></tr>`}).join('')).join('')+`</tbody></table></div><p class="note">Percentil: parte de las secciones de ${esc(ISL[i]||'la isla')} con un valor más bajo. Fuentes: ADRH y censo anual del INE de 2024, y PENSARes v12.${S[i].nueva_2024?` Sección nueva del INE (2024): renta, población y paro son suyos; los criterios de la v12 y sus indicadores, de la sección ${esc(S[i].padre_2024)}, de la que sale.`:''}</p>`}
+function abreFicha(i,ir){elige(i,{ir,zoom:false})}
+function tip(e){const c=e.target.closest('circle'),p=e.target.closest('path'),t=$('tip');if(!p&&!c){t.style.display='none';return}
+  const b=$('fig').getBoundingClientRect();
+  if(c){const q=I[c.dataset.j],r=res[q[5]];t.innerHTML=`<b>${esc(q[4]||SUB[q[3]]||q[3])}</b><br>${CAT[q[2]][0]} · ${esc(SUB[q[3]]||q[3])}<br>Sección ${esc(r.s.CUSEC)}: ${Q[+r.q-1].t}`}else{
+  const r=res[p.dataset.i],s=r.s;
+  const ra=resA[p.dataset.i];
+  t.innerHTML=`<b>${esc(nombre(S.indexOf(s)))}</b><br>${esc(s.CUSEC)} · ${MUN[s.CUSEC.slice(0,5)]}<br>${Q[+r.q-1].t}${MAPM==='cambio'&&ra?`<br>En A: ${Q[+ra.q-1].t.split(':')[0]} · ${esc(porque(ra,r))}`:''}<br>Pob. 16+: ${fmt(r.pob)} · ${par().vmed==='comp'?'vulnerab.':'puntuación'} ${VTX(r.comp,par())}${MAPM==='var'?`<br><b>${esc(vcur().t)}: ${vfmt(vcur(),vval(vcur(),s))}</b>`:''}${MAPM==='var'?'':`<br>Renta mediana ${par().anyos==='2023'?'2023':'2024'}: ${(par().anyos==='2023'?s.eco_renta_mediana_uc:s.renta_mediana_uc_24)?fmt(par().anyos==='2023'?s.eco_renta_mediana_uc:s.renta_mediana_uc_24)+' €/uc':'s. d.'}`}<br>Peligros: ${r.h.length?r.h.map(k=>HZ[k]).join(', '):'ninguno'}<br>Infraestructuras (categorías elegidas): ${r.ni}<br><button type="button" data-fi="${S.indexOf(s)}" data-ir="1">Por qué</button> <button type="button" class="ver3" data-s="${S.indexOf(s)}">Ver en 3D</button>`;if(e.type==='click')abreFicha(S.indexOf(s))}
+  t.style.display='block';const x=e.clientX-b.left+12,y=e.clientY-b.top+12;t.style.left=Math.min(x,b.width-270)+'px';t.style.top=Math.min(y,b.height-120)+'px'}
+// ---------- explorador de indicadores (v19) ----------
+function exStats(a){const s=[...a].sort((x,y)=>x-y);return{n:s.length,md:pctl(s,50),p25:pctl(s,25),p75:pctl(s,75),mn:s[0],mx:s[s.length-1]}}
+function exEje(a,b,n){const st=(b-a)/n,m=10**Math.floor(Math.log10(st||1)),k=[1,2,2.5,5,10].find(k=>k*m>=st)*m,t=[];for(let x=Math.ceil(a/k)*k;x<=b+1e-9;x+=k)t.push(+x.toFixed(10));return t}
+const EXC=['#A11D3A','#E0896A','#E3C98F','#B9B5AB'];
+function explora(){const el=$('exres');if(!el||!S)return;const v=vById($('ex1').value)||VS[0],w=vById($('ex2').value),o=par();
+  $('examb').textContent=ambNom();$('exusar').disabled=v.dir===0;$('exusar').title=v.dir===0?'Indicador neutro: no tiene un sentido desfavorable':'';
+  const idx=S.map((s,i)=>i).filter(i=>IN[i]),xs=idx.map(i=>vval(v,S[i])),ok=idx.filter((i,j)=>xs[j]!=null),xv=ok.map(i=>vval(v,S[i]));
+  if(!ok.length){el.innerHTML='<p class="note">Este indicador no tiene datos en el ámbito.</p>';return}
+  const st=exStats(xv),f=x=>vfmt(v,x),sd=idx.length-ok.length;
+  // tira de puntos: cada sección, coloreada por su nivel de prioridad
+  const W=860,H=150,pl=12,pr=12,lo=st.mn,hi=st.mx===st.mn?st.mn+1:st.mx,X=x=>pl+(W-pl-pr)*(x-lo)/(hi-lo);
+  const bins=new Map(),dots=ok.map(i=>{const x=X(vval(v,S[i])),b=Math.round(x/5),c=bins.get(b)||0;bins.set(b,c+1);return{i,x,y:H-34-((c%14)*7)-(Math.floor(c/14)%2)*3}});
+  const tk=exEje(lo,hi,6);
+  const tira=`<svg class="exs" viewBox="0 0 ${W} ${H}" role="img" aria-label="Reparto de ${esc(v.t)} en las secciones, coloreadas por prioridad">
+    <rect x="${X(st.p25)}" y="8" width="${Math.max(1,X(st.p75)-X(st.p25))}" height="${H-34}" class="iq"/><line x1="${X(st.md)}" x2="${X(st.md)}" y1="4" y2="${H-26}" class="md"/>
+    ${dots.map(d=>`<circle data-fi="${d.i}" cx="${d.x.toFixed(1)}" cy="${d.y}" r="${d.i===FI?5:3.2}" fill="${EXC[+res[d.i].q-1]}" class="${d.i===FI?'sel':''}"><title>${esc(zona(d.i))} (${S[d.i].CUSEC}): ${esc(f(vval(v,S[d.i])))}</title></circle>`).join('')}
+    <line x1="${pl}" x2="${W-pr}" y1="${H-22}" y2="${H-22}" class="ax"/>${tk.map(t=>`<text x="${X(t)}" y="${H-6}" text-anchor="middle">${esc(F1(t,Math.abs(hi-lo)<10?(v.d||1):0))}</text>`).join('')}</svg>`;
+  // por nivel de prioridad
+  const niv=Q.map((x,j)=>{const a=ok.filter(i=>res[i].q===x.k).map(i=>vval(v,S[i]));return{x,n:a.length,md:a.length?pctl(a,50):null,p:a.length?ok.filter(i=>res[i].q===x.k).reduce((s,i)=>s+res[i].pob,0):0}});
+  // por municipio
+  const mm=Object.entries(MUN).map(([c,n])=>{const a=ok.filter(i=>S[i].CUSEC.startsWith(c)).map(i=>vval(v,S[i]));return a.length?{...exStats(a),c,nom:n,ns:a.length}:null}).filter(Boolean).sort((a,b)=>v.dir===-1?a.md-b.md:b.md-a.md);
+  const MX=x=>100*(x-lo)/(hi-lo);
+  const mun=mm.length>1?`<h3>Por municipio</h3><p class="note" style="margin:0 0 6px">Mediana (punto) y mitad central de sus secciones (barra), en la misma escala que el reparto. ${v.dir===0?'Ordenados de mayor a menor.':'Primero, los más desfavorables.'}</p><div class="exm${mm.length>10?' lst':''}">${mm.map(m=>`<div class="exr"><button type="button" class="lnk" data-amb="${m.c}">${esc(m.nom)}</button><div class="t"><div style="left:${MX(m.p25)}%;width:${Math.max(.6,MX(m.p75)-MX(m.p25))}%"></div><i style="left:${MX(m.md)}%"></i></div><span class="v">${esc(f(m.md))}</span><span class="note">${m.ns} secc.</span></div>`).join('')}</div>`:'';
+  // secciones extremas
+  const ord=[...ok].sort((a,b)=>(v.dir===-1?1:-1)*(vval(v,S[a])-vval(v,S[b]))).slice(0,10);
+  const ext=`<h3>${v.dir===0?'Las 10 secciones con el valor más alto':'Las 10 secciones en peor situación'}</h3><div class="scroll"><table class="hz"><thead><tr><th>Sección</th><th>Municipio</th><th class="n">Valor</th><th>Prioridad</th></tr></thead><tbody>${ord.map(i=>`<tr><td><button type="button" class="lnk" data-fi="${i}">${esc(zona(i))}</button><span class="secnom">${S[i].CUSEC}</span></td><td>${esc(MUN[S[i].CUSEC.slice(0,5)])}</td><td class="n">${esc(f(vval(v,S[i])))}</td><td>${LV(res[i].q)}</td></tr>`).join('')}</tbody></table></div>`;
+  // dispersión con un segundo indicador
+  let disp='';if(w&&w.id!==v.id){const pr2=ok.filter(i=>vval(w,S[i])!=null);if(pr2.length>2){
+    const ys=pr2.map(i=>vval(v,S[i])),zs=pr2.map(i=>vval(w,S[i])),sx=exStats(zs),sy=exStats(ys),W2=860,H2=380,L=64,B=44,T=12,R=16;
+    const x0=sx.mn,x1=sx.mx===sx.mn?sx.mn+1:sx.mx,y0=sy.mn,y1=sy.mx===sy.mn?sy.mn+1:sy.mx,XX=x=>L+(W2-L-R)*(x-x0)/(x1-x0),YY=y=>H2-B-(H2-B-T)*(y-y0)/(y1-y0);
+    const rk=a=>{const s=a.map((x,j)=>[x,j]).sort((p,q)=>p[0]-q[0]),r=Array(a.length);for(let k=0;k<s.length;){let e=k;while(e<s.length&&s[e][0]===s[k][0])e++;for(let m=k;m<e;m++)r[s[m][1]]=(k+e-1)/2;k=e}return r};
+    const ra=rk(ys),rb=rk(zs),n=ra.length,ma=(n-1)/2,num=ra.reduce((s,x,j)=>s+(x-ma)*(rb[j]-ma),0),den=Math.sqrt(ra.reduce((s,x)=>s+(x-ma)**2,0)*rb.reduce((s,x)=>s+(x-ma)**2,0)),rho=den?num/den:0;
+    const fu=Math.abs(rho)>=.7?'fuerte':Math.abs(rho)>=.4?'moderada':Math.abs(rho)>=.2?'débil':'casi nula';
+    const tx=exEje(x0,x1,6),ty=exEje(y0,y1,5);
+    disp=`<h3>${esc(v.t)} frente a ${esc(w.t.toLowerCase())}</h3><p class="note" style="margin:0 0 6px">Correlación de rangos (Spearman) ρ = ${F1(rho,2)}: relación ${fu}${Math.abs(rho)>=.2?(rho>0?', los dos suben a la vez':', cuando uno sube el otro baja'):''}. ${n} secciones con los dos datos. Cada punto es una sección, con el color de su prioridad.</p>
+    <svg class="exd" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Dispersión de ${esc(v.t)} frente a ${esc(w.t)}">
+    ${ty.map(t=>`<line x1="${L}" x2="${W2-R}" y1="${YY(t)}" y2="${YY(t)}" class="gr"/><text x="${L-6}" y="${YY(t)+4}" text-anchor="end">${esc(F1(t,Math.abs(y1-y0)<10?(v.d||1):0))}</text>`).join('')}
+    ${tx.map(t=>`<text x="${XX(t)}" y="${H2-B+18}" text-anchor="middle">${esc(F1(t,Math.abs(x1-x0)<10?(w.d||1):0))}</text>`).join('')}
+    <text x="${(L+W2-R)/2}" y="${H2-6}" text-anchor="middle" class="tt">${esc(w.t)}${w.u?` (${esc(w.u)})`:''}</text><text transform="translate(14 ${(T+H2-B)/2}) rotate(-90)" text-anchor="middle" class="tt">${esc(v.t)}${v.u?` (${esc(v.u)})`:''}</text>
+    ${pr2.map((i,j)=>`<circle data-fi="${i}" cx="${XX(zs[j]).toFixed(1)}" cy="${YY(ys[j]).toFixed(1)}" r="${i===FI?6:3.6}" fill="${EXC[+res[i].q-1]}" class="${i===FI?'sel':''}"><title>${esc(zona(i))} (${S[i].CUSEC}): ${esc(f(ys[j]))} · ${esc(vfmt(w,zs[j]))}</title></circle>`).join('')}</svg>`}}
+  const fv=FI>=0&&IN[FI]?vval(v,S[FI]):null;
+  el.innerHTML=`<div class="exk"><div><b>${esc(f(st.md))}</b><span>mediana de ${st.n} secciones${sd?` (${sd} sin dato)`:''}</span></div><div><b>${esc(f(st.p25))} – ${esc(f(st.p75))}</b><span>mitad central (percentiles 25 a 75)</span></div><div><b>${esc(f(st.mn))} – ${esc(f(st.mx))}</b><span>mínimo y máximo</span></div>${fv!=null?`<div><b>${esc(f(fv))}</b><span>${esc(zona(FI))}, la sección elegida</span></div>`:''}</div>
+    <h3>Reparto en las secciones</h3><p class="note" style="margin:0 0 4px">Cada punto es una sección, con el color de su prioridad (${Q.map((x,j)=>`<i class="sw" style="background:${EXC[j]}"></i>${x.t.split(':')[0].toLowerCase()}`).join(' · ')}). La banda es la mitad central y la raya, la mediana. Toca un punto para ver su ficha.</p>${tira}
+    <div class="grid2" style="margin-top:6px"><div><h3>Según el nivel de prioridad</h3><table class="hz"><thead><tr><th>Prioridad</th><th class="n">Secciones</th><th class="n">Mediana</th></tr></thead><tbody>${niv.map(x=>`<tr><td>${LV(x.x.k)}</td><td class="n">${x.n}</td><td class="n">${x.md==null?'–':esc(f(x.md))}</td></tr>`).join('')}</tbody></table>
+    <p class="note">${(()=>{const a=niv[0],b=niv.slice(1).flatMap((x,j)=>ok.filter(i=>res[i].q===Q[j+1].k).map(i=>vval(v,S[i])));return a.md!=null&&b.length?`En prioridad muy alta la mediana es ${esc(f(a.md))}, frente a ${esc(f(pctl(b,50)))} en el resto de secciones.`:''})()} La prioridad combina ${esc(vmedNom(o))} y los peligros del escenario elegido.</p></div>
+    <div>${ext}</div></div>${mun}${disp}
+    <p class="note">Fuente: ${esc(v.src)}${w&&w.id!==v.id?` · ${esc(w.src)}`:''}. ${esc(v.g)}.</p>`}
+function csvInd(){const vs=VS,cab=['CUSEC','municipio','zona','prioridad',...vs.map(v=>v.t+(v.u?` (${v.u})`:''))];
+  const q=s=>{s=String(s??'');return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  return ['# Gemelo digital PENSARes de Canarias: indicadores por sección censal ('+ambNom()+'). Prioridad del escenario: '+resumen(par()),cab.map(q).join(';'),
+    ...S.map((s,i)=>IN[i]?[s.CUSEC,MUN[s.CUSEC.slice(0,5)],zona(i),res[i]?.q,...vs.map(v=>{const x=vval(v,s);return x==null?'':String(+x.toFixed(4)).replace('.',',')})].map(q).join(';'):null).filter(Boolean)].join('\n')}
+function csv(){const h='CUSEC;municipio;prioridad;pob16;vulnerabilidad;peligros;infraestructuras;prioridad_A;pob16_A;peligros_A;cambio';return ['# Ámbito: '+ambNom()+(par().vref==='amb'?' (umbral de vulnerabilidad del ámbito)':par().vref==='can'?' (umbral de vulnerabilidad de toda Canarias)':' (umbral de vulnerabilidad de cada isla)'),'# Vulnerabilidad medida con: '+vmedNom(par())+(par().vmed==='comp'?'':' (puntuación 0-1: media de percentiles orientados)'),'# B: '+resumen(par()),'# A: '+refNom()+' - '+resumen(refO()),h,...res.flatMap((r,i)=>IN[i]?[[r.s.CUSEC,MUN[r.s.CUSEC.slice(0,5)],r.q,Math.round(r.pob),r.comp==null?'':r.comp.toFixed(4),r.h.join('|'),r.ni,resA[i].q,Math.round(resA[i].pob),resA[i].h.join('|'),CH.find(x=>x.k===cambio(i)).t].join(';')]:[])].join('\n')}
+fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
+  D=d;S=d.secciones;P=d.pgi||(d.pgi_tenerife||[]).map(r=>({...r,isla:'Tenerife'}));I=d.infra||[];if(d.municipios)MUN=d.municipios;
+  {const IS=d.islas||{Tenerife:Object.keys(MUN)},MI={};for(const[n,ms]of Object.entries(IS))for(const m of ms)MI[m]=n;ISN=Object.keys(IS);ISL=S.map(s=>MI[s.CUSEC.slice(0,5)]||'Tenerife')}
+  $('c3sec').innerHTML=S.map((x,i)=>[x.CUSEC,i]).sort().map(([c,i])=>`<option value="${i}">${c} · ${MUN[c.slice(0,5)]}</option>`).join('');
+  $('fsinf').hidden=!I.length;$('fsec').innerHTML=$('c3sec').innerHTML;
+  PK=[picker('fpick',i=>elige(i,{zoom:false})),picker('c3pick',i=>elige(i))];
+  fetch(vq('escenarios_equipo.json')).then(r=>r.ok?r.json():null).then(x=>{const ok=new Set(SIMK);let n=0;
+    for(const e of x?.escenarios||[]){if(!e||e.activo===false||!e.id||!e.t||ESC.some(y=>y.id===e.id))continue;const p={};for(const[k,v]of Object.entries(e.p||{}))if(ok.has(k))p[k]=v;
+      ESC.push({id:String(e.id),c:'eq',t:String(e.t),d:String(e.d||''),au:e.autor?String(e.autor):'',p});n++}
+    if(n){$('cards').innerHTML='';refOpts();upd()}}).catch(()=>{});
+  fetch(vq('lineas.json')).then(r=>r.ok?r.json():null).then(x=>{if(x){LIN=x;$('linw').hidden=false;$('fsinf').hidden=false;draw();upd()}}).catch(()=>{});
+  fetch(vq('calles.json')).then(r=>r.ok?r.json():null).then(c=>{if(c)CAL=c}).catch(()=>{});
+  fetch(vq('nombres.json')).then(r=>r.ok?r.json():null).then(n=>{if(n){NOM=n;LOCD=null;upd();if(FI>=0)for(const p of PK)p.set(FI)}}).catch(()=>{});
+  $('cats').innerHTML=Object.entries(CAT).filter(([k])=>I.some(p=>p[2]===k)).map(([k,[l,c]])=>`<label class="chk"><input type="checkbox" id="c_${k}"${CDEF.includes(k)?' checked':''}><span class="dot" style="background:${c}"></span>${l} · ${I.filter(p=>p[2]===k).length}</label>`).join('');setBase('2024');
+  const cods=Object.keys(MUN).sort((a,b)=>MUN[a].localeCompare(MUN[b],'es'));
+  $('amb').innerHTML=d.islas?`<option value="CAN">Toda Canarias (${cods.length} municipios)</option><optgroup label="Una isla">`+ISN.map(n=>`<option value="${ICR[n]}">${esc(n)} (${d.islas[n].length} municipios)</option>`).join('')+'</optgroup><option value="SC_LL">Santa Cruz y La Laguna (Tenerife)</option>'
+    +ISN.map(n=>`<optgroup label="Municipios de ${esc(n)}">`+cods.filter(c=>d.islas[n].includes(c)).map(c=>`<option value="${c}">${esc(MUN[c])}</option>`).join('')+'</optgroup>').join('')
+    :(cods.length>2?`<option value="TF">Toda Tenerife (${cods.length} municipios)</option>`:'')+'<option value="SC_LL">Santa Cruz y La Laguna</option>'+(cods.length>2?'<optgroup label="Un municipio">'+cods.map(c=>`<option value="${c}">${esc(MUN[c])}</option>`).join('')+'</optgroup>':'');
+  try{const a=localStorage.getItem('gemeloSCLL_amb');if(a&&[...$('amb').options].some(o=>o.value===a))$('amb').value=a}catch(e){}
+  setAmb();
+  $('mvar').innerHTML=VG.map(([g,l])=>`<optgroup label="${esc(g)}">`+VS.filter(v=>v.g===g).map(v=>`<option value="${esc(v.id)}">${esc(v.t)}</option>`).join('')+'</optgroup>').join('');
+  $('c3var').innerHTML=$('mvar').innerHTML;
+  $('ex1').innerHTML=$('mvar').innerHTML;$('ex1').value='renta_mediana_uc_24';$('ex2').innerHTML='<option value="">Ningún otro indicador</option>'+$('mvar').innerHTML;$('ex2').value='pct_65_24';
+  const VU=VUSA();$('vind').innerHTML=VG.filter(([g])=>VU.some(v=>v.g===g)).map(([g])=>`<optgroup label="${esc(g)}">`+VU.filter(v=>v.g===g).map(v=>`<option value="${esc(v.id)}">${esc(v.t)}</option>`).join('')+'</optgroup>').join('');$('vind').value='renta_mediana_uc_24';
+  $('vmix').innerHTML=VG.filter(([g])=>VU.some(v=>v.g===g)).map(([g])=>`<p class="vg">${esc(g)}</p>`+VU.filter(v=>v.g===g).map(v=>`<label class="chk"><input type="checkbox" value="${esc(v.id)}"${VMIXD.includes(v.id)?' checked':''}>${esc(v.t)}</label>`).join('')).join('');
+  $('mvar').addEventListener('change',()=>{$('c3var').value=$('mvar').value;paint();leg2d();if(typeof pinta3==='function'&&$('c3col').value==='var')pinta3()});
+  $('c3var').addEventListener('change',()=>{$('mvar').value=$('c3var').value;vclases();paint();if(MAPM==='var')leg2d();pinta3()});
+  $('foco').innerHTML=Object.entries(FOCO).map(([k,[l]])=>`<option value="${k}">${esc(l)}</option>`).join('');
+  $('pol').innerHTML='<option value="base">Sin cambio de población ni pobreza</option>'+[...new Set(P.map(r=>r.politica))].map(v=>`<option${v==='Tendencial'?' selected':''}>${esc(v)}</option>`).join('');
+  if(d.pgi_series){const PS=d.pgi_series;$('pga').innerHTML=PS.anyos.map(a=>`<option${a===PS.anyos[PS.anyos.length-1]?' selected':''}>${a}</option>`).join('');$('pga').hidden=$('pgal').hidden=false}
+  for(const id of ['hor','foco','pol','modo','clima','costa','fwi','vref','vmed','vind','anyos','pga',...RNG])DEF[id]=$(id).value;DEF.uncd=false;DEF.aes=false;DEF.aec='no2:20';DEF.comb=true;DEF.rm=false;DEF.cal=true;DEF.avi=true;DEF.avpo=true;DEF.calsvf=false;DEF.inf=true;DEF.unc=$('unc').value;for(const k of Object.keys(CAT))if($('c_'+k))DEF['c_'+k]=CDEF.includes(k);
+  DEFO=par();
+  try{const r=JSON.parse(localStorage.getItem('gemeloSCLL_ref')||'null');if(r){MIA=r.mia||null;refOpts();$('refA').value=r.v}else refOpts()}catch(e){refOpts()}
+  try{const sv=JSON.parse(localStorage.getItem('gemeloSCLL')||'null');if(sv&&sv.pol==='base'&&!sv.hor){sv.hor='hoy';sv.pol='Tendencial'}if(sv){if(sv.cats)for(const k of Object.keys(CAT))if($('c_'+k))$('c_'+k).checked=sv.cats.includes(k);}if(sv&&typeof sv.vmix==='string'&&sv.vmix){const m=sv.vmix.split(',');for(const x of document.querySelectorAll('#vmix input'))x.checked=m.includes(x.value)}if(sv)for(const[k,v]of Object.entries(sv)){const el=$(k);if(k==='vmix')continue;if(!el)continue;if(el.type==='checkbox')el.checked=v;else if([...(el.options||[])].some(o=>o.value===String(v))||el.type==='range')el.value=v}}catch(e){}
+  $('fuente').textContent=d.fuente+'. Umbrales y puente: hipótesis de trabajo, no resultados validados.';
+  $('load').hidden=true;$('app').hidden=false;
+  fetch(vq('sombra.json')).then(r=>r.ok?r.json():null).then(sb=>{if(sb){sombra(sb);upd()}}).catch(()=>{});
+  $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
+  for(const b of document.querySelectorAll('[data-hor]'))b.addEventListener('click',()=>{$('hor').value=b.dataset.hor;upd()});
+  for(const b of document.querySelectorAll('#mapm button'))b.addEventListener('click',()=>{MAPM=b.dataset.m;paint();upd()});
+  $('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)aplica(ESC.find(x=>x.id===b.dataset.e))});
+  $('refA').addEventListener('change',upd);
+  for(const id of ['ex1','ex2'])$(id).addEventListener('change',explora);
+  $('exmapa').addEventListener('click',()=>{$('mvar').value=$('ex1').value;$('c3var').value=$('ex1').value;MAPM='var';vista('2d');paint();upd();$('fig').scrollIntoView({behavior:'smooth',block:'center'})});
+  $('exusar').addEventListener('click',()=>{$('vmed').value='ind';$('vind').value=$('ex1').value;upd();$('fsvul').scrollIntoView({behavior:'smooth',block:'nearest'})});
+  $('excsv').addEventListener('click',()=>{const b=new Blob(['\ufeff'+csvInd()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`gemelo_indicadores_${AMB}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+  $('amb').addEventListener('change',()=>{setAmb();draw()});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-amb]');if(b){$('amb').value=b.dataset.amb;setAmb();draw();upd();$('amb').scrollIntoView({block:'nearest'})}});
+
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(b){$('tip').style.display='none';abreFicha(b.dataset.fi,true)}});
+  $('fijaA').addEventListener('click',()=>{MIA=par();refOpts();$('refA').value='mia';upd()});
+  $('reset').addEventListener('click',()=>{for(const[k,v]of Object.entries(DEF)){const el=$(k);if(el.type==='checkbox')el.checked=v;else el.value=v}upd()});
+  $('copy').addEventListener('click',()=>{navigator.clipboard.writeText(csv()).then(()=>$('copied').textContent='Resultados copiados: pégalos en una hoja de cálculo.',()=>$('copied').textContent='El navegador no permitió copiar.')});
+  $('map').addEventListener('mousemove',tip);$('map').addEventListener('mouseleave',()=>$('tip').style.display='none');
+  $('map').addEventListener('click',tip);
+  upd();const ro=new ResizeObserver(draw);ro.observe($('map'));
+  if(location.hash==='#ciudad-3d')vista('3d');
+}).catch(()=>{$('load').textContent='No se pudieron cargar los datos (datos.json).'});
+
+/* ---------- vista 3D ---------- */
+let DK=null,BLD=null,M3=null,cargando3=false,juego=null;
+const RGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const QC=['#A11D3A','#E0896A','#F0DDB5','#D6D2C8'].map(RGB),GRIS=[190,195,200];
+const mezcla=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const rampa=(st,t)=>{t=Math.max(0,Math.min(1,t));const k=Math.min(st.length-2,Math.floor(t*(st.length-1))),u=t*(st.length-1)-k;return mezcla(st[k],st[k+1],u)};
+const RBC=[[214,210,200],RGB('#F0DDB5'),RGB('#E0896A'),RGB('#A11D3A'),RGB('#6E0F28')];
+const CHC={in:RGB('#6E0F28'),up:RGB('#E0896A'),eq:[214,210,200],dn:RGB('#7FA0F0'),out:RGB('#1740B0')};
+const SOL=['#fff5c8','#fdbb60','#f0703c','#b2182b'].map(RGB),SVF=['#3f007d','#807dba','#dadaeb','#f7f7fb'].map(RGB);
+const ANIO=[[1940,'#6b3d0e','Antes de 1940'],[1980,'#c58a3a','1940–1979'],[2007,'#7fc8bd','1980–2006'],[9999,'#0b6b60','2007 o después (CTE)']].map(([y,c,t])=>[y,RGB(c),t,c]);
+function color3(b){const m=$('c3col').value;if(m==='var'&&(!VK||VK.v!==vcur()))vclases();
+  if(m==='prio'){const r=res[b.s];const c=r?QC[+r.q-1]:GRIS;return b.res?c:mezcla(c,[236,238,240],.55)}
+  if(m==='rob'){const c=res[b.s]?RBC[rob(b.s)]:GRIS;return b.res?c:mezcla(c,[236,238,240],.55)}
+  if(m==='cambio'){const k=res[b.s]?cambio(b.s):null,c=k?CHC[k]:GRIS;return b.res?c:mezcla(c,[236,238,240],.55)}
+  if(m==='sol')return b.sol==null?GRIS:rampa(SOL,b.sol/7);
+  if(m==='svf')return b.svf==null?GRIS:rampa(SVF,(b.svf-.2)/.8);
+  if(m==='anio'){if(b.anio==null)return GRIS;return ANIO.find(a=>b.anio<a[0])[1]}
+  if(m==='var'){const c=vk(b.s)<0?GRIS:RGB(vcol(b.s));return b.res?c:mezcla(c,[236,238,240],.55)}}
+const ultDom=m=>{const d=new Date(Date.UTC(2026,m+1,0));return d.getUTCDate()-d.getUTCDay()};
+function utcOffset(mes,dia){const a=mes*100+dia;return a>=2*100+ultDom(2)&&a<9*100+ultDom(9)?1:0}   // horario de verano: ultimo domingo de marzo a ultimo de octubre
+function dia3(){const m=+$('c3mes').value,dm=new Date(Date.UTC(2026,m+1,0)).getUTCDate(),el=$('c3d');el.max=dm;if(+el.value>dm)el.value=dm;return[m,+el.value]}
+function sol3(hh){const[mes,dia]=dia3(),h=hh??+$('c3h').value,ts=Date.UTC(2026,mes,dia,0,0)+(h-utcOffset(mes,dia))*3600e3;
+  // altura del sol (NOAA simplificado) para avisar de la noche
+  const d=new Date(ts),n=(ts-Date.UTC(2026,0,1))/864e5,g=2*Math.PI/365*(n+(d.getUTCHours()-12)/24);
+  const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g);
+  const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+  const [lon,lat]=M3.origen_lonlat,tst=d.getUTCHours()*60+d.getUTCMinutes()+eq+4*lon,ha=(tst/4-180)*Math.PI/180,la=lat*Math.PI/180;
+  const alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha))*180/Math.PI;
+  const az=(Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(la)-Math.tan(dec)*Math.cos(la))+Math.PI)%(2*Math.PI);
+  return{ts,alt,az}}
+let TER=null,MESH=null,USO=null,TEX=null,COB=null,OSM=null,OSM3=null,ARB=null,ROT=null,ROTV=false,CAL=null;
+// v30: OpenStreetMap en 3D (scripts/osm_3d.py): calzada, acera, peatonal, agua, piscina, arbolado, parque; y árboles sueltos
+const OCOL={calzada:[128,132,140],acera:[214,208,198],peatonal:[222,214,196],agua:[104,164,206],piscina:[86,190,222],arbolado:[106,142,88],parque:[150,192,122]};
+const OTXT={calzada:'Calzada',acera:'Acera',peatonal:'Calle peatonal, plaza',agua:'Agua',piscina:'Piscina',arbolado:'Arbolado',parque:'Parque, jardín'};
+const osmOn=()=>OSM&&$('c3osm').checked;
+function drapeaO(){const den=r=>{const o=[];for(let k=0;k<r.length;k++){const a=r[k],b=r[(k+1)%r.length],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/10));
+    for(let t=0;t<n;t++){const x=a[0]+(b[0]-a[0])*t/n,y=a[1]+(b[1]-a[1])*t/n;o.push([x,y,zT(x,y)+.9])}}return o};OSM3=OSM.map(u=>({c:u.c,r:u.r.map(den)}))}
+const UCOL={urbano:[176,181,189],viario:[164,170,179],libre:[150,196,128],equipamiento:[205,198,228],residencial:[236,228,214],actividad:[228,210,205],infraestructura:[196,203,214],rustico_protegido:[196,211,170],rustico_agrario:[224,219,172],asentamiento_rural:[230,218,196]};
+const UTXT={viario:'Viario (calles)',urbano:'Suelo urbano sin zona (en la práctica, calle)',libre:'Espacio libre: parque, plaza',equipamiento:'Equipamiento',residencial:'Parcela residencial',actividad:'Industrial y terciario',infraestructura:'Otras infraestructuras',rustico_protegido:'Rústico protegido',rustico_agrario:'Rústico agrario',asentamiento_rural:'Asentamiento rural'};
+const URB=new Set(['urbano','viario','libre','equipamiento','residencial','actividad','infraestructura']);let USO3=null;
+// usos urbanos como vectores sobre el relieve: bordes densificados cada 10 m y cota del terreno en cada vertice
+function drapea3(){const den=r=>{const o=[];for(let k=0;k<r.length;k++){const a=r[k],b=r[(k+1)%r.length],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/10));
+    for(let t=0;t<n;t++){const x=a[0]+(b[0]-a[0])*t/n,y=a[1]+(b[1]-a[1])*t/n;o.push([x,y,zT(x,y)+.8])}}return o};
+  USO3=USO.filter(u=>URB.has(u.c)).map(u=>({c:u.c,r:u.r.map(den)}))}
+const RUST=new Set(['rustico_protegido','rustico_agrario']);
+function textura3(){const u=$('c3uso').checked&&USO,cb=$('c3cob').checked&&COB,os=osmOn();if(!TER||!(u||cb||os))return null;const tk=(u?'u':'')+(cb?'c':'')+(os?'o':'');
+  if(TEX&&TEX[tk])return TEX[tk];const{e0,n0,paso,nx,ny,z,escala}=TER,W=Math.min(4096,nx*4),H=Math.round(W*(ny-1)/(nx-1)),
+  sx=W/((nx-1)*paso),sy=H/((ny-1)*paso),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const sm=document.createElement('canvas');sm.width=nx;sm.height=ny;const sg=sm.getContext('2d'),im=sg.createImageData(nx,ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const v=z[j*nx+i]*escala,t=Math.min(1,v/900),o=4*((ny-1-j)*nx+i),col=v<=.05?[178,201,219]:[230-31*t,230-20*t,219-36*t];im.data.set([...col,255],o)}
+  sg.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.drawImage(sm,0,0,W,H);
+  if(cb){g.globalAlpha=.9;g.drawImage(COB.img,0,0,W,H);g.globalAlpha=1}
+  if(u)for(const u of USO){if(cb&&RUST.has(u.c))continue;g.fillStyle=`rgb(${UCOL[u.c]})`;g.beginPath();for(const r of u.r){r.forEach((q,k)=>{const x=(q[0]-e0)*sx,y=H-(q[1]-n0)*sy;k?g.lineTo(x,y):g.moveTo(x,y)});g.closePath()}g.fill('evenodd')}
+  if(os)for(const u of OSM){g.fillStyle=`rgb(${OCOL[u.c]})`;g.beginPath();for(const r of u.r){r.forEach((q,k)=>{const x=(q[0]-e0)*sx,y=H-(q[1]-n0)*sy;k?g.lineTo(x,y):g.moveTo(x,y)});g.closePath()}g.fill('evenodd')}
+  TEX=TEX||{};TEX[tk]=c;return c}
+// --- seccion elegida en 3D: limite (UTM 28N WGS84 -> metros este/norte desde el origen de la vista 3D) ---
+function utm2ll(x,y){const a=6378137,f=1/298.257223563,e2=f*(2-f),ep=e2/(1-e2),k0=.9996,e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));x-=5e5;
+  const mu=y/k0/(a*(1-e2/4-3*e2*e2/64-5*e2**3/256)),p=mu+(1.5*e1-27*e1**3/32)*Math.sin(2*mu)+(21*e1*e1/16-55*e1**4/32)*Math.sin(4*mu)+151*e1**3/96*Math.sin(6*mu)+1097*e1**4/512*Math.sin(8*mu);
+  const sp=Math.sin(p),cp=Math.cos(p),N=a/Math.sqrt(1-e2*sp*sp),T=Math.tan(p)**2,C=ep*cp*cp,Rr=a*(1-e2)/(1-e2*sp*sp)**1.5,D=x/(N*k0);
+  const lat=p-N*Math.tan(p)/Rr*(D*D/2-(5+3*T+10*C-4*C*C-9*ep)*D**4/24+(61+90*T+298*C+45*T*T-252*ep-3*C*C)*D**6/720);
+  const lon=(D-(1+2*T+C)*D**3/6+(5-2*C+28*T-3*C*C+8*ep+24*T*T)*D**5/120)/cp;return[-15+lon*180/Math.PI,lat*180/Math.PI]}
+function loc(x,y){const[lo,la]=utm2ll(x,y),[lo0,la0]=M3.origen_lonlat,k=6378137*Math.PI/180;return[(lo-lo0)*k*Math.cos(la0*Math.PI/180),(la-la0)*k]}
+const modo3=()=>$('c3amb').value,sec3=()=>+$('c3sec').value;
+let LIM={i:-1,p:[]},B3k='',B3v=null;
+function lim3(){const i=sec3();if(LIM.i===i)return LIM.p;const out=[];
+  for(const r of S[i].anillos){const q=r.map(([x,y])=>loc(x,y)),path=[];
+    for(let k=0;k<q.length-1;k++){const[a,b]=[q[k],q[k+1]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/20));
+      for(let t=0;t<n;t++){const x=a[0]+(b[0]-a[0])*t/n,y=a[1]+(b[1]-a[1])*t/n;path.push([x,y,zT(x,y)+3])}}
+    path.push(path[0]);out.push(path)}
+  LIM={i,p:out};return out}
+function bldV(){const B=bld3();if(!mdsOn())return B;const k=B3k+'|'+LP.k;if(LP.vk!==k){LP.vk=k;const[a,b,c,d]=LP.r,m=6;
+  LP.vb=B.filter(e=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of e.p){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return!(x0>a+m&&x1<c-m&&y0>b+m&&y1<d-m)})}return LP.vb}
+function bld3(){const k=modo3()+sec3();if(k!==B3k){B3k=k;const i=sec3();B3v=modo3()==='sola'?BLD.filter(b=>b.s===i):BLD}return B3v}
+// vista de conjunto de la escena: la fija de siempre en SC-LL; en los demas, encuadre de la caja de sus edificios
+function todo3(){if(ESC3==='SC_LL'||!M3.caja_m)return{longitude:-16.268,latitude:28.465,zoom:14.2,pitch:58,bearing:-20};
+  const f=$('fig3'),W=f.clientWidth||800,H=f.clientHeight||600,[lo0,la0]=M3.origen_lonlat,k=6378137*Math.PI/180,kx=k*Math.cos(la0*Math.PI/180),[e1,n1,e2,n2]=M3.caja_m;
+  const v=new deck.WebMercatorViewport({width:W,height:H}).fitBounds([[lo0+e1/kx,la0+n1/k],[lo0+e2/kx,la0+n2/k]],{padding:Math.min(W,H)*.08});
+  const zs=TER?BLD.map(b=>b.z0).sort((a,b)=>a-b):[0],zm=zs[zs.length>>1]||0;let br=-15;
+  // con relieve se mira desde la costa hacia el monte: del centro de los edificios bajos al de los altos
+  if(TER){const lo=[0,0,0],hi=[0,0,0];for(const b of BLD){const t=b.z0<=zm?lo:hi;t[0]+=b.c[0];t[1]+=b.c[1];t[2]++}
+    if(lo[2]&&hi[2]){const dx=hi[0]/hi[2]-lo[0]/lo[2],dy=hi[1]/hi[2]-lo[1]/lo[2];if(Math.hypot(dx,dy)>300)br=Math.atan2(dx,dy)*180/Math.PI}}
+  return{longitude:v.longitude,latitude:v.latitude,zoom:Math.max(11,v.zoom+.5),pitch:55,bearing:br,position:[0,0,zm]}}
+function enfoca3(){if(!DK||cargando3||esc3(sec3())!==ESC3)return;const f=$('fig3'),W=f.clientWidth||800,H=f.clientHeight||600,[lo0,la0]=M3.origen_lonlat,k=6378137*Math.PI/180,kx=k*Math.cos(la0*Math.PI/180);
+  if(modo3()==='todo'){DK.setProps({initialViewState:{position:[0,0,0],...todo3(),maxPitch:80,transitionDuration:1000}});return}
+  const pts=lim3().flat();let e1=1e9,n1=1e9,e2=-1e9,n2=-1e9,zs=[];for(const[x,y,z]of pts){e1=Math.min(e1,x);n1=Math.min(n1,y);e2=Math.max(e2,x);n2=Math.max(n2,y);zs.push(z-3)}
+  zs.sort((a,b)=>a-b);const v=new deck.WebMercatorViewport({width:W,height:H}).fitBounds([[lo0+e1/kx,la0+n1/k],[lo0+e2/kx,la0+n2/k]],{padding:Math.min(W,H)*.12});
+  DK.setProps({initialViewState:{longitude:v.longitude,latitude:v.latitude,zoom:Math.min(17.5,v.zoom+.3),pitch:50,bearing:-20,position:[0,0,zs[zs.length>>1]||0],maxPitch:80,transitionDuration:1200}})}
+function zT(e,n){if(!TER)return 0;const{e0,n0,paso,nx,ny,z,escala}=TER;let x=Math.min(nx-1.001,Math.max(0,(e-e0)/paso)),y=Math.min(ny-1.001,Math.max(0,(n-n0)/paso));
+  const i=x|0,j=y|0,fx=x-i,fy=y-j,k=j*nx+i;return escala*((z[k]*(1-fx)+z[k+1]*fx)*(1-fy)+(z[k+nx]*(1-fx)+z[k+nx+1]*fx)*fy)}
+function malla3(){const{e0,n0,paso,nx,ny,z,escala}=TER,P=new Float32Array(nx*ny*3),Nm=new Float32Array(nx*ny*3),C=new Float32Array(nx*ny*3),I=new Uint32Array((nx-1)*(ny-1)*6);
+  const h=(i,j)=>z[Math.min(ny-1,Math.max(0,j))*nx+Math.min(nx-1,Math.max(0,i))]*escala;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i,v=z[k]*escala,gx=(h(i+1,j)-h(i-1,j))/(2*paso),gy=(h(i,j+1)-h(i,j-1))/(2*paso),l=Math.hypot(gx,gy,1);
+    P[3*k]=e0+i*paso;P[3*k+1]=n0+j*paso;P[3*k+2]=v;Nm[3*k]=-gx/l;Nm[3*k+1]=-gy/l;Nm[3*k+2]=1/l;
+    const t=Math.min(1,v/900),c=v<=.05?[.70,.79,.86]:[.90-.12*t,.90-.08*t,.86-.14*t];C.set(c,3*k)}
+  let q=0;for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const k=j*nx+i;I[q++]=k;I[q++]=k+1;I[q++]=k+nx;I[q++]=k+1;I[q++]=k+nx+1;I[q++]=k+nx}
+  MESH={topology:'triangle-list',attributes:{positions:{value:P,size:3},normals:{value:Nm,size:3},colors:{value:C,size:3},texCoords:{value:(()=>{const T=new Float32Array(nx*ny*2);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){T[2*(j*nx+i)]=i/(nx-1);T[2*(j*nx+i)+1]=1-j/(ny-1)}return T})(),size:2}},indices:{value:I,size:1}}}
+// v23: suelo LiDAR de 2 m (MDS02 del PNOA, sacado de los portales SOMBRAS) alrededor de la seccion elegida. Los edificios
+// siguen siendo los del Catastro; debajo, la superficie real (tejados, arboles, muros, bancales) se ilumina con el sol de la
+// fecha y hora y proyecta sombras exactas (barrido a lo largo del acimut, como el portal), tambien las del relieve (MDT25).
+let LID={},LP=null,LTZ=null;window.__lid=()=>LP&&{k:LP.k,carga:LP.carga,W:LP.W,H:LP.H,tierra:LP.tierra,tk:LP.tk};const LMAX=3000,LMARG=250;
+async function lidIdx(k){if(LID[k])return;LID[k]={idx:null};const b=k==='SC_LL'?'':ESCS?.[k]?.ruta;if(b==null||!TER||!ESCS?.[k]?.lidar)return;
+  try{const r=await fetch(vq(b+'lidar/indice.json'));if(!r.ok)return;const x=await r.json();
+    if(String(x.origen_lonlat)!==String(ESCC[k]?.M3?.origen_lonlat??M3.origen_lonlat))throw new Error('el LiDAR no tiene el origen de los edificios');
+    LID[k]={idx:x,b,T:{},has:new Set(x.teselas.map(t=>t.join('_')))}}catch(e){console.warn('Sin LiDAR:',e.message)}}
+const lidOk=()=>!!(DK&&TER&&$('c3lid').checked&&modo3()!=='todo'&&LID[ESC3]?.idx);
+function lidRect(){const P=LID[ESC3].idx.paso;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of lim3().flat()){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}
+  a-=LMARG;b-=LMARG;c+=LMARG;d+=LMARG;const cx=(a+c)/2,cy=(b+d)/2;if(c-a>LMAX){a=cx-LMAX/2;c=cx+LMAX/2}if(d-b>LMAX){b=cy-LMAX/2;d=cy+LMAX/2}
+  return[Math.floor(a/P)*P,Math.floor(b/P)*P,Math.ceil(c/P)*P,Math.ceil(d/P)*P]}
+// rectangulo del suelo LiDAR ya cargado y visible (o null): dentro no se dibujan las sombras poligonales
+const lidAct=()=>lidOk()&&LP&&!LP.carga&&LP.k===ESC3+'|'+lidRect().join()?LP.r:null;
+async function cargaLid(L,r,k){const[a,b,c,d]=r,{paso:P,km:KM,tam:TAM}=L.idx,W=Math.round((c-a)/P),H=Math.round((d-b)/P),Z=new Float32Array(W*H),M=new Uint8Array(W*H);
+  const Ld=$('load3');Ld.style.display='';Ld.textContent='Cargando el suelo LiDAR de 2 m…';
+  try{if(Object.keys(L.T).length>60)L.T={};
+    for(let tj=Math.floor(b/KM);tj<Math.ceil(d/KM);tj++)for(let ti=Math.floor(a/KM);ti<Math.ceil(c/KM);ti++){const key=ti+'_'+tj;if(!L.has.has(key))continue;
+      if(!L.T[key]){const rp=await fetch(vq(L.b+'lidar/t_'+key+'.png'));if(!rp.ok)continue;const bm=await createImageBitmap(await rp.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),cv=document.createElement('canvas');
+        cv.width=cv.height=TAM;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);L.T[key]=g.getImageData(0,0,TAM,TAM).data}
+      const D=L.T[key],I0=Math.round((ti*KM-a)/P),J0=Math.round((d-(tj+1)*KM)/P);
+      // v28: «resid05» (otras islas): gris, 0 sin dato, 1 mar, v>=2 tierra con cota = MDT25 + h(v): 0,5 m entre -20 y +60 m; 2 m de -130 a -20 y de +60 a +136
+      if(L.idx.codif==='resid05'&&!(L.idx.teselas_rgb||[]).some(t=>t[0]===ti&&t[1]===tj)){for(let j=Math.max(0,-J0);j<Math.min(TAM,H-J0);j++){const n=(tj+1)*KM-(j+.5)*P;for(let i=Math.max(0,-I0);i<Math.min(TAM,W-I0);i++){const v=D[4*(j*TAM+i)],q=(J0+j)*W+I0+i;M[q]=v>=2?2:v;Z[q]=v>=2?zT(ti*KM+(i+.5)*P,n)+(v<57?-20-2*(57-v):v<=217?(v-97)/2:60+2*(v-217)):0}}}
+      else for(let j=Math.max(0,-J0);j<Math.min(TAM,H-J0);j++)for(let i=Math.max(0,-I0);i<Math.min(TAM,W-I0);i++){const o=4*(j*TAM+i),q=(J0+j)*W+I0+i,t=D[o+2];M[q]=t===255?2:t===128?1:0;Z[q]=(D[o]*256+D[o+1])/10}}
+  }catch(e){console.warn('LiDAR:',e.message)}
+  Ld.style.display='none';if(!LP||LP.k!==k)return;
+  const nx=new Float32Array(W*H),ny=new Float32Array(W*H),nz=new Float32Array(W*H);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=j*W+i,gx=(Z[j*W+Math.min(i+1,W-1)]-Z[j*W+Math.max(i-1,0)])/(2*P),gy=(Z[Math.max(j-1,0)*W+i]-Z[Math.min(j+1,H-1)*W+i])/(2*P),l=Math.hypot(gx,gy,1);nx[q]=-gx/l;ny[q]=-gy/l;nz[q]=1/l}
+  // malla cada 2 celdas (4 m) apoyada en el MDT25 de la escena; sin triangulos donde no hay dato
+  const S=2,mx=Math.floor((W-1)/S)+1,my=Math.floor((H-1)/S)+1,Po=new Float32Array(mx*my*3),Uv=new Float32Array(mx*my*2),No=new Float32Array(mx*my*3),Ix=[];
+  for(let J=0;J<my;J++)for(let I=0;I<mx;I++){const i=I*S,j=J*S,v=J*mx+I,x=a+(i+.5)*P,y=d-(j+.5)*P;Po[3*v]=x;Po[3*v+1]=y;Po[3*v+2]=zT(x,y)+.4;Uv[2*v]=(i+.5)/W;Uv[2*v+1]=(j+.5)/H;No[3*v+2]=1}
+  const m=(I,J)=>M[J*S*W+I*S]===2;   // solo tierra: el mar sigue siendo el del relieve
+  for(let J=0;J<my-1;J++)for(let I=0;I<mx-1;I++)if(m(I,J)&&m(I+1,J)&&m(I,J+1)&&m(I+1,J+1)){const v=J*mx+I;Ix.push(v,v+mx,v+1,v+1,v+mx,v+mx+1)}
+  LP={k,r,W,H,Z,M,nx,ny,nz,S:new Float32Array(W*H),SH:new Uint8Array(W*H),tk:'',tex:null,tierra:M.reduce((s,t)=>s+(t===2),0),
+    mesh:{attributes:{positions:{value:Po,size:3},normals:{value:No,size:3},texCoords:{value:Uv,size:2}},indices:{value:new Uint32Array(Ix),size:1}}};
+  SDIA.k='';pinta3()}
+function lsweep(Zg,W,H,res,az,alt,S,SH,B){const ux=Math.sin(az),uy=-Math.cos(az),t=Math.tan(alt),tol=.25;
+  if(Math.abs(ux)>=Math.abs(uy)){const sx=ux>0?1:-1,dy=uy/Math.abs(ux),drop=res*Math.sqrt(1+dy*dy)*t;
+    for(let c=sx>0?W-1:0;c>=0&&c<W;c-=sx){const cu=c+sx,inC=cu>=0&&cu<W;for(let j=0;j<H;j++){const yy=j+dy;let up;
+      if(inC&&yy>=0&&yy<=H-1){const j0=Math.floor(yy),f=yy-j0;up=f>0?S[j0*W+cu]*(1-f)+S[(j0+1)*W+cu]*f:S[j0*W+cu]}else up=B?B(cu,yy):-1e9;
+      const v=up-drop,k=j*W+c,z=Zg[k];if(v>z){S[k]=v;SH[k]=v>z+tol?1:0}else{S[k]=z;SH[k]=0}}}}
+  else{const sy=uy>0?1:-1,dx=ux/Math.abs(uy),drop=res*Math.sqrt(1+dx*dx)*t;
+    for(let j=sy>0?H-1:0;j>=0&&j<H;j-=sy){const ju=j+sy,inR=ju>=0&&ju<H;for(let c=0;c<W;c++){const xx=c+dx;let up;
+      if(inR&&xx>=0&&xx<=W-1){const c0=Math.floor(xx),f=xx-c0;up=f>0?S[ju*W+c0]*(1-f)+S[ju*W+c0+1]*f:S[ju*W+c0]}else up=B?B(xx,ju):-1e9;
+      const v=up-drop,k=j*W+c,z=Zg[k];if(v>z){S[k]=v;SH[k]=v>z+tol?1:0}else{S[k]=z;SH[k]=0}}}}}
+// sombra en el suelo LiDAR: primero el relieve de toda la escena (MDT25, para las sombras de las montañas) y luego el LiDAR
+function lidSombra(alt,az){const{e0,n0,paso,nx,ny,z,escala}=TER;
+  if(!LTZ||LTZ.t!==TER){const Z=new Float32Array(nx*ny);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)Z[j*nx+i]=z[(ny-1-j)*nx+i]*escala;LTZ={t:TER,Z,S:new Float32Array(nx*ny),SH:new Uint8Array(nx*ny)}}
+  lsweep(LTZ.Z,nx,ny,paso,az,alt,LTZ.S,LTZ.SH,null);const[a,,,d]=LP.r,P=LID[ESC3].idx.paso,S=LTZ.S,yN=n0+(ny-1)*paso;
+  const B=(c,yy)=>{const x=(a+(c+.5)*P-e0)/paso,y=(yN-(d-(yy+.5)*P))/paso;if(x<0||y<0||x>nx-1||y>ny-1)return-1e9;const i=Math.min(nx-2,x|0),j=Math.min(ny-2,y|0),fx=x-i,fy=y-j,k=j*nx+i;
+    return(S[k]*(1-fx)+S[k+1]*fx)*(1-fy)+(S[k+nx]*(1-fx)+S[k+nx+1]*fx)*fy};
+  lsweep(LP.Z,LP.W,LP.H,P,az,alt,LP.S,LP.SH,B);return LP.SH}
+function lidTex(){const{alt,az}=sol3(),m=$('c3smod').value,[me,di]=dia3(),tk=m==='dia'?'d'+me+'-'+di:m+'|'+Math.round(alt*20)+'|'+Math.round(az*500);if(LP.tk===tk)return;LP.tk=tk;
+  const{W,H,M,nx,ny,nz}=LP,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),im=g.createImageData(W,H),D=im.data,R=Math.PI/180;
+  // v23: capa traslucida que solo oscurece (sombra y relieve); deja ver debajo los colores de usos y planeamiento. Bordes difuminados.
+  if(!LP.bd){const B=new Float32Array(W*H),F=40;for(let y=0;y<H;y++)for(let x=0;x<W;x++)B[y*W+x]=Math.min(1,Math.min(x,y,W-1-x,H-1-y)/F);LP.bd=B}
+  const bd=LP.bd,col=(q,a,s)=>{const o=4*q;if(M[q]!==2){D[o+3]=0;return}D[o]=s?28:20;D[o+1]=s?36:22;D[o+2]=s?62:30;D[o+3]=Math.max(0,Math.min(255,a*bd[q]))};
+  if(m==='dia'){const L=new Uint8Array(W*H);let n=0;for(let h=6;h<=21;h+=.5){const s=sol3(h);if(s.alt<4)continue;n++;const SH=lidSombra(s.alt*R,s.az);for(let q=0;q<W*H;q++)if(!SH[q])L[q]++}
+    for(let q=0;q<W*H;q++){const fr=n?L[q]/n:0;col(q,175*(1-fr),fr<.5)}}
+  else{const dia=alt>0,sx=Math.sin(az)*Math.cos(alt*R),sy=Math.cos(az)*Math.cos(alt*R),sz=Math.sin(alt*R),SH=dia&&m==='inst'&&alt>=1?lidSombra(alt*R,az):null;
+    for(let q=0;q<W*H;q++){if(!dia){col(q,0,0);continue}const lam=Math.max(0,nx[q]*sx+ny[q]*sy+nz[q]*sz),lit=lam>0&&!(SH&&SH[q]);col(q,lit?110*Math.max(0,.62-lam):140,!lit)}}
+  g.putImageData(im,0,0);LP.tex=cv}
+// v29: «volumen real LiDAR». Dentro de la ventana LiDAR la ciudad se dibuja con la superficie MDS02 de 2 m en 3D (como el
+// portal SOMBRAS: cada tejado con su altura, escalones, patios, pretiles y arboles), coloreada con las huellas de Catastro
+// (color de la variable elegida), con luz del sol y sombras reales calculadas sobre el propio LiDAR. Fuera, los prismas.
+const mdsOn=()=>$('c3mds').checked&&!!lidAct();
+// v29: en pantallas pequenas (moviles) la superficie en bruto no se ofrece: sube la memoria de ~750 a ~1.080 MB
+if(matchMedia('(max-width:700px)').matches){$('c3mds').checked=false;$('c3mds').closest('label').hidden=true}
+// huecos sin dato del LiDAR (costuras de las ventanas de origen): se rellenan con la celda valida mas cercana en la columna o la fila (hasta 12)
+function mdsZ(){if(LP.Zf)return LP.Zf;const{W,H,Z,M}=LP,Zf=Float32Array.from(Z),V=Uint8Array.from(M,t=>t===2?1:0);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=j*W+i;if(M[q]!==0)continue;
+    for(let t=1;t<=12;t++){const c=[[i,j-t],[i,j+t],[i-t,j],[i+t,j]].find(([x,y])=>x>=0&&y>=0&&x<W&&y<H&&M[y*W+x]===2);if(c){Zf[q]=Z[c[1]*W+c[0]];V[q]=1;break}}}
+  LP.V=V;return LP.Zf=Zf}
+// malla: cada celda de 2 m es una losa plana (de 0,2 a 1,8 m dentro de la celda) y el paso a la vecina, una pared de 0,4 m: tejados planos,
+// fachadas casi verticales y patios. Sin normales: deck sombrea cada cara (flatShading) con la luz del sol. Ventanas grandes: malla simple.
+function mdsMesh(){if(LP.mesh2)return LP.mesh2;const{W,H,r}=LP,Zf=mdsZ(),V=LP.V,[a,,,d]=r,P=LID[ESC3].idx.paso;let Po,Uv,Ix=[];
+  // cota de cada esquina de la losa: interpolada hacia las vecinas si el salto es menor de 1,5 m (cubiertas inclinadas, calles en
+  // cuesta, relieve); si es mayor, la losa queda plana y el salto es pared (fachada, patio, alero)
+  const T=1.5,zg=(i,j)=>Zf[Math.min(H-1,Math.max(0,j))*W+Math.min(W-1,Math.max(0,i))],
+    zv=(i,j,sx,sy)=>{const c=zg(i,j),x=zg(i+sx,j)-c,y=zg(i,j+sy)-c,xy=zg(i+sx,j+sy)-c,ox=Math.abs(x)<T,oy=Math.abs(y)<T;
+      return c+.4*(ox?x:0)+.4*(oy?y:0)+(ox&&oy&&Math.abs(xy)<T?.16*(xy-x-y):0)};
+  if(W*H<=450000){const GW=2*W,GH=2*H,o=[.1,.9];Po=new Float32Array(GW*GH*3);Uv=new Float32Array(GW*GH*2);
+    for(let v=0;v<GH;v++){const j=v>>1,y=d-(j+o[v&1])*P;for(let u=0;u<GW;u++){const i=u>>1,g=v*GW+u;Po[3*g]=a+(i+o[u&1])*P;Po[3*g+1]=y;Po[3*g+2]=zv(i,j,u&1?1:-1,v&1?1:-1);Uv[2*g]=(i+.5)/W;Uv[2*g+1]=(j+.5)/H}}
+    for(let v=0;v<GH-1;v++)for(let u=0;u<GW-1;u++){if(!(V[(v>>1)*W+(u>>1)]&&V[(v>>1)*W+((u+1)>>1)]&&V[((v+1)>>1)*W+(u>>1)]&&V[((v+1)>>1)*W+((u+1)>>1)]))continue;
+      const g=v*GW+u;Ix.push(g,g+GW,g+1,g+1,g+GW,g+GW+1)}}
+  else{const S=W*H>1.6e6?2:1,mx=Math.floor((W-1)/S)+1,my=Math.floor((H-1)/S)+1;Po=new Float32Array(mx*my*3);Uv=new Float32Array(mx*my*2);
+    for(let J=0;J<my;J++)for(let I=0;I<mx;I++){const i=I*S,j=J*S,v=J*mx+I;Po[3*v]=a+(i+.5)*P;Po[3*v+1]=d-(j+.5)*P;Po[3*v+2]=Zf[j*W+i];Uv[2*v]=(i+.5)/W;Uv[2*v+1]=(j+.5)/H}
+    const m=(I,J)=>V[J*S*W+I*S];for(let J=0;J<my-1;J++)for(let I=0;I<mx-1;I++)if(m(I,J)&&m(I+1,J)&&m(I,J+1)&&m(I+1,J+1)){const v=J*mx+I;Ix.push(v,v+mx,v+1,v+1,v+mx,v+mx+1)}}
+  return LP.mesh2={attributes:{positions:{value:Po,size:3},texCoords:{value:Uv,size:2}},indices:{value:new Uint32Array(Ix),size:1}}}
+// edificios de Catastro que tocan la ventana (para colorear la superficie y para el tooltip)
+function mdsBld(){if(LP.bi)return LP.bi;const[a,b,c,d]=LP.r;LP.bi=BLD.filter(e=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of e.p){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}e.bb=[x0,y0,x1,y1];return x1>a&&x0<c&&y1>b&&y0<d});return LP.bi}
+const colB=b=>modo3()!=='todo'&&b.s!==sec3()?[208,212,217]:color3(b);
+function mdsTex(ck){ck+=osmOn()?'|o':'';const{alt,az}=sol3(),m=$('c3smod').value,[me,di]=dia3(),tk=(m==='dia'?'d'+me+'-'+di:m+'|'+Math.round(alt*20)+'|'+Math.round(az*500))+'|'+ck;if(LP.tk2===tk)return;LP.tk2=tk;
+  const{W,H,M,Z,nx,ny,nz,r}=LP,[a,,,d]=r,P=LID[ESC3].idx.paso,R=Math.PI/180;
+  // v30: textura a 1 m (K=2 píxeles por celda LiDAR de 2 m) si cabe en 4096 px: bordes de huellas, calles y aceras más finos.
+  // La luz y la sombra siguen en la rejilla de 2 m; los colores (Catastro, OSM) se pintan a la resolución fina.
+  const K=LP.K||(LP.K=2*W<=4096&&2*H<=4096?2:1),WK=W*K,HK=H*K,PK=P/K;
+  if(LP.fk!==ck){LP.fk=ck;const cf=document.createElement('canvas');cf.width=WK;cf.height=HK;const g=cf.getContext('2d');
+    const tr=ring=>ring.forEach(([x,y],i)=>{const u=(x-a)/PK,w=(d-y)/PK;i?g.lineTo(u,w):g.moveTo(u,w)});
+    for(const b of mdsBld()){const c=colB(b);g.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;g.beginPath();
+      for(const ring of b.hp?[b.p,...b.hp]:[b.p]){tr(ring);g.closePath()}g.fill('evenodd');g.lineWidth=1.5*K;g.strokeStyle=g.fillStyle;g.stroke()}
+    LP.F=g.getImageData(0,0,WK,HK).data;LP.FO=null;
+    if(osmOn()){const co=document.createElement('canvas');co.width=WK;co.height=HK;const h=co.getContext('2d'),[,b0,c0]=r;
+      const tr2=ring=>ring.forEach(([x,y],i)=>{const u=(x-a)/PK,w=(d-y)/PK;i?h.lineTo(u,w):h.moveTo(u,w)});
+      for(const u of OSM){if(!u.r[0].some(q=>q[0]>a-50&&q[0]<c0+50&&q[1]>b0-50&&q[1]<d+50))continue;h.fillStyle=`rgb(${OCOL[u.c]})`;h.beginPath();for(const ring of u.r){tr2(ring);h.closePath()}h.fill('evenodd')}
+      LP.FO=h.getImageData(0,0,WK,HK).data}
+    if(!LP.ag){const A=new Float32Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=j*W+i;A[q]=M[q]===2?Z[q]-zT(a+(i+.5)*P,d-(j+.5)*P):0}LP.ag=A}}
+  const F=LP.F,FO=LP.FO,A=LP.ag,cv=document.createElement('canvas');cv.width=WK;cv.height=HK;const g=cv.getContext('2d'),im=g.createImageData(WK,HK),D=im.data;
+  // f: luz (0..1); s: 1 si en sombra. Colores: huella de Catastro con su color; fuera de huella, arbolado o volumen sin catastro
+  // (verde, por la altura LiDAR), si no lo que diga OSM (calzada, acera, agua...) y si no, suelo (crema)
+  const V=LP.V||(mdsZ(),LP.V),px=(Q,q,f,s)=>{const o=4*Q;if(!V[q]){D[o+3]=0;return}let c;if(F[o+3]>127)c=[F[o],F[o+1],F[o+2]];else if(A[q]>2.5)c=[118,150,96];else if(FO&&FO[o+3]>127)c=[FO[o],FO[o+1],FO[o+2]];else c=[232,226,212];
+    D[o]=c[0]*f*(s?.7:1)+(s?10:0);D[o+1]=c[1]*f*(s?.76:1)+(s?16:0);D[o+2]=c[2]*f*(s?.92:1)+(s?40:0);D[o+3]=255};
+  const todo=fn=>{for(let J=0;J<HK;J++){const j=(J/K)|0;for(let I=0;I<WK;I++){const q=j*W+((I/K)|0);fn(J*WK+I,q)}}};
+  if(m==='dia'){const L=new Uint8Array(W*H);let n=0;for(let h=6;h<=21;h+=.5){const s=sol3(h);if(s.alt<4)continue;n++;const SH=lidSombra(s.alt*R,s.az);for(let q=0;q<W*H;q++)if(!SH[q])L[q]++}
+    todo((Q,q)=>{const fr=n?L[q]/n:0;px(Q,q,.55+.45*fr,fr<.35)})}
+  else{const SH=alt>=1&&m==='inst'?lidSombra(alt*R,az):null;todo((Q,q)=>px(Q,q,SH&&SH[q]?.62:1,SH&&SH[q]))}
+  g.putImageData(im,0,0);LP.tex2=cv}
+// tooltip y clic sobre la superficie LiDAR: el edificio de Catastro bajo el punto
+function bAt(co){if(!co||!LP?.bi)return null;const[lo0,la0]=M3.origen_lonlat,k=6378137*Math.PI/180,x=(co[0]-lo0)*k*Math.cos(la0*Math.PI/180),y=(co[1]-la0)*k;
+  const den=(R,x,y)=>{let c=false;for(let i=0,j=R.length-1;i<R.length;j=i++){const[xi,yi]=R[i],[xj,yj]=R[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+  for(const b of LP.bi){const q=b.bb;if(x<q[0]-1||x>q[2]+1||y<q[1]-1||y>q[3]+1)continue;if(den(b.p,x,y)&&!(b.hp||[]).some(h=>den(h,x,y)))return b}return null}
+const pick3=i=>i&&i.layer&&i.layer.id==='lidar'?{...i,object:bAt(i.coordinate)}:i;
+function lid3(ck){if(!lidOk())return[];const L=LID[ESC3],r=lidRect(),k=ESC3+'|'+r.join();
+  if(!LP||LP.k!==k){LP={k,carga:1};cargaLid(L,r,k);return[]}
+  if(LP.carga)return[];
+  if($('c3mds').checked){mdsTex(ck);return[new deck.SimpleMeshLayer({id:'lidar',data:[0],mesh:mdsMesh(),texture:LP.tex2,getPosition:[0,0,0],getColor:[255,255,255],coordinateSystem:deck.COORDINATE_SYSTEM.METER_OFFSETS,
+    coordinateOrigin:M3.origen_lonlat,material:{ambient:.5,diffuse:.62,shininess:1,specularColor:[0,0,0]},pickable:true,textureParameters:{minFilter:'linear',magFilter:'nearest',mipmapFilter:'linear'}})]}
+  lidTex();
+  return[new deck.SimpleMeshLayer({id:'lidar',data:[0],mesh:LP.mesh,texture:LP.tex,getPosition:[0,0,0],getColor:[255,255,255],coordinateSystem:deck.COORDINATE_SYSTEM.METER_OFFSETS,coordinateOrigin:M3.origen_lonlat,
+    material:false,textureParameters:{minFilter:'linear',magFilter:'linear',mipmapFilter:'linear'},parameters:{depthWriteEnabled:false,depthBias:-40,depthBiasSlopeScale:-4}})]}
+function casco(P){P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),L=[],U=[];
+  for(const p of P){while(L.length>1&&x(L[L.length-2],L[L.length-1],p)<=0)L.pop();L.push(p)}
+  for(let i=P.length-1;i>=0;i--){const p=P[i];while(U.length>1&&x(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)}
+  return L.slice(0,-1).concat(U.slice(0,-1))}
+// v22: sombra exacta de cada edificio. Si la huella es convexa basta la envolvente de la huella y su proyeccion; si no
+// (L, U, patios), la sombra es la huella mas la proyeccion mas lo que barre cada pared (sin rellenar los entrantes).
+// En «Acumuladas en el día» se usa la envolvente, para que las piezas no se oscurezcan dos veces.
+function convexo(p){let sg=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],c=p[(i+2)%p.length],
+  x=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(Math.abs(x)<.05)continue;const t=Math.sign(x);if(sg&&t!==sg)return false;sg=t}return true}
+function somb1(alt,az,exacta){const out=[];let proy,zq;
+  if(!TER){const k=1/Math.tan(alt*Math.PI/180),ux=-Math.sin(az)*k,uy=-Math.cos(az)*k;proy=(b,q)=>[q[0]+ux*b.h,q[1]+uy*b.h];zq=()=>.2}
+  else{const t=Math.tan(alt*Math.PI/180),sx=-Math.sin(az),sy=-Math.cos(az);
+    // con relieve: la sombra cae sobre el plano tangente al terreno en el edificio (pendiente local), y se corta a 600 m
+    proy=(b,q)=>{const[cx,cy]=b.c,[gx,gy]=b.g,den=Math.max(t+gx*sx+gy*sy,.15*t),H=Math.max(0,b.z0+b.h-(b.z0+gx*(q[0]-cx)+gy*(q[1]-cy))),L=Math.min(600,H/den);return[q[0]+L*sx,q[1]+L*sy]};
+    zq=(b,x,y)=>b.z0+b.g[0]*(x-b.c[0])+b.g[1]*(y-b.c[1])+1.2}
+  const lr=lidAct();
+  for(const b of bld3()){if(lr){const c=b.c||b.p[0];if(c[0]>lr[0]&&c[0]<lr[2]&&c[1]>lr[1]&&c[1]<lr[3])continue}
+    const S2=b.p.map(q=>proy(b,q)),Z=q=>[q[0],q[1],zq(b,q[0],q[1])];
+    if(b.cv===undefined)b.cv=convexo(b.p);
+    if(!exacta||b.cv){const P=[];b.p.forEach((q,i)=>P.push([q[0],q[1]],S2[i]));out.push(casco(P).map(Z));continue}
+    out.push(b.p.map(Z),S2.map(Z));
+    for(let i=0;i<b.p.length;i++){const j=(i+1)%b.p.length;out.push([b.p[i],b.p[j],S2[j],S2[i]].map(Z))}}
+  return out}
+let SOMB=[],SDIA={k:'',v:[],n:0},SALPHA=150;
+function salida3(){let sal=null,pue=null;for(let h=4;h<=22;h+=1/12){const a=sol3(h).alt;if(a>0&&sal==null)sal=h;if(a>0)pue=h}return[sal,pue]}
+const hm=h=>String(Math.floor(h+1e-6)).padStart(2,'0')+':'+String(Math.round((h-Math.floor(h+1e-6))*60)%60).padStart(2,'0');
+function sombras3(){const {alt,az}=sol3(),m=$('c3smod').value;SOMB=[];
+  if(m==='dia'){const[me,di]=dia3(),k=me+'-'+di+modo3()+sec3()+!!TER+(lidAct()||'');
+    if(SDIA.k!==k){const v=[],paso=modo3()==='sola'?.5:1;let n=0;for(let h=6;h<=21;h+=paso){const s=sol3(h);if(s.alt<4)continue;n++;for(const p of somb1(s.alt,s.az))v.push(p)}SDIA={k,v,n}}
+    SOMB=SDIA.v;SALPHA=Math.max(18,Math.round(255*(1-Math.pow(.25,1/Math.max(1,SDIA.n)))));return alt}
+  SALPHA=150;if(m==='no'||alt<4)return alt;SOMB=somb1(alt,az,true);return alt}
+function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSETS,v=JSON.stringify(par())+$('c3col').value+$('mvar').value+$('amb').value+$('refA').value+JSON.stringify(MIA)+$('unc').value+(MC?MC.p50:'');
+  return[new deck.SolidPolygonLayer({id:'suelo',data:[(c=>[[c[0]-15000,c[1]-15000],[c[2]+15000,c[1]-15000],[c[2]+15000,c[3]+15000],[c[0]-15000,c[3]+15000]])(M3.caja_m||[-9000,-5000,15000,9000])],getPolygon:d=>d.map(q=>[q[0],q[1],TER?-1:0]),coordinateSystem:CS,coordinateOrigin:O,getFillColor:TER?[178,201,219]:[226,229,232],parameters:{depthWriteEnabled:!!TER}}),
+    ...(!TER&&USO&&$('c3uso').checked?[new deck.SolidPolygonLayer({id:'usos',data:USO,getPolygon:u=>u.r,getFillColor:u=>UCOL[u.c],coordinateSystem:CS,coordinateOrigin:O,material:false,parameters:{depthWriteEnabled:false}})]:[]),
+    ...(MESH?[new deck.SimpleMeshLayer({id:'terreno',data:[0],mesh:MESH,texture:textura3(),getPosition:[0,0,0],getColor:[255,255,255],coordinateSystem:CS,coordinateOrigin:O,
+      material:{ambient:.55,diffuse:.6,shininess:1,specularColor:[0,0,0]}})]:[]),
+    ...(MESH&&USO3&&$('c3uso').checked?[new deck.SolidPolygonLayer({id:'usos3',data:USO3,getPolygon:u=>u.r,getFillColor:u=>UCOL[u.c],coordinateSystem:CS,coordinateOrigin:O,material:false,
+      parameters:{depthWriteEnabled:false,depthBias:-40,depthBiasSlopeScale:-4}})]:[]),
+    ...(!TER&&osmOn()?[new deck.SolidPolygonLayer({id:'osm',data:OSM,getPolygon:u=>u.r,getFillColor:u=>OCOL[u.c],coordinateSystem:CS,coordinateOrigin:O,material:false,parameters:{depthWriteEnabled:false}})]:[]),
+    ...(MESH&&OSM3&&osmOn()?[new deck.SolidPolygonLayer({id:'osm3',data:OSM3,getPolygon:u=>u.r,getFillColor:u=>OCOL[u.c],coordinateSystem:CS,coordinateOrigin:O,material:false,
+      parameters:{depthWriteEnabled:false,depthBias:-60,depthBiasSlopeScale:-5}})]:[]),
+    ...lid3(v+modo3()+sec3()),
+    ...(ARB&&ARB.length&&osmOn()?[new deck.ColumnLayer({id:'arboles',data:lidAct()?ARB.filter(t=>t[0]<LP.r[0]||t[0]>LP.r[2]||t[1]<LP.r[1]||t[1]>LP.r[3]):ARB,diskResolution:8,radius:2.4,extruded:true,
+      getPosition:t=>[t[0],t[1],zT(t[0],t[1])],getElevation:t=>t[2]||6,getFillColor:[92,134,76],coordinateSystem:CS,coordinateOrigin:O,material:{ambient:.5,diffuse:.6,shininess:1,specularColor:[0,0,0]}})]:[]),
+    new deck.SolidPolygonLayer({id:'sombra',data:SOMB,getPolygon:d=>d,parameters:{depthWriteEnabled:false},updateTriggers:{getFillColor:SALPHA},coordinateSystem:CS,coordinateOrigin:O,getFillColor:$('c3smod').value==='dia'?[38,50,72,SALPHA]:[146,156,170]}),
+    ...(ROT&&ROT.length&&ROTV&&osmOn()?[new deck.TextLayer({id:'calles',data:ROT,getText:d=>d.t,getPosition:d=>[d.x,d.y,TER?zT(d.x,d.y)+1.2:.6],getAngle:d=>d.a,
+      billboard:false,sizeUnits:'meters',getSize:8,sizeMinPixels:11,sizeMaxPixels:24,characterSet:'auto',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontWeight:600,
+      getColor:[34,34,40],fontSettings:{sdf:true},outlineWidth:4,outlineColor:[255,255,255,230],coordinateSystem:CS,coordinateOrigin:O,
+      parameters:{depthWriteEnabled:false,depthBias:-80,depthBiasSlopeScale:-6}})]:[]),
+    new deck.PolygonLayer({id:'edif',data:bldV(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
+      material:{ambient:.45,diffuse:.55,shininess:8,specularColor:[40,40,40]},updateTriggers:{getFillColor:v+modo3()+sec3()}}),
+    ...(FI<0?[]:[new deck.PathLayer({id:'limite',data:lim3(),getPath:d=>d,getColor:[255,196,0],getWidth:3,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})])]}
+// v22: la luz viene del sol de la fecha y hora elegidas; en «En un instante», sombras reales (mapa de sombras de deck.gl):
+// caen sobre el suelo, el relieve, los tejados y las fachadas. «Acumuladas en el día» sigue con las huellas de sombra.
+let FX3=null,FXk='';
+function efecto3(){const{alt,az}=sol3(),m=$('c3smod').value,dia=alt>2,somb=dia&&m==='inst',k=[Math.round(alt*2),Math.round(az*90),somb].join();
+  if(FX3&&FXk===k)return FX3;FXk=k;
+  const c=Math.cos(alt*Math.PI/180),dir=dia?[-Math.sin(az)*c,-Math.cos(az)*c,-Math.sin(alt*Math.PI/180)]:[-1,3,-3],
+    cal=dia?Math.min(1,alt/25):0,col=[255,Math.round(226+24*cal),Math.round(196+44*cal)];
+  FX3=new deck.LightingEffect({a:new deck.AmbientLight({color:[255,255,255],intensity:dia?.55:.75}),
+    d:new deck.DirectionalLight({color:dia?col:[200,210,230],intensity:dia?.95:.35,direction:dir,_shadow:false})});
+  FX3.shadowColor=[18,28,52,.55];return FX3}
+function luz3(){const alt=sombras3(),noche=alt<=0;if(DK)DK.setProps({effects:[efecto3()]});
+  const hh=+$('c3h').value,[me,di]=dia3(),[sa,pu]=salida3(),{az}=sol3(),dia=$('c3smod').value==='dia';$('o_c3h').textContent=hm(hh);
+  $('o_c3d').textContent=new Date(Date.UTC(2026,me,di)).toLocaleDateString('es-ES',{day:'numeric',month:'long',timeZone:'UTC'});
+  for(const q of document.querySelectorAll('.q3 button'))q.setAttribute('aria-pressed',q.dataset.q===me+'-'+di);
+  $('sol3').textContent=sa==null?'':`Sale el sol a las ${hm(sa)} y se pone a las ${hm(pu)}`+(alt>0?` · ahora a ${alt.toFixed(0)}° de altura, rumbo ${(az*180/Math.PI).toFixed(0)}°`:'');
+  $('n3').textContent=dia?`Sombra acumulada del ${$('o_c3d').textContent}: se superponen las sombras de cada ${modo3()==='sola'?'media hora':'hora'} con el sol a más de 4°; cuanto más oscuro, más horas de sombra (el control de hora no cuenta en este modo). `+(TER?'Edificios apoyados en el relieve (MDT25 del IGN); las sombras siguen la pendiente local. ':'Suelo plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.':(noche?'El sol está bajo el horizonte a esta hora. ':alt<4?`Sol a ${alt.toFixed(0)}° (casi en el horizonte): sombras no dibujadas. `:`Sol a ${alt.toFixed(0)}° sobre el horizonte. `)+'Sombras sobre el suelo, calculadas con la posición del sol; no se dibujan las que caen sobre otros edificios. '+'Huellas de Catastro; cada edificio, partido en sus cuerpos de distinta altura y con sus patios según el LiDAR de 2 m. '+(TER?'Edificios apoyados en el relieve (MDT25 del IGN, malla de 25 m); cada sombra sigue la pendiente del terreno junto a su edificio, y el relieve no proyecta sombra propia (Anaga al atardecer, por ejemplo). ':'El suelo es plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.';
+  if(lidAct())$('n3').textContent+=` Alrededor de la sección (${((LP.r[2]-LP.r[0])/1000).toFixed(1).replace('.',',')} × ${((LP.r[3]-LP.r[1])/1000).toFixed(1).replace('.',',')} km), el suelo es la superficie LiDAR de 2 m (MDS02 del PNOA, 2ª cobertura): ${dia?'las horas de sombra':'la sombra'} de edificios, árboles, muros y relieve se calcula${dia?'n':''} sobre ella, también la que cae sobre tejados y patios; los edificios dibujados son los del Catastro.`;
+  if(osmOn())$('n3').textContent+=' Calles, aceras, agua, parques y árboles de OpenStreetMap (© colaboradores de OSM, ODbL): la calzada tiene un ancho según la clase de vía y la acera solo sale donde está cartografiada; donde hay LiDAR, la copa de los árboles ya está en la superficie.'+(ROT&&ROT.length?' Al acercarte salen los nombres de las calles (OSM); también se puede buscar una calle en el buscador de secciones.':'');
+  if(COB&&TER&&$('c3cob').checked)$('n3').textContent+=' Fuera de la ciudad, cobertura del suelo del SIOSE de alta resolución 2020 (IGN): bosque, matorral, cultivos, lava; en cada polígono, la cobertura que ocupa más superficie.';
+  if(USO&&$('c3uso').checked)$('n3').textContent+=ESC3==='SC_LL'?' Suelo entre edificios: calificación del planeamiento vigente (PGO de Santa Cruz y de La Laguna, SIPU). El gris es viario; lo que no cubre ningún plan (Anaga, fuera del PGO de Santa Cruz) queda con '+(COB&&$('c3cob').checked?'la cobertura del SIOSE.':'el color del terreno.'):` Suelo entre edificios: calificación del planeamiento vigente, sistematizado en el SIPU (${ESCS?.[ESC3]?.plan||'plan general'}). El gris es suelo urbano sin zona asignada, en la práctica calle; lo que no cubre el plan queda con ${COB&&$('c3cob').checked?'la cobertura del SIOSE (también el suelo rústico)':'el color del terreno'}.`}
+function leyenda3(){const m=$('c3col').value;let h='';$('c3varb').hidden=m!=='var';if(m==='var')vclases();
+  if(m==='prio'){const muy=BLD.filter(b=>!b.pt&&res[b.s]?.q==='1');h=Q.map((x,i)=>`<span><i style="background:${x.c}"></i>${x.t}</span>`).join('')+`<span>Muy alta: ${fmt(muy.length)} edificios, ${fmt(muy.reduce((a,b)=>a+b.viv,0))} viviendas</span>`}
+  if(m==='rob')h=RB.map(x=>`<span><i style="background:${x.k?x.c:'#D6D2C8'}"></i>${x.t}</span>`).join('');
+  if(m==='cambio')h=CH.map(x=>`<span><i style="background:${x.k==='eq'?'#D6D2C8':x.c}"></i>${x.t}</span>`).join('')+`<span>Referencia A: ${esc(refNom())}</span>`;
+  if(m==='sol')h=`<span><i style="background:#fff5c8"></i>0 h</span><span><i style="background:#f0703c"></i>≈4 h</span><span><i style="background:#b2182b"></i>7 h de sol de tarde (más calor)</span>`;
+  if(m==='svf')h=`<span><i style="background:#3f007d"></i>Calle cerrada (SVF bajo: retiene calor de noche)</span><span><i style="background:#f7f7fb"></i>Abierta</span>`;
+  if(m==='anio')h=ANIO.map(a=>`<span><i style="background:${a[3]}"></i>${a[2]}</span>`).join('');
+  if(m==='var')h=`<span><b>${esc(vcur().t)}</b> (cada edificio toma el valor de su sección; los no residenciales, más claros)</span>`+vleg();
+  if(modo3()!=='todo'){const i=sec3(),r=res.find(x=>x.s===S[i]),bs=BLD.filter(b=>b.s===i&&!b.pt);
+    h=`<span><b>${esc(nombre(i))}</b> (sección ${esc(S[i].CUSEC)}, límite en amarillo)${r?': '+Q[+r.q-1].t.split(':')[0].toLowerCase():''} · ${fmt(bs.length)} edificios, ${fmt(bs.reduce((a,b)=>a+b.viv,0))} viviendas${r&&r.h.length?' · peligros: '+r.h.map(k=>HZ[k]).join(', '):''}</span>`+h}
+  h+='<span><i style="background:#bec3c8"></i>Sin dato</span>';
+  const cb=COB&&TER&&$('c3cob').checked;
+  if(osmOn())h+='<br><span style="opacity:.85">OpenStreetMap:</span>'+Object.keys(OCOL).filter(k=>OSM.some(u=>u.c===k)).map(k=>`<span><i style="background:rgb(${OCOL[k]})"></i>${OTXT[k]}</span>`).join('')+(ARB&&ARB.length?`<span><i style="background:rgb(92,134,76);border-radius:50%"></i>Árbol (${fmt(ARB.length)})</span>`:'');
+  if(USO&&$('c3uso').checked)h+='<br><span style="opacity:.85">Suelo:</span>'+['viario','libre','equipamiento','residencial','actividad',...(cb?[]:['rustico_protegido','rustico_agrario'])].map(k=>`<span><i style="background:rgb(${UCOL[k]})"></i>${UTXT[k]}</span>`).join('');
+  if(cb)h+='<br><span style="opacity:.85">Cobertura (SIOSE 2020):</span>'+COB.m.clases.map((k,i)=>COB.m.porcentaje[k]>=.5?`<span><i style="background:rgb(${COB.m.colores[i]})"></i>${COB.m.textos[i]}</span>`:'').join('');
+  $('leg3').innerHTML=h}
+let rafp=0;function pinta3(){if(!DK||rafp||cargando3)return;if(esc3(sec3())!==ESC3){cambia3();return}nota3();rafp=requestAnimationFrame(()=>{rafp=0;luz3();DK.setProps({layers:capas3()});leyenda3()})}
+function tip3({object:b}){if(!b)return null;const s=S[b.s];
+  return{html:`<b>${esc(s?nombre(b.s):'')}</b><br>${esc(s?s.CUSEC:'')} · ${s?MUN[s.CUSEC.slice(0,5)]:''} · toca para elegir esta sección<br>${b.pt?'Otro cuerpo del mismo edificio (altura distinta, según el LiDAR)':b.res?fmt(b.viv)+' viviendas':'No residencial'} · ${b.anio??'año s. d.'}<br>Altura ${b.h.toFixed(0)} m${TER?' · suelo a '+b.z0.toFixed(0)+' m':''}${b.af===0?' (LiDAR)':b.af===2?' (plantas × 3 m)':''}<br>Sol de tarde en fachada: ${b.sol==null?'s. d.':b.sol.toFixed(1).replace('.',',')+' h'} · SVF: ${b.svf==null?'s. d.':b.svf.toFixed(2).replace('.',',')}`,
+    style:{background:'#fff',color:'#1B1B24',borderRadius:'8px',fontSize:'13px',padding:'8px 10px',fontFamily:'Hanken Grotesk,sans-serif'}}}
+// --- escenas 3D: SC-LL (ficheros en la raiz, con relieve y planeamiento) y una por municipio en 3d/<INE>/ ---
+let ESC3=null,ESCS=null;const ESCC={};
+const esc3=i=>{const m=S[i]?.CUSEC.slice(0,5);if(!m||m==='38038'||m==='38023')return'SC_LL';if(ESCS&&ESCS[m])return m;return fuera3(i)?ESC3||'SC_LL':'SC_LL'};
+const escNom=k=>k==='SC_LL'?'Santa Cruz y La Laguna':ESCS?.[k]?.nombre||k;
+async function trae3(u,txt){const L=$('load3'),r=await fetch(vq(u));if(!r.ok)throw new Error(u+' ('+r.status+')');const rd=r.body.getReader();let n=0,ch=[];
+  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;L.textContent=`${txt} ${(n/1e6).toFixed(1).replace('.',',')} MB`}
+  return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()))}
+async function escena3(k){const L=$('load3');L.style.display='';
+  if(ESCC[k]){({M3,BLD,TER,MESH,USO,USO3,TEX,COB,OSM,OSM3,ARB,ROT}=ESCC[k])}
+  else{const b=k==='SC_LL'?'':ESCS[k].ruta,J=await trae3(b+'edificios.json',`Cargando ${escNom(k)}…`);
+    M3=J.meta;TER=null;MESH=null;USO=null;USO3=null;TEX=null;COB=null;OSM=null;OSM3=null;ARB=null;ROT=null;
+    // v22: e[13] patios interiores (huecos) y e[14]=1 en las partes secundarias de un edificio (sin viviendas; no se cuentan como edificio)
+    const par2=a=>{const p=[];for(let i=0;i<a.length;i+=2)p.push([a[i],a[i+1]]);return p};
+    BLD=J.edificios.map(e=>({s:e[0],p:par2(e[1]),hp:e[13]?e[13].map(par2):null,pt:e[14]?1:0,h:Math.max(2.5,e[2]||3),viv:e[3]||0,anio:e[4],res:e[5],sol:e[6],svf:e[8],af:e[10]}));
+    const hay=q=>k==='SC_LL'||ESCS?.[k]?.[q];
+    if(hay('suelo'))try{L.textContent='Cargando usos del suelo…';const ru=await fetch(vq(b+'suelo.json'));if(ru.ok){const U=await ru.json();
+        USO=U.poligonos.map(p=>({c:U.meta.categorias[p[0]],r:p.slice(1).map(a=>{const q=[];for(let i=0;i<a.length;i+=2)q.push([a[i],a[i+1]]);return q})}))}}catch(e){USO=null;console.warn('Sin usos del suelo:',e.message)}
+    if(hay('osm3d'))try{const ro=await fetch(vq(b+'osm3d.json'));if(ro.ok){L.textContent='Cargando calles y árboles (OSM)…';const U=await ro.json();
+        if(String(U.meta.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('otro origen');
+        OSM=U.poligonos.map(p=>({c:U.meta.categorias[p[0]],r:p.slice(1).map(a=>{const q=[];for(let i=0;i<a.length;i+=2)q.push([a[i],a[i+1]]);return q})}));
+        ARB=[];for(let i=0;i<U.arboles.length;i+=3)ARB.push([U.arboles[i],U.arboles[i+1],U.arboles[i+2]]);
+        ROT=null;if(U.calles){const N=U.calles.nombres,r=U.calles.rotulos;ROT=[];for(let i=0;i<r.length;i+=4)ROT.push({t:N[r[i]],x:r[i+1],y:r[i+2],a:r[i+3]})}}}catch(e){OSM=null;ARB=null;ROT=null;console.warn('Sin OSM 3D:',e.message)}
+    if(hay('relieve'))try{const rm=await fetch(vq(b+'terreno.json'));
+      if(rm.ok){L.textContent='Cargando relieve…';TER=await rm.json();const{nx,ny}=TER;
+        if(String(TER.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('el relieve no tiene el origen de los edificios');
+        // la malla viene en PNG sin perdida (cota en dm = R*256+G, fila 0 al norte); si no, en .bin (int16, fila 0 al sur)
+        const rp=await fetch(vq(b+'terreno.png'));
+        if(rp.ok){const bm=await createImageBitmap(await rp.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),cv=document.createElement('canvas');cv.width=nx;cv.height=ny;
+          const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);const d=g.getImageData(0,0,nx,ny).data;TER.z=new Uint16Array(nx*ny);
+          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const o=4*((ny-1-j)*nx+i);TER.z[j*nx+i]=d[o]*256+d[o+1]}}
+        else{const rb=await fetch(vq(b+'terreno.bin'));if(!rb.ok)throw new Error('sin malla');TER.z=new Int16Array(await rb.arrayBuffer())}
+        if(TER.z.length!==TER.nx*TER.ny)throw new Error('terreno.bin no cuadra');
+        for(const bl of BLD){let z0=1e9,cx=0,cy=0;for(const q of bl.p){z0=Math.min(z0,zT(q[0],q[1]));cx+=q[0];cy+=q[1]}cx/=bl.p.length;cy/=bl.p.length;
+          const d=TER.paso;bl.z0=z0;bl.c=[cx,cy];bl.g=[(zT(cx+d,cy)-zT(cx-d,cy))/(2*d),(zT(cx,cy+d)-zT(cx,cy-d))/(2*d)];bl.p=bl.p.map(q=>[q[0],q[1],z0]);if(bl.hp)bl.hp=bl.hp.map(r=>r.map(q=>[q[0],q[1],z0]))}
+        malla3();if(USO)drapea3();if(OSM)drapeaO()}}catch(e){TER=null;MESH=null;console.warn('Sin relieve:',e.message)}
+    if(TER&&hay('siose'))try{L.textContent='Cargando cobertura del suelo…';const rj=await fetch(vq(b+'siose.json')),ri=await fetch(vq(b+'siose.png'));
+      if(rj.ok&&ri.ok){const m=await rj.json();if(String(m.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('otro origen');
+        COB={m,img:await createImageBitmap(await ri.blob())}}}catch(e){COB=null;console.warn('Sin SIOSE:',e.message)}
+    ESCC[k]={M3,BLD,TER,MESH,USO,USO3,TEX,COB,OSM,OSM3,ARB,ROT}}
+  ESC3=k;LIM={i:-1,p:[]};B3k='';SDIA={k:'',v:[],n:0};LP=null;
+  lidIdx(k).then(()=>{$('c3lidw').hidden=!LID[k]?.idx;if(DK&&ESC3===k)pinta3()});$('c3lidw').hidden=!LID[k]?.idx;
+  $('c3amb').options[0].textContent=k==='SC_LL'?'Todo Santa Cruz y La Laguna':'Todo '+escNom(k);
+  $('n3cob').textContent=`Escena: ${escNom(k)} (${fmt(BLD.filter(b=>!b.pt).length)} edificios del Catastro). Al elegir una sección de otro municipio se carga el suyo; Santa Cruz y La Laguna van juntos. Luz y sombras del sol de la fecha y hora elegidas.`+(COB?' Fuera de la ciudad, cobertura del SIOSE 2020.':'')
+    +(TER?'':' Aquí el suelo es plano (sin relieve).')+(USO?'':' Sin planeamiento entre edificios en este municipio.')
+    +(BLD.some(b=>b.sol!=null)?'':' Sin horas de sol ni apertura al cielo en este municipio.');N3=$('n3cob').textContent;
+  L.style.display='none'}
+// v22: hay ciudad 3D en todo municipio con escena en 3d/escenas.json; fuera de Tenerife, solo donde ya se ha hecho
+const fuera3=i=>{const m=S[i]?.CUSEC.slice(0,5);return!!(m&&D?.islas?.Tenerife&&!D.islas.Tenerife.includes(m)&&!(ESCS&&ESCS[m]))};
+let N3='';const nota3=()=>{const i=sec3();if(fuera3(i))$('n3cob').textContent=`${zona(i)} (${ISL[i]}): este municipio aún no tiene ciudad 3D. Se sigue viendo ${escNom(ESC3)}.`;else if(N3)$('n3cob').textContent=N3};
+async function cambia3(){if(cargando3)return;if(fuera3(sec3())){nota3();return}const k=esc3(sec3());if(k===ESC3){nota3();return}cargando3=true;const prev=ESC3;
+  try{await escena3(k)}catch(e){console.warn('Escena 3D:',e.message);if(prev&&ESCC[prev])await escena3(prev);$('n3cob').textContent=`No se pudo cargar ${escNom(k)}: ${e.message}`}
+  cargando3=false;if(esc3(sec3())!==ESC3&&ESCC[esc3(sec3())])return cambia3();
+  if(DK){DK.setProps({layers:(luz3(),capas3())});leyenda3();enfoca3()}}
+async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3');
+  try{await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='deck.gl-9.3.11.min.js';sc.onload=ok;sc.onerror=ko;document.head.append(sc)});
+    try{const re=await fetch(vq('3d/escenas.json'));ESCS=re.ok?await re.json():null}catch(e){ESCS=null}
+    await escena3(esc3(sec3()));
+    DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,onViewStateChange:({viewState:w})=>{const z=w.zoom>=15.6;if(z!==ROTV){ROTV=z;if(ROT)setTimeout(()=>DK.setProps({layers:capas3()}),0)}},getTooltip:i=>tip3(pick3(i)),onClick:i=>{const b=pick3(i).object;if(!b)return;elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
+      effects:[efecto3()]});
+    cargando3=false;leyenda3();if(modo3()!=='todo')enfoca3();window.camara3=v=>DK.setProps({initialViewState:{maxPitch:80,...v}});
+    if(esc3(sec3())!==ESC3||fuera3(sec3()))cambia3();
+  }catch(e){L.style.display='';L.textContent='No se pudo cargar la vista 3D: '+e.message;cargando3=false}}
+function vista(v){const tres=v==='3d';$('v2d').setAttribute('aria-selected',!tres);$('v3d').setAttribute('aria-selected',tres);$('p2d').hidden=tres;$('p3d').hidden=!tres;
+  try{history.replaceState(null,'',tres?'#ciudad-3d':location.pathname+location.search)}catch(e){}if(tres){abrir3d();loc3()}}
+$('v2d').addEventListener('click',()=>vista('2d'));$('v3d').addEventListener('click',()=>vista('3d'));
+for(const id of ['c3col','c3mes','c3d','c3h','c3smod','c3uso','c3osm','c3cob','c3lid','c3mds'])$(id).addEventListener('input',pinta3);
+for(const q of document.querySelectorAll('.q3 button'))q.addEventListener('click',()=>{const[m,d]=q.dataset.q.split('-');$('c3mes').value=m;$('c3d').value=d;pinta3()});
+$('c3amb').addEventListener('input',()=>{pinta3();enfoca3()});
+$('loc3svg').addEventListener('click',e=>{const p=e.target.closest('path');if(p)elige(p.dataset.i)});
+$('tip').addEventListener('click',e=>{const b=e.target.closest('.ver3');if(!b)return;$('tip').style.display='none';vista('3d');elige(b.dataset.s)});
+$('c3play').addEventListener('click',()=>{if(juego){clearInterval(juego);juego=null;$('c3play').textContent='▶ Animar el día';return}
+  if($('c3smod').value!=='inst')$('c3smod').value='inst';
+  $('c3play').textContent='■ Parar';const el=$('c3h'),lento=matchMedia('(prefers-reduced-motion: reduce)').matches,[sa,pu]=salida3();
+  juego=setInterval(()=>{let v=+el.value+(lento?.5:1/6);if(sa!=null&&(v>pu||v<sa-.25))v=Math.max(+el.min,sa-.25);if(v>+el.max)v=+el.min;el.value=v;pinta3()},lento?1200:modo3()==='sola'?90:180)});
+}
+</script>
+</body>
+</html>
