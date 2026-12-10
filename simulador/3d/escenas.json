@@ -8,7 +8,9 @@
   ],
   "relieve": true,
   "suelo": true,
-  "lidar": true
+  "lidar": true,
+  "edificios": 66286,
+  "mb": 10.9
  },
  "38001": {
   "nombre": "Adeje",
@@ -17,8 +19,8 @@
   "municipios": [
    "38001"
   ],
-  "edificios": 5879,
-  "mb": 1.2,
+  "edificios": 9512,
+  "mb": 2.1,
   "origen_lonlat": [
    -16.742452,
    28.11477
@@ -27,7 +29,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Adeje",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38004": {
   "nombre": "Arafo",
@@ -36,8 +39,8 @@
   "municipios": [
    "38004"
   ],
-  "edificios": 3115,
-  "mb": 0.5,
+  "edificios": 4434,
+  "mb": 0.7,
   "origen_lonlat": [
    -16.412586,
    28.339582
@@ -46,7 +49,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de la Villa de Arafo por COTMAC 26/01/2005",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38005": {
   "nombre": "Arico",
@@ -55,8 +59,8 @@
   "municipios": [
    "38005"
   ],
-  "edificios": 5809,
-  "mb": 0.8,
+  "edificios": 7251,
+  "mb": 1.0,
   "origen_lonlat": [
    -16.473965,
    28.157254
@@ -65,7 +69,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Normas Subsidiarias de Arico por Pleno COTMAC el 12/08/1997",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38006": {
   "nombre": "Arona",
@@ -74,8 +79,8 @@
   "municipios": [
    "38006"
   ],
-  "edificios": 9699,
-  "mb": 1.6,
+  "edificios": 13679,
+  "mb": 2.5,
   "origen_lonlat": [
    -16.675726,
    28.057572
@@ -84,7 +89,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Arona, publicado el 03/08/1994 en el BOC 095/94",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38010": {
   "nombre": "Buenavista del Norte",
@@ -93,8 +99,8 @@
   "municipios": [
    "38010"
   ],
-  "edificios": 2674,
-  "mb": 0.4,
+  "edificios": 3328,
+  "mb": 0.5,
   "origen_lonlat": [
    -16.851137,
    28.35763
@@ -103,7 +109,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Buenavista del Norte",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38011": {
   "nombre": "Candelaria",
@@ -112,8 +119,8 @@
   "municipios": [
    "38011"
   ],
-  "edificios": 5327,
-  "mb": 0.8,
+  "edificios": 7129,
+  "mb": 1.1,
   "origen_lonlat": [
    -16.373916,
    28.36983
@@ -122,7 +129,8 @@
   "suelo": true,
   "plan": "Texto Refundido de Aprobación Definitiva de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de Candelaria",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38012": {
   "nombre": "Fasnia",
@@ -131,8 +139,8 @@
   "municipios": [
    "38012"
   ],
-  "edificios": 2064,
-  "mb": 0.3,
+  "edificios": 2636,
+  "mb": 0.4,
   "origen_lonlat": [
    -16.444964,
    28.232408
@@ -141,7 +149,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Fasnia",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38015": {
   "nombre": "Garachico",
@@ -150,8 +159,8 @@
   "municipios": [
    "38015"
   ],
-  "edificios": 2184,
-  "mb": 0.3,
+  "edificios": 2635,
+  "mb": 0.4,
   "origen_lonlat": [
    -16.762422,
    28.366963
@@ -160,7 +169,8 @@
   "suelo": true,
   "plan": "Aprobación definitiva de Plan General de Ordenación de Garachico",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38017": {
   "nombre": "Granadilla de Abona",
@@ -169,8 +179,8 @@
   "municipios": [
    "38017"
   ],
-  "edificios": 8431,
-  "mb": 1.3,
+  "edificios": 11997,
+  "mb": 1.9,
   "origen_lonlat": [
    -16.56578,
    28.093528
@@ -179,7 +189,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva Parcial de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de Granadilla de Abona",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38018": {
   "nombre": "La Guancha",
@@ -188,8 +199,8 @@
   "municipios": [
    "38018"
   ],
-  "edificios": 2292,
-  "mb": 0.3,
+  "edificios": 2695,
+  "mb": 0.4,
   "origen_lonlat": [
    -16.658764,
    28.379277
@@ -198,7 +209,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Adaptación al D.L. 1/2000 de Plan General de Ordenación de La Guancha",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38019": {
   "nombre": "Guía de Isora",
@@ -207,8 +219,8 @@
   "municipios": [
    "38019"
   ],
-  "edificios": 6434,
-  "mb": 0.9,
+  "edificios": 8200,
+  "mb": 1.3,
   "origen_lonlat": [
    -16.792101,
    28.204267
@@ -217,7 +229,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Guía de Isora",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38020": {
   "nombre": "Güímar",
@@ -226,8 +239,8 @@
   "municipios": [
    "38020"
   ],
-  "edificios": 8088,
-  "mb": 1.2,
+  "edificios": 10252,
+  "mb": 1.5,
   "origen_lonlat": [
    -16.40893,
    28.302715
@@ -236,7 +249,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Modo Parcial de Plan General de Ordenación de Güímar",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38022": {
   "nombre": "Icod de los Vinos",
@@ -245,8 +259,8 @@
   "municipios": [
    "38022"
   ],
-  "edificios": 9149,
-  "mb": 1.3,
+  "edificios": 11330,
+  "mb": 1.7,
   "origen_lonlat": [
    -16.707045,
    28.365441
@@ -255,7 +269,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Icod de Los Vinos",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38025": {
   "nombre": "La Matanza de Acentejo",
@@ -264,8 +279,8 @@
   "municipios": [
    "38025"
   ],
-  "edificios": 2772,
-  "mb": 0.4,
+  "edificios": 3565,
+  "mb": 0.5,
   "origen_lonlat": [
    -16.452475,
    28.44877
@@ -274,7 +289,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de La Matanza de Acentejo, publicado el 20/04/2004 en el BOC 075/04",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38026": {
   "nombre": "La Orotava",
@@ -283,8 +299,8 @@
   "municipios": [
    "38026"
   ],
-  "edificios": 12456,
-  "mb": 1.8,
+  "edificios": 15109,
+  "mb": 2.2,
   "origen_lonlat": [
    -16.525947,
    28.384729
@@ -293,7 +309,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Modo Parcial de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de La Orotava",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38028": {
   "nombre": "Puerto de la Cruz",
@@ -302,8 +319,8 @@
   "municipios": [
    "38028"
   ],
-  "edificios": 4302,
-  "mb": 0.7,
+  "edificios": 5562,
+  "mb": 1.0,
   "origen_lonlat": [
    -16.549877,
    28.40826
@@ -312,7 +329,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Puerto de la Cruz",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38031": {
   "nombre": "Los Realejos",
@@ -321,8 +339,8 @@
   "municipios": [
    "38031"
   ],
-  "edificios": 9744,
-  "mb": 1.4,
+  "edificios": 11396,
+  "mb": 1.7,
   "origen_lonlat": [
    -16.582654,
    28.382053
@@ -331,7 +349,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Los Realejos, publicado el 05/12/2025 en el BOC 242/25 y el 28/11/2025 en el BOP 144/25",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38032": {
   "nombre": "El Rosario",
@@ -340,8 +359,8 @@
   "municipios": [
    "38032"
   ],
-  "edificios": 4613,
-  "mb": 0.8,
+  "edificios": 6566,
+  "mb": 1.1,
   "origen_lonlat": [
    -16.348554,
    28.43159
@@ -350,7 +369,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Texto Refundido de las Normas Subsidiarias de El Rosario publicada el 10/01/1992 en el BOC 005/92",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38034": {
   "nombre": "San Juan de la Rambla",
@@ -359,8 +379,8 @@
   "municipios": [
    "38034"
   ],
-  "edificios": 2014,
-  "mb": 0.3,
+  "edificios": 2343,
+  "mb": 0.4,
   "origen_lonlat": [
    -16.641189,
    28.383374
@@ -369,7 +389,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Modo Parcial de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de San Juan de La Rambla",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38035": {
   "nombre": "San Miguel de Abona",
@@ -378,8 +399,8 @@
   "municipios": [
    "38035"
   ],
-  "edificios": 3470,
-  "mb": 0.6,
+  "edificios": 5432,
+  "mb": 1.0,
   "origen_lonlat": [
    -16.619937,
    28.071584
@@ -388,7 +409,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General Supletorio de San Miguel de Abona, publicado el 13/01/2026 en el BOC 007/26 y el 07/01/2026 en el BOP003/26",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38039": {
   "nombre": "Santa Úrsula",
@@ -397,8 +419,8 @@
   "municipios": [
    "38039"
   ],
-  "edificios": 3784,
-  "mb": 0.5,
+  "edificios": 4496,
+  "mb": 0.7,
   "origen_lonlat": [
    -16.492685,
    28.420225
@@ -407,7 +429,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva Parcial de Plan General de Ordenación de Santa Úrsula",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38040": {
   "nombre": "Santiago del Teide",
@@ -416,8 +439,8 @@
   "municipios": [
    "38040"
   ],
-  "edificios": 2164,
-  "mb": 0.4,
+  "edificios": 3168,
+  "mb": 0.6,
   "origen_lonlat": [
    -16.825546,
    28.258586
@@ -426,7 +449,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Modo Parcial de Adaptación Plena de Plan General de Ordenación de Santiago del Teide",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38041": {
   "nombre": "El Sauzal",
@@ -435,8 +459,8 @@
   "municipios": [
    "38041"
   ],
-  "edificios": 3106,
-  "mb": 0.5,
+  "edificios": 4035,
+  "mb": 0.6,
   "origen_lonlat": [
    -16.432157,
    28.467112
@@ -445,7 +469,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de El Sauzal por Pleno COTMAC el 01/10/2010",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38042": {
   "nombre": "Los Silos",
@@ -454,8 +479,8 @@
   "municipios": [
    "38042"
   ],
-  "edificios": 2160,
-  "mb": 0.3,
+  "edificios": 2520,
+  "mb": 0.4,
   "origen_lonlat": [
    -16.814661,
    28.366792
@@ -464,7 +489,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Los Silos por Acuerdo COTMAC 30/06/2004",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38043": {
   "nombre": "Tacoronte",
@@ -473,8 +499,8 @@
   "municipios": [
    "38043"
   ],
-  "edificios": 8026,
-  "mb": 1.2,
+  "edificios": 10368,
+  "mb": 1.6,
   "origen_lonlat": [
    -16.402899,
    28.484508
@@ -483,7 +509,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Adaptación Básica al D.L. 1/2000 del Plan General de Ordenación de Tacoronte, publicado el 23/08/2004 en el BOC 162/04 y el 27/08/2004 en el BOP 121/04",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38044": {
   "nombre": "El Tanque",
@@ -492,8 +519,8 @@
   "municipios": [
    "38044"
   ],
-  "edificios": 1486,
-  "mb": 0.2,
+  "edificios": 1984,
+  "mb": 0.3,
   "origen_lonlat": [
    -16.784097,
    28.346784
@@ -502,7 +529,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Normas Subsidiarias de Planeamiento de El Tanque",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38046": {
   "nombre": "Tegueste",
@@ -511,8 +539,8 @@
   "municipios": [
    "38046"
   ],
-  "edificios": 3513,
-  "mb": 0.5,
+  "edificios": 4747,
+  "mb": 0.7,
   "origen_lonlat": [
    -16.342366,
    28.516573
@@ -521,7 +549,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Tegueste, publicado el 03/12/2014 en el BOP 158/14",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38051": {
   "nombre": "La Victoria de Acentejo",
@@ -530,8 +559,8 @@
   "municipios": [
    "38051"
   ],
-  "edificios": 2953,
-  "mb": 0.4,
+  "edificios": 3398,
+  "mb": 0.5,
   "origen_lonlat": [
    -16.468152,
    28.431908
@@ -540,7 +569,8 @@
   "suelo": true,
   "plan": "Aprobación definitiva de Normas Subsidiarias de La Victoria",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "38052": {
   "nombre": "Vilaflor de Chasna",
@@ -549,8 +579,8 @@
   "municipios": [
    "38052"
   ],
-  "edificios": 1280,
-  "mb": 0.2,
+  "edificios": 1717,
+  "mb": 0.3,
   "origen_lonlat": [
    -16.650319,
    28.138912
@@ -559,7 +589,8 @@
   "suelo": true,
   "plan": "Aprobación Definitiva de Normas Subsidiarias de Vilaflor",
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "isla": "Tenerife"
  },
  "35001": {
   "nombre": "Agaete",
@@ -569,8 +600,8 @@
   "municipios": [
    "35001"
   ],
-  "edificios": 1885,
-  "mb": 0.3,
+  "edificios": 2281,
+  "mb": 0.4,
   "origen_lonlat": [
    -15.694487,
    28.091389
@@ -588,8 +619,8 @@
   "municipios": [
    "35002"
   ],
-  "edificios": 8641,
-  "mb": 1.2,
+  "edificios": 9585,
+  "mb": 1.5,
   "origen_lonlat": [
    -15.42667,
    27.882178
@@ -607,8 +638,8 @@
   "municipios": [
    "35003"
   ],
-  "edificios": 3266,
-  "mb": 0.7,
+  "edificios": 5856,
+  "mb": 1.3,
   "origen_lonlat": [
    -13.936985,
    28.400768
@@ -626,8 +657,8 @@
   "municipios": [
    "35004"
   ],
-  "edificios": 10315,
-  "mb": 1.4,
+  "edificios": 11296,
+  "mb": 1.8,
   "origen_lonlat": [
    -13.557323,
    28.968758
@@ -645,7 +676,7 @@
   "municipios": [
    "35005"
   ],
-  "edificios": 746,
+  "edificios": 915,
   "mb": 0.1,
   "origen_lonlat": [
    -15.65536,
@@ -664,8 +695,8 @@
   "municipios": [
    "35006"
   ],
-  "edificios": 10318,
-  "mb": 1.5,
+  "edificios": 11753,
+  "mb": 1.8,
   "origen_lonlat": [
    -15.522286,
    28.120513
@@ -683,7 +714,7 @@
   "municipios": [
    "35007"
   ],
-  "edificios": 518,
+  "edificios": 733,
   "mb": 0.1,
   "origen_lonlat": [
    -14.063198,
@@ -702,8 +733,8 @@
   "municipios": [
    "35008"
   ],
-  "edificios": 3312,
-  "mb": 0.5,
+  "edificios": 4099,
+  "mb": 0.6,
   "origen_lonlat": [
    -15.557116,
    28.111662
@@ -721,8 +752,8 @@
   "municipios": [
    "35009"
   ],
-  "edificios": 7897,
-  "mb": 1.1,
+  "edificios": 8987,
+  "mb": 1.3,
   "origen_lonlat": [
    -15.660619,
    28.129729
@@ -740,8 +771,8 @@
   "municipios": [
    "35010"
   ],
-  "edificios": 3529,
-  "mb": 0.6,
+  "edificios": 4746,
+  "mb": 0.8,
   "origen_lonlat": [
    -13.473954,
    29.144943
@@ -759,8 +790,8 @@
   "municipios": [
    "35011"
   ],
-  "edificios": 9383,
-  "mb": 1.4,
+  "edificios": 10845,
+  "mb": 1.7,
   "origen_lonlat": [
    -15.425844,
    27.918202
@@ -778,8 +809,8 @@
   "municipios": [
    "35012"
   ],
-  "edificios": 3922,
-  "mb": 0.7,
+  "edificios": 6900,
+  "mb": 1.4,
   "origen_lonlat": [
    -15.707723,
    27.810382
@@ -797,8 +828,8 @@
   "municipios": [
    "35013"
   ],
-  "edificios": 3979,
-  "mb": 0.5,
+  "edificios": 4681,
+  "mb": 0.7,
   "origen_lonlat": [
    -15.584537,
    28.106524
@@ -816,8 +847,8 @@
   "municipios": [
    "35014"
   ],
-  "edificios": 4840,
-  "mb": 1.0,
+  "edificios": 9329,
+  "mb": 2.0,
   "origen_lonlat": [
    -13.913655,
    28.671148
@@ -835,8 +866,8 @@
   "municipios": [
    "35015"
   ],
-  "edificios": 2683,
-  "mb": 0.6,
+  "edificios": 4746,
+  "mb": 1.2,
   "origen_lonlat": [
    -14.235099,
    28.175547
@@ -854,8 +885,8 @@
   "municipios": [
    "35016"
   ],
-  "edificios": 41781,
-  "mb": 7.0,
+  "edificios": 48007,
+  "mb": 8.6,
   "origen_lonlat": [
    -15.443117,
    28.103631
@@ -873,8 +904,8 @@
   "municipios": [
    "35017"
   ],
-  "edificios": 7835,
-  "mb": 1.3,
+  "edificios": 9439,
+  "mb": 1.7,
   "origen_lonlat": [
    -13.893227,
    28.503775
@@ -892,8 +923,8 @@
   "municipios": [
    "35018"
   ],
-  "edificios": 4261,
-  "mb": 0.8,
+  "edificios": 5889,
+  "mb": 1.1,
   "origen_lonlat": [
    -13.607907,
    28.980215
@@ -911,8 +942,8 @@
   "municipios": [
    "35019"
   ],
-  "edificios": 7758,
-  "mb": 1.6,
+  "edificios": 14899,
+  "mb": 3.4,
   "origen_lonlat": [
    -15.57618,
    27.794604
@@ -930,8 +961,8 @@
   "municipios": [
    "35020"
   ],
-  "edificios": 3827,
-  "mb": 0.5,
+  "edificios": 4456,
+  "mb": 0.6,
   "origen_lonlat": [
    -15.784273,
    27.972425
@@ -949,8 +980,8 @@
   "municipios": [
    "35021"
   ],
-  "edificios": 5750,
-  "mb": 0.9,
+  "edificios": 7611,
+  "mb": 1.2,
   "origen_lonlat": [
    -15.491732,
    28.035395
@@ -968,8 +999,8 @@
   "municipios": [
    "35022"
   ],
-  "edificios": 12470,
-  "mb": 1.8,
+  "edificios": 13308,
+  "mb": 2.1,
   "origen_lonlat": [
    -15.454345,
    27.85342
@@ -987,8 +1018,8 @@
   "municipios": [
    "35023"
   ],
-  "edificios": 5427,
-  "mb": 0.8,
+  "edificios": 6646,
+  "mb": 1.0,
   "origen_lonlat": [
    -15.621254,
    28.126684
@@ -1006,8 +1037,8 @@
   "municipios": [
    "35024"
   ],
-  "edificios": 7331,
-  "mb": 1.6,
+  "edificios": 10734,
+  "mb": 2.4,
   "origen_lonlat": [
    -13.540359,
    29.046698
@@ -1025,7 +1056,7 @@
   "municipios": [
    "35025"
   ],
-  "edificios": 1753,
+  "edificios": 2237,
   "mb": 0.3,
   "origen_lonlat": [
    -15.62584,
@@ -1044,8 +1075,8 @@
   "municipios": [
    "35026"
   ],
-  "edificios": 18293,
-  "mb": 2.7,
+  "edificios": 21251,
+  "mb": 3.4,
   "origen_lonlat": [
    -15.41199,
    27.995301
@@ -1063,8 +1094,8 @@
   "municipios": [
    "35027"
   ],
-  "edificios": 5802,
-  "mb": 0.8,
+  "edificios": 6923,
+  "mb": 1.0,
   "origen_lonlat": [
    -15.542283,
    28.060723
@@ -1082,8 +1113,8 @@
   "municipios": [
    "35028"
   ],
-  "edificios": 5155,
-  "mb": 1.3,
+  "edificios": 9144,
+  "mb": 2.1,
   "origen_lonlat": [
    -13.661391,
    28.94191
@@ -1101,8 +1132,8 @@
   "municipios": [
    "35029"
   ],
-  "edificios": 2682,
-  "mb": 0.5,
+  "edificios": 3512,
+  "mb": 0.6,
   "origen_lonlat": [
    -13.673205,
    29.06479
@@ -1120,8 +1151,8 @@
   "municipios": [
    "35030"
   ],
-  "edificios": 4850,
-  "mb": 0.8,
+  "edificios": 6150,
+  "mb": 1.1,
   "origen_lonlat": [
    -14.050598,
    28.251302
@@ -1139,8 +1170,8 @@
   "municipios": [
    "35031"
   ],
-  "edificios": 4001,
-  "mb": 0.6,
+  "edificios": 5142,
+  "mb": 0.7,
   "origen_lonlat": [
    -15.497946,
    27.990941
@@ -1158,8 +1189,8 @@
   "municipios": [
    "35032"
   ],
-  "edificios": 2586,
-  "mb": 0.4,
+  "edificios": 3213,
+  "mb": 0.5,
   "origen_lonlat": [
    -15.575796,
    28.051832
@@ -1177,8 +1208,8 @@
   "municipios": [
    "35033"
   ],
-  "edificios": 4430,
-  "mb": 0.6,
+  "edificios": 5395,
+  "mb": 0.8,
   "origen_lonlat": [
    -15.551749,
    28.009657
@@ -1196,8 +1227,8 @@
   "municipios": [
    "35034"
   ],
-  "edificios": 3011,
-  "mb": 0.8,
+  "edificios": 7484,
+  "mb": 2.0,
   "origen_lonlat": [
    -13.79861,
    28.900423
@@ -1215,8 +1246,8 @@
   "municipios": [
    "38002"
   ],
-  "edificios": 1026,
-  "mb": 0.1,
+  "edificios": 1220,
+  "mb": 0.2,
   "origen_lonlat": [
    -17.21056,
    28.181056
@@ -1234,8 +1265,8 @@
   "municipios": [
    "38003"
   ],
-  "edificios": 1041,
-  "mb": 0.1,
+  "edificios": 1287,
+  "mb": 0.2,
   "origen_lonlat": [
    -17.229792,
    28.056528
@@ -1253,7 +1284,7 @@
   "municipios": [
    "38007"
   ],
-  "edificios": 1309,
+  "edificios": 1622,
   "mb": 0.2,
   "origen_lonlat": [
    -17.801821,
@@ -1272,8 +1303,8 @@
   "municipios": [
    "38008"
   ],
-  "edificios": 2817,
-  "mb": 0.4,
+  "edificios": 4446,
+  "mb": 0.7,
   "origen_lonlat": [
    -17.786979,
    28.65961
@@ -1291,8 +1322,8 @@
   "municipios": [
    "38009"
   ],
-  "edificios": 1812,
-  "mb": 0.3,
+  "edificios": 2808,
+  "mb": 0.4,
   "origen_lonlat": [
    -17.772749,
    28.643494
@@ -1310,8 +1341,8 @@
   "municipios": [
    "38013"
   ],
-  "edificios": 2402,
-  "mb": 0.3,
+  "edificios": 3415,
+  "mb": 0.5,
   "origen_lonlat": [
    -18.02215,
    27.758939
@@ -1329,8 +1360,8 @@
   "municipios": [
    "38014"
   ],
-  "edificios": 1306,
-  "mb": 0.2,
+  "edificios": 1998,
+  "mb": 0.3,
   "origen_lonlat": [
    -17.850733,
    28.497661
@@ -1348,8 +1379,8 @@
   "municipios": [
    "38016"
   ],
-  "edificios": 2022,
-  "mb": 0.3,
+  "edificios": 2889,
+  "mb": 0.4,
   "origen_lonlat": [
    -17.924129,
    28.809198
@@ -1367,7 +1398,7 @@
   "municipios": [
    "38021"
   ],
-  "edificios": 1527,
+  "edificios": 1791,
   "mb": 0.2,
   "origen_lonlat": [
    -17.198045,
@@ -1386,8 +1417,8 @@
   "municipios": [
    "38024"
   ],
-  "edificios": 6062,
-  "mb": 0.9,
+  "edificios": 8588,
+  "mb": 1.3,
   "origen_lonlat": [
    -17.907722,
    28.636894
@@ -1405,8 +1436,8 @@
   "municipios": [
    "38027"
   ],
-  "edificios": 4137,
-  "mb": 0.7,
+  "edificios": 6815,
+  "mb": 1.0,
   "origen_lonlat": [
    -17.881202,
    28.643562
@@ -1424,8 +1455,8 @@
   "municipios": [
    "38029"
   ],
-  "edificios": 1451,
-  "mb": 0.2,
+  "edificios": 2059,
+  "mb": 0.3,
   "origen_lonlat": [
    -17.977424,
    28.767763
@@ -1443,8 +1474,8 @@
   "municipios": [
    "38030"
   ],
-  "edificios": 1551,
-  "mb": 0.2,
+  "edificios": 2150,
+  "mb": 0.3,
   "origen_lonlat": [
    -17.751763,
    28.743599
@@ -1462,7 +1493,7 @@
   "municipios": [
    "38033"
   ],
-  "edificios": 2163,
+  "edificios": 2474,
   "mb": 0.3,
   "origen_lonlat": [
    -17.771512,
@@ -1481,8 +1512,8 @@
   "municipios": [
    "38036"
   ],
-  "edificios": 3000,
-  "mb": 0.4,
+  "edificios": 3816,
+  "mb": 0.6,
   "origen_lonlat": [
    -17.139235,
    28.089348
@@ -1500,8 +1531,8 @@
   "municipios": [
    "38037"
   ],
-  "edificios": 3226,
-  "mb": 0.5,
+  "edificios": 3893,
+  "mb": 0.6,
   "origen_lonlat": [
    -17.769034,
    28.690312
@@ -1519,8 +1550,8 @@
   "municipios": [
    "38045"
   ],
-  "edificios": 1676,
-  "mb": 0.2,
+  "edificios": 1957,
+  "mb": 0.3,
   "origen_lonlat": [
    -17.927793,
    28.631238
@@ -1538,8 +1569,8 @@
   "municipios": [
    "38047"
   ],
-  "edificios": 2238,
-  "mb": 0.3,
+  "edificios": 3158,
+  "mb": 0.5,
   "origen_lonlat": [
    -17.951947,
    28.700702
@@ -1557,8 +1588,8 @@
   "municipios": [
    "38048"
   ],
-  "edificios": 3528,
-  "mb": 0.5,
+  "edificios": 4899,
+  "mb": 0.7,
   "origen_lonlat": [
    -17.933308,
    27.799424
@@ -1576,8 +1607,8 @@
   "municipios": [
    "38049"
   ],
-  "edificios": 2297,
-  "mb": 0.3,
+  "edificios": 2677,
+  "mb": 0.4,
   "origen_lonlat": [
    -17.322485,
    28.109696
@@ -1595,8 +1626,8 @@
   "municipios": [
    "38050"
   ],
-  "edificios": 3416,
-  "mb": 0.5,
+  "edificios": 3986,
+  "mb": 0.6,
   "origen_lonlat": [
    -17.281662,
    28.148367
@@ -1614,8 +1645,8 @@
   "municipios": [
    "38053"
   ],
-  "edificios": 3269,
-  "mb": 0.5,
+  "edificios": 5101,
+  "mb": 0.8,
   "origen_lonlat": [
    -17.780329,
    28.594561
@@ -1633,7 +1664,7 @@
   "municipios": [
    "38901"
   ],
-  "edificios": 1233,
+  "edificios": 1666,
   "mb": 0.2,
   "origen_lonlat": [
    -17.980988,
