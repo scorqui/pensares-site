@@ -306,7 +306,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div id="exres"></div>
       </section>
       <section class="ficha" id="ficha" aria-labelledby="fichah"><h2 id="fichah">Por qué cada sección está en su nivel</h2>
-        <div class="fh"><div><label for="fpick_q">Sección</label><div class="pick" id="fpick"></div><p class="note">Escribe un barrio o núcleo, un colegio, un centro de salud o el código; o toca una sección en el mapa o en las tablas.</p><select id="fsec" hidden aria-hidden="true" tabindex="-1"></select></div></div>
+        <div class="fh"><div><label for="fpick_q">Sección</label><div class="pick" id="fpick"></div><p class="note">Escribe un barrio o núcleo, una calle, un colegio, un centro de salud o el código; o toca una sección en el mapa o en las tablas.</p><select id="fsec" hidden aria-hidden="true" tabindex="-1"></select></div></div>
         <div id="fichab"></div>
       </section>
       <section class="cmpp" id="cmpp" aria-labelledby="cmph"><h2 id="cmph">Comparar escenarios</h2>
@@ -333,7 +333,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261210f',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261210g',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -622,12 +622,12 @@ function setAmb(){AMB=$('amb').value||'CAN';const cs=AMB==='CAN'?null:IC[AMB]?(D
 function nombre(i){const s=S[i],n=NOM[s?.CUSEC];if(!n)return MUN[s.CUSEC.slice(0,5)];return n.zona+(n.ref?` · ${n.cerca?'cerca de ':''}${n.ref}`:'')}
 function zona(i){const n=NOM[S[i]?.CUSEC];return n?n.zona:MUN[S[i].CUSEC.slice(0,5)]}
 // buscador de secciones: por núcleo, lugar con nombre o código
-function picker(id,onPick){const el=$(id);el.innerHTML=`<input type="search" id="${id}_q" placeholder="Barrio, colegio, centro de salud o código…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}_l"><ul id="${id}_l" role="listbox" hidden></ul>`;
+function picker(id,onPick){const el=$(id);el.innerHTML=`<input type="search" id="${id}_q" placeholder="Barrio, calle, colegio, centro de salud o código…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}_l"><ul id="${id}_l" role="listbox" hidden></ul>`;
   const inp=el.querySelector('input'),ul=el.querySelector('ul');let hits=[],on=0;
   const show=()=>{const t=sinAc(inp.value).split(/\s+/).filter(Boolean);
-    const pts=i=>{const n=NOM[S[i].CUSEC]||{},et=sinAc(nombre(i)+' '+S[i].CUSEC),lu=(n.lug||[]).map(x=>[x,sinAc(x)]);
+    const pts=i=>{const n=NOM[S[i].CUSEC]||{},et=sinAc(nombre(i)+' '+S[i].CUSEC),lu=(n.lug||[]).concat(CAL?.[S[i].CUSEC]||[]).map(x=>[x,sinAc(x)]);
       if(!t.every(w=>(et+' '+sinAc(MUN[S[i].CUSEC.slice(0,5)])+' '+lu.map(x=>x[1]).join(' ')).includes(w)))return null;
-      const enEt=t.filter(w=>et.includes(w)).length,lm=lu.find(([x,s])=>t.some(w=>s.includes(w))&&!t.every(w=>et.includes(w)));return{i,sc:enEt,lm:enEt===t.length?null:lm?.[0]}};
+      const enEt=t.filter(w=>et.includes(w)).length,todo=lu.find(([x,s])=>t.every(w=>s.includes(w))),lm=!t.every(w=>et.includes(w))&&(todo||lu.find(([x,s])=>t.some(w=>s.includes(w))));return{i,sc:enEt+(todo&&enEt<t.length?.5:0),lm:enEt===t.length?null:lm?.[0]}};
     const H=S.map((s,i)=>!IN[i]?null:t.length?pts(i):{i,sc:0}).filter(Boolean);MATCH={};for(const x of H)MATCH[x.i]=x.lm;
     H.sort((a,b)=>b.sc-a.sc||+res[a.i].q-+res[b.i].q||res[b.i].pob-res[a.i].pob);hits=H.map(x=>x.i);
     hits=hits.slice(0,40);on=0;
@@ -640,7 +640,7 @@ function picker(id,onPick){const el=$(id);el.innerHTML=`<input type="search" id=
   ul.addEventListener('mousedown',e=>e.preventDefault());
   ul.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pick(b.dataset.i)});
   inp.addEventListener('blur',()=>setTimeout(()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false')},150));
-  return{set:i=>{inp.placeholder=i>=0?`${nombre(i)} (${S[i].CUSEC}) — busca otra…`:'Barrio, colegio, centro de salud o código…'}}}
+  return{set:i=>{inp.placeholder=i>=0?`${nombre(i)} (${S[i].CUSEC}) — busca otra…`:'Barrio, calle, colegio, centro de salud o código…'}}}
 let PK=[],MATCH={};
 // una sola sección elegida para la ficha, el 3D y el minimapa
 function elige(i,{ir=false,zoom=true}={}){i=+i;FI=i;$('fsec').value=i;$('c3sec').value=i;for(const p of PK)p.set(i);ficha();loc3();
@@ -779,6 +779,7 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
       ESC.push({id:String(e.id),c:'eq',t:String(e.t),d:String(e.d||''),au:e.autor?String(e.autor):'',p});n++}
     if(n){$('cards').innerHTML='';refOpts();upd()}}).catch(()=>{});
   fetch(vq('lineas.json')).then(r=>r.ok?r.json():null).then(x=>{if(x){LIN=x;$('linw').hidden=false;$('fsinf').hidden=false;draw();upd()}}).catch(()=>{});
+  fetch(vq('calles.json')).then(r=>r.ok?r.json():null).then(c=>{if(c)CAL=c}).catch(()=>{});
   fetch(vq('nombres.json')).then(r=>r.ok?r.json():null).then(n=>{if(n){NOM=n;LOCD=null;upd();if(FI>=0)for(const p of PK)p.set(FI)}}).catch(()=>{});
   $('cats').innerHTML=Object.entries(CAT).filter(([k])=>I.some(p=>p[2]===k)).map(([k,[l,c]])=>`<label class="chk"><input type="checkbox" id="c_${k}"${CDEF.includes(k)?' checked':''}><span class="dot" style="background:${c}"></span>${l} · ${I.filter(p=>p[2]===k).length}</label>`).join('');setBase('2024');
   const cods=Object.keys(MUN).sort((a,b)=>MUN[a].localeCompare(MUN[b],'es'));
@@ -856,7 +857,7 @@ function sol3(hh){const[mes,dia]=dia3(),h=hh??+$('c3h').value,ts=Date.UTC(2026,m
   const alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha))*180/Math.PI;
   const az=(Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(la)-Math.tan(dec)*Math.cos(la))+Math.PI)%(2*Math.PI);
   return{ts,alt,az}}
-let TER=null,MESH=null,USO=null,TEX=null,COB=null,OSM=null,OSM3=null,ARB=null;
+let TER=null,MESH=null,USO=null,TEX=null,COB=null,OSM=null,OSM3=null,ARB=null,ROT=null,ROTV=false,CAL=null;
 // v30: OpenStreetMap en 3D (scripts/osm_3d.py): calzada, acera, peatonal, agua, piscina, arbolado, parque; y árboles sueltos
 const OCOL={calzada:[128,132,140],acera:[214,208,198],peatonal:[222,214,196],agua:[104,164,206],piscina:[86,190,222],arbolado:[106,142,88],parque:[150,192,122]};
 const OTXT={calzada:'Calzada',acera:'Acera',peatonal:'Calle peatonal, plaza',agua:'Agua',piscina:'Piscina',arbolado:'Arbolado',parque:'Parque, jardín'};
@@ -1097,6 +1098,10 @@ function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSE
     ...(ARB&&ARB.length&&osmOn()?[new deck.ColumnLayer({id:'arboles',data:lidAct()?ARB.filter(t=>t[0]<LP.r[0]||t[0]>LP.r[2]||t[1]<LP.r[1]||t[1]>LP.r[3]):ARB,diskResolution:8,radius:2.4,extruded:true,
       getPosition:t=>[t[0],t[1],zT(t[0],t[1])],getElevation:t=>t[2]||6,getFillColor:[92,134,76],coordinateSystem:CS,coordinateOrigin:O,material:{ambient:.5,diffuse:.6,shininess:1,specularColor:[0,0,0]}})]:[]),
     new deck.SolidPolygonLayer({id:'sombra',data:SOMB,getPolygon:d=>d,parameters:{depthWriteEnabled:false},updateTriggers:{getFillColor:SALPHA},coordinateSystem:CS,coordinateOrigin:O,getFillColor:$('c3smod').value==='dia'?[38,50,72,SALPHA]:[146,156,170]}),
+    ...(ROT&&ROT.length&&ROTV&&osmOn()?[new deck.TextLayer({id:'calles',data:ROT,getText:d=>d.t,getPosition:d=>[d.x,d.y,TER?zT(d.x,d.y)+1.2:.6],getAngle:d=>d.a,
+      billboard:false,sizeUnits:'meters',getSize:6.5,sizeMaxPixels:22,characterSet:'auto',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontWeight:600,
+      getColor:[34,34,40],fontSettings:{sdf:true},outlineWidth:4,outlineColor:[255,255,255,230],coordinateSystem:CS,coordinateOrigin:O,
+      parameters:{depthWriteEnabled:false,depthBias:-80,depthBiasSlopeScale:-6}})]:[]),
     new deck.PolygonLayer({id:'edif',data:bldV(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
       material:{ambient:.45,diffuse:.55,shininess:8,specularColor:[40,40,40]},updateTriggers:{getFillColor:v+modo3()+sec3()}}),
     ...(FI<0?[]:[new deck.PathLayer({id:'limite',data:lim3(),getPath:d=>d,getColor:[255,196,0],getWidth:3,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})])]}
@@ -1117,7 +1122,7 @@ function luz3(){const alt=sombras3(),noche=alt<=0;if(DK)DK.setProps({effects:[ef
   $('sol3').textContent=sa==null?'':`Sale el sol a las ${hm(sa)} y se pone a las ${hm(pu)}`+(alt>0?` · ahora a ${alt.toFixed(0)}° de altura, rumbo ${(az*180/Math.PI).toFixed(0)}°`:'');
   $('n3').textContent=dia?`Sombra acumulada del ${$('o_c3d').textContent}: se superponen las sombras de cada ${modo3()==='sola'?'media hora':'hora'} con el sol a más de 4°; cuanto más oscuro, más horas de sombra (el control de hora no cuenta en este modo). `+(TER?'Edificios apoyados en el relieve (MDT25 del IGN); las sombras siguen la pendiente local. ':'Suelo plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.':(noche?'El sol está bajo el horizonte a esta hora. ':alt<4?`Sol a ${alt.toFixed(0)}° (casi en el horizonte): sombras no dibujadas. `:`Sol a ${alt.toFixed(0)}° sobre el horizonte. `)+'Sombras sobre el suelo, calculadas con la posición del sol; no se dibujan las que caen sobre otros edificios. '+'Huellas de Catastro; cada edificio, partido en sus cuerpos de distinta altura y con sus patios según el LiDAR de 2 m. '+(TER?'Edificios apoyados en el relieve (MDT25 del IGN, malla de 25 m); cada sombra sigue la pendiente del terreno junto a su edificio, y el relieve no proyecta sombra propia (Anaga al atardecer, por ejemplo). ':'El suelo es plano (sin relieve). ')+'Arrastra para mover, Ctrl o botón derecho para girar.';
   if(lidAct())$('n3').textContent+=` Alrededor de la sección (${((LP.r[2]-LP.r[0])/1000).toFixed(1).replace('.',',')} × ${((LP.r[3]-LP.r[1])/1000).toFixed(1).replace('.',',')} km), el suelo es la superficie LiDAR de 2 m (MDS02 del PNOA, 2ª cobertura): ${dia?'las horas de sombra':'la sombra'} de edificios, árboles, muros y relieve se calcula${dia?'n':''} sobre ella, también la que cae sobre tejados y patios; los edificios dibujados son los del Catastro.`;
-  if(osmOn())$('n3').textContent+=' Calles, aceras, agua, parques y árboles de OpenStreetMap (© colaboradores de OSM, ODbL): la calzada tiene un ancho según la clase de vía y la acera solo sale donde está cartografiada; donde hay LiDAR, la copa de los árboles ya está en la superficie.';
+  if(osmOn())$('n3').textContent+=' Calles, aceras, agua, parques y árboles de OpenStreetMap (© colaboradores de OSM, ODbL): la calzada tiene un ancho según la clase de vía y la acera solo sale donde está cartografiada; donde hay LiDAR, la copa de los árboles ya está en la superficie.'+(ROT&&ROT.length?' Al acercarte salen los nombres de las calles (OSM); también se puede buscar una calle en el buscador de secciones.':'');
   if(COB&&TER&&$('c3cob').checked)$('n3').textContent+=' Fuera de la ciudad, cobertura del suelo del SIOSE de alta resolución 2020 (IGN): bosque, matorral, cultivos, lava; en cada polígono, la cobertura que ocupa más superficie.';
   if(USO&&$('c3uso').checked)$('n3').textContent+=ESC3==='SC_LL'?' Suelo entre edificios: calificación del planeamiento vigente (PGO de Santa Cruz y de La Laguna, SIPU). El gris es viario; lo que no cubre ningún plan (Anaga, fuera del PGO de Santa Cruz) queda con '+(COB&&$('c3cob').checked?'la cobertura del SIOSE.':'el color del terreno.'):` Suelo entre edificios: calificación del planeamiento vigente, sistematizado en el SIPU (${ESCS?.[ESC3]?.plan||'plan general'}). El gris es suelo urbano sin zona asignada, en la práctica calle; lo que no cubre el plan queda con ${COB&&$('c3cob').checked?'la cobertura del SIOSE (también el suelo rústico)':'el color del terreno'}.`}
 function leyenda3(){const m=$('c3col').value;let h='';$('c3varb').hidden=m!=='var';if(m==='var')vclases();
@@ -1148,9 +1153,9 @@ async function trae3(u,txt){const L=$('load3'),r=await fetch(vq(u));if(!r.ok)thr
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;L.textContent=`${txt} ${(n/1e6).toFixed(1).replace('.',',')} MB`}
   return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()))}
 async function escena3(k){const L=$('load3');L.style.display='';
-  if(ESCC[k]){({M3,BLD,TER,MESH,USO,USO3,TEX,COB,OSM,OSM3,ARB}=ESCC[k])}
+  if(ESCC[k]){({M3,BLD,TER,MESH,USO,USO3,TEX,COB,OSM,OSM3,ARB,ROT}=ESCC[k])}
   else{const b=k==='SC_LL'?'':ESCS[k].ruta,J=await trae3(b+'edificios.json',`Cargando ${escNom(k)}…`);
-    M3=J.meta;TER=null;MESH=null;USO=null;USO3=null;TEX=null;COB=null;OSM=null;OSM3=null;ARB=null;
+    M3=J.meta;TER=null;MESH=null;USO=null;USO3=null;TEX=null;COB=null;OSM=null;OSM3=null;ARB=null;ROT=null;
     // v22: e[13] patios interiores (huecos) y e[14]=1 en las partes secundarias de un edificio (sin viviendas; no se cuentan como edificio)
     const par2=a=>{const p=[];for(let i=0;i<a.length;i+=2)p.push([a[i],a[i+1]]);return p};
     BLD=J.edificios.map(e=>({s:e[0],p:par2(e[1]),hp:e[13]?e[13].map(par2):null,pt:e[14]?1:0,h:Math.max(2.5,e[2]||3),viv:e[3]||0,anio:e[4],res:e[5],sol:e[6],svf:e[8],af:e[10]}));
@@ -1160,7 +1165,8 @@ async function escena3(k){const L=$('load3');L.style.display='';
     if(hay('osm3d'))try{const ro=await fetch(vq(b+'osm3d.json'));if(ro.ok){L.textContent='Cargando calles y árboles (OSM)…';const U=await ro.json();
         if(String(U.meta.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('otro origen');
         OSM=U.poligonos.map(p=>({c:U.meta.categorias[p[0]],r:p.slice(1).map(a=>{const q=[];for(let i=0;i<a.length;i+=2)q.push([a[i],a[i+1]]);return q})}));
-        ARB=[];for(let i=0;i<U.arboles.length;i+=3)ARB.push([U.arboles[i],U.arboles[i+1],U.arboles[i+2]])}}catch(e){OSM=null;ARB=null;console.warn('Sin OSM 3D:',e.message)}
+        ARB=[];for(let i=0;i<U.arboles.length;i+=3)ARB.push([U.arboles[i],U.arboles[i+1],U.arboles[i+2]]);
+        ROT=null;if(U.calles){const N=U.calles.nombres,r=U.calles.rotulos;ROT=[];for(let i=0;i<r.length;i+=4)ROT.push({t:N[r[i]],x:r[i+1],y:r[i+2],a:r[i+3]})}}}catch(e){OSM=null;ARB=null;ROT=null;console.warn('Sin OSM 3D:',e.message)}
     if(hay('relieve'))try{const rm=await fetch(vq(b+'terreno.json'));
       if(rm.ok){L.textContent='Cargando relieve…';TER=await rm.json();const{nx,ny}=TER;
         if(String(TER.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('el relieve no tiene el origen de los edificios');
@@ -1177,7 +1183,7 @@ async function escena3(k){const L=$('load3');L.style.display='';
     if(TER&&hay('siose'))try{L.textContent='Cargando cobertura del suelo…';const rj=await fetch(vq(b+'siose.json')),ri=await fetch(vq(b+'siose.png'));
       if(rj.ok&&ri.ok){const m=await rj.json();if(String(m.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('otro origen');
         COB={m,img:await createImageBitmap(await ri.blob())}}}catch(e){COB=null;console.warn('Sin SIOSE:',e.message)}
-    ESCC[k]={M3,BLD,TER,MESH,USO,USO3,TEX,COB,OSM,OSM3,ARB}}
+    ESCC[k]={M3,BLD,TER,MESH,USO,USO3,TEX,COB,OSM,OSM3,ARB,ROT}}
   ESC3=k;LIM={i:-1,p:[]};B3k='';SDIA={k:'',v:[],n:0};LP=null;
   lidIdx(k).then(()=>{$('c3lidw').hidden=!LID[k]?.idx;if(DK&&ESC3===k)pinta3()});$('c3lidw').hidden=!LID[k]?.idx;
   $('c3amb').options[0].textContent=k==='SC_LL'?'Todo Santa Cruz y La Laguna':'Todo '+escNom(k);
@@ -1196,7 +1202,7 @@ async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3
   try{await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='deck.gl-9.3.11.min.js';sc.onload=ok;sc.onerror=ko;document.head.append(sc)});
     try{const re=await fetch(vq('3d/escenas.json'));ESCS=re.ok?await re.json():null}catch(e){ESCS=null}
     await escena3(esc3(sec3()));
-    DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,getTooltip:i=>tip3(pick3(i)),onClick:i=>{const b=pick3(i).object;if(!b)return;elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
+    DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,onViewStateChange:({viewState:w})=>{const z=w.zoom>=15.6;if(z!==ROTV){ROTV=z;if(ROT)setTimeout(()=>DK.setProps({layers:capas3()}),0)}},getTooltip:i=>tip3(pick3(i)),onClick:i=>{const b=pick3(i).object;if(!b)return;elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
       effects:[efecto3()]});
     cargando3=false;leyenda3();if(modo3()!=='todo')enfoca3();window.camara3=v=>DK.setProps({initialViewState:{maxPitch:80,...v}});
     if(esc3(sec3())!==ESC3||fuera3(sec3()))cambia3();
