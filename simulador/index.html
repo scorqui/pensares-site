@@ -279,6 +279,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){.mapa,.drw{transition:none}}
 
+/* v33 */
+#map path{vector-effect:non-scaling-stroke}#map>path.sel{stroke:#ffc400;stroke-width:3}
+#map.avon>path[data-i]:not(.av){fill-opacity:.16}#map.avon>path.av{stroke-width:2}
+#map circle{vector-effect:non-scaling-stroke}#avg circle{pointer-events:none;fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}#avg .av1{stroke:#f2c500}#avg .av2{stroke:#f08a24}#avg .av3{stroke:#d7263d}
+#map.avon>path.av1{stroke:#f2c500}#map.avon>path.av2{stroke:#f08a24}#map.avon>path.av3{stroke:#d7263d}
+.mzb{position:absolute;right:8px;top:8px;display:flex;gap:4px;z-index:2}
+.mzb button{min-width:34px;min-height:34px;font:inherit;font-size:14px;background:rgba(20,27,60,.88);color:#E9E7F2;border:1px solid #2E3A6E;border-radius:6px;cursor:pointer}
+.mzb button:hover{border-color:#E9E7F2}
+#avb{font-size:13px;min-height:34px;padding:0 10px;background:transparent;color:#E9E7F2;border:1px solid #2E3A6E;border-radius:6px;white-space:nowrap;flex:none}
+#avb[aria-pressed=true]{background:#f08a24;color:#141B3C;border-color:#f08a24}
+.leg .avl i{background:transparent!important;border:2px solid #f08a24}
+#tab tr.on td{background:color-mix(in srgb,#ffc400 22%,transparent)}
+#tab .fbt{font-size:12px;margin-left:6px;opacity:.85}
 </style>
 <script>try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
@@ -301,8 +314,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </div></div>
       <div class="views" role="group" aria-label="Qué ver"><button type="button" data-view="dat" aria-pressed="true">Datos</button><button type="button" data-view="map" aria-pressed="false">Mapa</button></div>
       <section class="plate mapa" id="mapa" aria-label="Mapa y vista 3D">
-        <div class="mtop"><div class="vistas" role="tablist" aria-label="Vista"><button type="button" role="tab" id="v2d" aria-selected="true">Mapa</button><button type="button" role="tab" id="v3d" aria-selected="false">3D</button></div><div class="seg" role="group" aria-label="Color del mapa" id="mapm"><button type="button" data-m="prio" aria-pressed="true">Prioridad</button><button type="button" data-m="cambio" aria-pressed="false">Cambio frente a A</button><button type="button" data-m="rob" aria-pressed="false">Firmeza de «muy alta»</button><button type="button" data-m="var" aria-pressed="false">Un indicador</button></div><span class="msp"></span><div class="msz" role="group" aria-label="Altura del mapa"><button type="button" data-mh="t" aria-pressed="false">Tira</button><button type="button" data-mh="m" aria-pressed="true">Media</button><button type="button" data-mh="g" aria-pressed="false">Grande</button></div><button type="button" class="c3b" id="c3b" hidden aria-expanded="false" aria-controls="c3p">Ajustes 3D</button></div>
-        <div id="p2d"><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicador</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa de prioridad por sección censal"></svg><div class="tip" id="tip"></div></div>
+        <div class="mtop"><div class="vistas" role="tablist" aria-label="Vista"><button type="button" role="tab" id="v2d" aria-selected="true">Mapa</button><button type="button" role="tab" id="v3d" aria-selected="false">3D</button></div><div class="seg" role="group" aria-label="Color del mapa" id="mapm"><button type="button" data-m="prio" aria-pressed="true">Prioridad</button><button type="button" data-m="cambio" aria-pressed="false">Cambio frente a A</button><button type="button" data-m="rob" aria-pressed="false">Firmeza de «muy alta»</button><button type="button" data-m="var" aria-pressed="false">Un indicador</button></div><button type="button" id="avb" aria-pressed="false" hidden title="Dibujar en el mapa las secciones con aviso de AEMET hoy">Avisos de hoy</button><span class="msp"></span><div class="msz" role="group" aria-label="Altura del mapa"><button type="button" data-mh="t" aria-pressed="false">Tira</button><button type="button" data-mh="m" aria-pressed="true">Media</button><button type="button" data-mh="g" aria-pressed="false">Grande</button></div><button type="button" class="c3b" id="c3b" hidden aria-expanded="false" aria-controls="c3p">Ajustes 3D</button></div>
+        <div id="p2d"><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicador</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa de prioridad por sección censal"></svg><div class="tip" id="tip"></div><div class="mzb" id="mzb"><button type="button" id="mz1" title="Acercar" aria-label="Acercar el mapa">+</button><button type="button" id="mz0" title="Alejar" aria-label="Alejar el mapa">−</button><button type="button" id="mzt" hidden>Ver todo</button></div></div>
         <div class="leg" id="leg"></div></div>
         <div id="p3d" hidden>
           <div class="f3" id="fig3"><div class="load3" id="load3">Cargando la ciudad en 3D…</div><div class="loc3" id="loc3" aria-label="Minimapa: toca una sección para verla en 3D"><svg id="loc3svg" role="img" aria-label="Minimapa de secciones"></svg><p>Toca una sección</p></div></div>
@@ -485,7 +498,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261210i',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261210j',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -625,7 +638,7 @@ function draw(){
   svg.innerHTML='<defs><pattern id="sd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e4e7eb"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a94a3" stroke-width="1.5"/></pattern></defs>'+S.map((s,i)=>!IN[i]?'':`<path data-i="${i}" d="${s.anillos.map(r=>'M'+r.map(([x,y])=>X(x)+','+Y(y)).join('L')+'Z').join('')}"/>`).join('')
     +(LIN?'<g id="lin" fill="none" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke">'+[0,1].map(c=>{let d='';for(const l of LIN.l){if(l[0]!==c||!IN[l[1]])continue;let x=l[4],y=l[5];d+='M'+X(x)+','+Y(y);for(let k=6;k<l.length;k+=2){x+=l[k];y+=l[k+1];d+='L'+X(x)+','+Y(y)}}return d?`<path d="${d}" style="fill:none;stroke:${LCOL[c]};stroke-width:${AMB==='CAN'?.8:1.4}px;stroke-opacity:.95;pointer-events:none"/>`:''}).join('')+'</g>':'')
     +'<g id="pts">'+I.map((p,j)=>!IN[p[5]]?'':`<circle data-j="${j}" cx="${X(p[0])}" cy="${Y(p[1])}" r="${AMB==='CAN'?1.5:W<500?3:4}" fill="${CAT[p[2]][1]}"/>`).join('')+'</g>';
-  paint();pts();
+  paint();pts();if(window.tras2d)tras2d();
 }
 function pts(){const o=par(),c=new Set(o.cats);{const g=document.querySelector('#lin');if(g)g.style.display=o.lin?'':'none'}for(const e of document.querySelectorAll('#pts circle'))e.style.display=o.inf&&c.has(I[e.dataset.j][2])?'':'none'}
 // cambio de prioridad A -> B (1 = muy alta ... 4 = baja)
@@ -714,7 +727,7 @@ function upd(){
   if(LIN){for(const[c,nm]of[[0,'Red viaria principal (km)'],[1,'Tendido eléctrico (km)']]){let t=0,v=0,h=0;for(const l of LIN.l){if(l[0]!==c||!IN[l[1]])continue;t+=l[2];if(res[l[1]].q==='1')v+=l[2];if(res[l[1]].Pz)h+=l[2]}if(t)ib.push({l:nm,v,f:`${F1(v)} / ${F1(t)} km (${F1(h)})`,c:LCOL[c]})}}
   $('secinf').hidden=!I.some(p=>IN[p[5]])&&!LIN;bars($('infb'),ib.length?ib:[{l:'Ninguna categoría elegida',v:0,f:'',c:''}],Math.max(1,...ib.map(r=>r.v)));
   const top=rv.filter(r=>r.q==='1').sort((a,b)=>b.comp-a.comp);$('thv').textContent=o.vmed==='comp'?'Vulnerab.':'Puntuación';
-  $('tab').tBodies[0].innerHTML=top.length?top.map(r=>`<tr><td><button type="button" class="lnk" data-fi="${r.i}">${esc(zona(r.i))}</button><span class="secnom">${esc(r.s.CUSEC)}${NOM[r.s.CUSEC]?.ref?' · '+esc(NOM[r.s.CUSEC].ref):''}</span></td><td>${MUN[r.s.CUSEC.slice(0,5)]}</td><td class="n">${fmt(r.pob)}</td><td class="n">${VTX(r.comp,o)}</td><td>${r.h.map(k=>HZ[k]).join(', ')}</td><td class="n">${r.ni}</td><td class="n rb" data-i="${r.i}">…</td></tr>`).join(''):'<tr><td colspan="7">Ninguna sección cumple las dos condiciones con estos umbrales.</td></tr>';
+  $('tab').tBodies[0].innerHTML=top.length?top.map(r=>`<tr data-ti="${r.i}"${r.i===FI?' class="on"':''}><td><button type="button" class="lnk" data-fi="${r.i}" data-cen="1" title="Ver en el mapa">${esc(zona(r.i))}</button><button type="button" class="lnk fbt" data-fi="${r.i}">Ficha</button><span class="secnom">${esc(r.s.CUSEC)}${NOM[r.s.CUSEC]?.ref?' · '+esc(NOM[r.s.CUSEC].ref):''}</span></td><td>${MUN[r.s.CUSEC.slice(0,5)]}</td><td class="n">${fmt(r.pob)}</td><td class="n">${VTX(r.comp,o)}</td><td>${r.h.map(k=>HZ[k]).join(', ')}</td><td class="n">${r.ni}</td><td class="n rb" data-i="${r.i}">…</td></tr>`).join(''):'<tr><td colspan="7">Ninguna sección cumple las dos condiciones con estos umbrales.</td></tr>';
   tarjetas(o);compara(o);explora();if(FI<0&&top.length){FI=top[0].i;$('c3sec').value=FI}ficha();loc3();clearTimeout(tInc);tInc=setTimeout(incert,120);
   try{localStorage.setItem('gemeloSCLL',JSON.stringify(o))}catch(e){}
   if(typeof pinta3==='function')pinta3();
@@ -795,7 +808,7 @@ function picker(id,onPick){const el=$(id);el.innerHTML=`<input type="search" id=
   return{set:i=>{inp.placeholder=i>=0?`${nombre(i)} (${S[i].CUSEC}) — busca otra…`:'Barrio, calle, colegio, centro de salud o código…'}}}
 let PK=[],MATCH={};
 // una sola sección elegida para la ficha, el 3D y el minimapa
-function elige(i,{ir=false,zoom=true}={}){i=+i;FI=i;$('fsec').value=i;$('c3sec').value=i;for(const p of PK)p.set(i);ficha();loc3();
+function elige(i,{ir=false,zoom=true,z2=zoom}={}){i=+i;FI=i;if(window.marca2d)marca2d(z2);$('fsec').value=i;$('c3sec').value=i;for(const p of PK)p.set(i);ficha();loc3();
   if(DK){if(zoom&&modo3()==='todo')$('c3amb').value='entorno';pinta3();if(zoom&&modo3()!=='todo')enfoca3()}
   if(ir&&window.irTab)irTab('mi-seccion');if(ir)$('ficha').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 let LOCD=null;
@@ -925,7 +938,7 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
   {const IS=d.islas||{Tenerife:Object.keys(MUN)},MI={};for(const[n,ms]of Object.entries(IS))for(const m of ms)MI[m]=n;ISN=Object.keys(IS);ISL=S.map(s=>MI[s.CUSEC.slice(0,5)]||'Tenerife')}
   $('c3sec').innerHTML=S.map((x,i)=>[x.CUSEC,i]).sort().map(([c,i])=>`<option value="${i}">${c} · ${MUN[c.slice(0,5)]}</option>`).join('');
   $('fsinf').hidden=!I.length;$('fsec').innerHTML=$('c3sec').innerHTML;
-  PK=[picker('fpick',i=>elige(i,{zoom:false})),picker('c3pick',i=>elige(i))];
+  PK=[picker('fpick',i=>elige(i,{zoom:false,z2:true})),picker('c3pick',i=>elige(i))];
   fetch(vq('escenarios_equipo.json')).then(r=>r.ok?r.json():null).then(x=>{const ok=new Set(SIMK);let n=0;
     for(const e of x?.escenarios||[]){if(!e||e.activo===false||!e.id||!e.t||ESC.some(y=>y.id===e.id))continue;const p={};for(const[k,v]of Object.entries(e.p||{}))if(ok.has(k))p[k]=v;
       ESC.push({id:String(e.id),c:'eq',t:String(e.t),d:String(e.d||''),au:e.autor?String(e.autor):'',p});n++}
@@ -956,7 +969,7 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
   try{const sv=JSON.parse(localStorage.getItem('gemeloSCLL')||'null');if(sv&&sv.pol==='base'&&!sv.hor){sv.hor='hoy';sv.pol='Tendencial'}if(sv){if(sv.cats)for(const k of Object.keys(CAT))if($('c_'+k))$('c_'+k).checked=sv.cats.includes(k);}if(sv&&typeof sv.vmix==='string'&&sv.vmix){const m=sv.vmix.split(',');for(const x of document.querySelectorAll('#vmix input'))x.checked=m.includes(x.value)}if(sv)for(const[k,v]of Object.entries(sv)){const el=$(k);if(k==='vmix')continue;if(!el)continue;if(el.type==='checkbox')el.checked=v;else if([...(el.options||[])].some(o=>o.value===String(v))||el.type==='range')el.value=v}}catch(e){}
   $('fuente').textContent=d.fuente+'. Umbrales y puente: hipótesis de trabajo, no resultados validados.';
   $('load').hidden=true;$('app').hidden=false;
-  fetch(vq('sombra.json')).then(r=>r.ok?r.json():null).then(sb=>{if(sb){sombra(sb);upd();$('hoyvacio').hidden=true;if(AVI.size||AVIA.size)$('tab-hoy').classList.add('alerta')}}).catch(()=>{});
+  fetch(vq('sombra.json')).then(r=>r.ok?r.json():null).then(sb=>{if(sb){sombra(sb);upd();$('hoyvacio').hidden=true;if(window.avg2d)avg2d();if(AVI.size||AVIA.size)$('tab-hoy').classList.add('alerta')}}).catch(()=>{});
   for(const el of [$('f'),$('strip'),$('fsvul')]){el.addEventListener('input',upd);el.addEventListener('change',upd)}
   for(const b of document.querySelectorAll('[data-hor]'))b.addEventListener('click',()=>{$('hor').value=b.dataset.hor;upd()});
   for(const b of document.querySelectorAll('#mapm button'))b.addEventListener('click',()=>{MAPM=b.dataset.m;paint();upd()});
@@ -969,7 +982,7 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
   $('amb').addEventListener('change',()=>{setAmb();draw()});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-amb]');if(b){$('amb').value=b.dataset.amb;setAmb();draw();upd();$('amb').scrollIntoView({block:'nearest'})}});
 
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(b){$('tip').style.display='none';abreFicha(b.dataset.fi,true)}});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(b){$('tip').style.display='none';if(b.dataset.cen&&window.centra){centra(+b.dataset.fi);return}abreFicha(b.dataset.fi,true)}});
   $('fijaA').addEventListener('click',()=>{MIA=par();refOpts();$('refA').value='mia';upd()});
   $('reset').addEventListener('click',()=>{for(const[k,v]of Object.entries(DEF)){const el=$(k);if(el.type==='checkbox')el.checked=v;else el.value=v}upd()});
   $('copy').addEventListener('click',()=>{navigator.clipboard.writeText(csv()).then(()=>$('copied').textContent='Resultados copiados: pégalos en una hoja de cálculo.',()=>$('copied').textContent='El navegador no permitió copiar.')});
@@ -1390,6 +1403,7 @@ const bm=m=>document.querySelector(`#mapm [data-m="${m}"]`);
 function mapaPara(t){
   if(t==='comparar'){if(MAPM!=='cambio'){mPrev=MAPM;bm('cambio').click()}}
   else if(mPrev!==null){if(MAPM==='cambio')bm(mPrev).click();mPrev=null}
+  if(t==='hoy'&&window.avAuto)avAuto();
   if(t==='mi-seccion'){if(DK&&!movil()&&$('p3d').hidden){vista('3d');auto3=true}}
   else if(auto3){if(!$('p3d').hidden)vista('2d');auto3=false}}
 // pestañas
@@ -1440,6 +1454,56 @@ document.addEventListener('click',e=>{const t=e.target;
 $('citab').addEventListener('click',()=>navigator.clipboard.writeText($('cita').textContent).then(()=>$('citao').textContent='Cita copiada.',()=>$('citao').textContent='El navegador no permitió copiar.'));
 }
 
+
+// ---------- v33: zoom del mapa 2D y avisos de hoy en el mapa ----------
+{const NS='http://www.w3.org/2000/svg',svg=$('map'),lento2=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let VB=null,ZI=null,raf=0,AVON=false,avUser=false;
+const full=()=>[0,0,svg.clientWidth,svg.clientHeight];
+function pon(v){VB=v;svg.setAttribute('viewBox',v.map(x=>x.toFixed(1)).join(' '));const z=svg.clientWidth/v[2];
+  for(const c of svg.querySelectorAll('#pts circle')){if(!c.dataset.r)c.dataset.r=c.getAttribute('r');c.setAttribute('r',(+c.dataset.r/Math.pow(z,.75)).toFixed(2))}
+  for(const c of svg.querySelectorAll('#avg circle'))c.setAttribute('r',(7/z).toFixed(2))
+  $('mzt').hidden=z<1.01}
+function va(t,fin){cancelAnimationFrame(raf);const a=VB||full(),ok=()=>{if(fin){VB=null;svg.removeAttribute('viewBox');$('mzt').hidden=true;for(const c of svg.querySelectorAll('#pts circle'))if(c.dataset.r)c.setAttribute('r',c.dataset.r)}};if(lento2()){pon(t);ok();return}const t0=performance.now();
+  const st=n=>{const k=Math.min(1,(n-t0)/450),e=1-Math.pow(1-k,3);pon(a.map((x,j)=>x+(t[j]-x)*e));if(k<1)raf=requestAnimationFrame(st);else ok()};raf=requestAnimationFrame(st)}
+function caja(i){const p=svg.querySelector(':scope>path[data-i="'+i+'"]');if(!p)return null;const b=p.getBBox(),[,,W,H]=full();
+  let w=Math.max(b.width*3.2,b.height*3.2*W/H,W/60);w=Math.min(w,W);const h=w*H/W;return[b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]}
+function sel(){for(const p of svg.querySelectorAll(':scope>path.sel'))p.classList.remove('sel');const p=svg.querySelector(':scope>path[data-i="'+FI+'"]');
+  if(p){p.classList.add('sel');svg.insertBefore(p,svg.querySelector('#lin,#pts'))}}
+window.marca2d=zoom=>{sel();if(zoom){ZI=FI;const c=svg.clientWidth&&caja(FI);if(c)va(c)}
+  for(const tr of document.querySelectorAll('#tab tr[data-ti]'))tr.classList.toggle('on',+tr.dataset.ti===FI)};
+window.centra=i=>{if(!$('p3d').hidden)vista('2d');if(matchMedia('(max-width:760px)').matches&&window.irVista)irVista('map');elige(i,{zoom:true})};
+function zm(f){const a=VB||full(),[,,W,H]=full(),w=Math.min(W,Math.max(W/60,a[2]*f)),h=w*H/W,cx=a[0]+a[2]/2,cy=a[1]+a[3]/2;ZI=null;
+  w>=W-.5?va(full(),1):va([cx-w/2,cy-h/2,w,h])}
+$('mz1').addEventListener('click',()=>zm(.5));$('mz0').addEventListener('click',()=>zm(2));$('mzt').addEventListener('click',()=>{ZI=null;va(full(),1)});
+// arrastrar para mover cuando está acercado
+let dr=null;svg.addEventListener('pointerdown',e=>{if(!VB||VB[2]>=svg.clientWidth-.5||e.button)return;dr={x:e.clientX,y:e.clientY,v:VB.slice(),m:0}});
+addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m=Math.max(dr.m,Math.abs(dx)+Math.abs(dy));if(dr.m<4)return;
+  const k=dr.v[2]/svg.clientWidth;ZI=null;pon([dr.v[0]-dx*k,dr.v[1]-dy*k,dr.v[2],dr.v[3]])});
+addEventListener('pointerup',()=>{if(dr&&dr.m>=4){const f=ev=>{ev.stopPropagation();ev.preventDefault()};svg.addEventListener('click',f,{capture:true,once:true});setTimeout(()=>svg.removeEventListener('click',f,{capture:true}),50)}dr=null});
+// avisos: nivel más alto por sección (las secciones nuevas de 2024 heredan el de su padre)
+const ORD={amarillo:1,naranja:2,rojo:3};
+function niveles(){const m=new Map();for(const a of (SB&&SB.avisos)||[]){const pe=a.peligro||PELA[a.fenomeno];if(!pe||pe==='aire')continue;
+    for(const c of a.secciones||[])if((ORD[a.nivel]||1)>(ORD[m.get(c)]||0))m.set(c,a.nivel||'amarillo')}
+  for(const x of S)if(x.nueva_2024&&!m.has(x.CUSEC)&&m.has(x.padre_2024))m.set(x.CUSEC,m.get(x.padre_2024));return m}
+const cuenta=st=>S.reduce((n,x,i)=>n+(IN[i]&&st.has(x.CUSEC)?1:0),0);
+window.avg2d=()=>{const b=$('avb'),n=cuenta(AVI);b.hidden=!AVI.size;b.textContent=`Avisos de hoy · ${fmt(n)}`;b.setAttribute('aria-pressed',AVON);
+  svg.classList.toggle('avon',AVON&&AVI.size>0);const nv=AVON?niveles():null;
+  for(const p of svg.querySelectorAll(':scope>path[data-i]')){p.classList.remove('av','av1','av2','av3');if(!nv)continue;const c=S[+p.dataset.i].CUSEC;
+    if(AVI.has(c))p.classList.add('av','av'+(ORD[nv.get(c)]||1))}
+  let g=svg.querySelector('#avg');if(!g){g=document.createElementNS(NS,'g');g.id='avg';svg.insertBefore(g,svg.querySelector('#lin,#pts'))}
+  const z=VB?svg.clientWidth/VB[2]:1;g.innerHTML=!nv?'':[...svg.querySelectorAll(':scope>path.av')].map(p=>{const b=p.getBBox();
+    return`<circle class="${[...p.classList].find(k=>/^av\d/.test(k))}" cx="${(b.x+b.width/2).toFixed(1)}" cy="${(b.y+b.height/2).toFixed(1)}" r="${(7/z).toFixed(2)}"/>`}).join('');
+  avleg()};
+function avleg(){const l=$('leg');let e=l.querySelector('.avl');if(!AVON||!AVI.size){if(e)e.remove();return}
+  if(!e){e=document.createElement('span');e.className='avl';l.appendChild(e)}const ts=new Set();
+  S.forEach((x,i)=>{if(IN[i]&&AVI.has(x.CUSEC))for(const t of AVIP.get(x.CUSEC)||[])if(t!=='aire')ts.add(t)});const na=cuenta(AVIA);
+  e.innerHTML=`<i></i>Con aviso de AEMET hoy · ${fmt(cuenta(AVI))}${ts.size?' ('+[...ts].map(HZT).join(', ')+')':''}: borde y anillo amarillo, naranja o rojo según el nivel; el resto, atenuado.${na?` Además, ${fmt(na)} secciones con aviso de calidad del aire (no se resaltan; véase Hoy).`:''}`}
+const _leg=leg2d;leg2d=function(){_leg();avleg()};
+$('avb').addEventListener('click',()=>{AVON=!AVON;avUser=true;avg2d()});
+window.avAuto=()=>{if(!avUser&&AVI.size&&!AVON){AVON=true;avg2d()}};
+window.tras2d=()=>{sel();avg2d();if(ZI!=null){const c=caja(ZI);if(c)pon(c);else{ZI=null;VB=null}}else if(VB)pon(VB)
+  if(!VB)$('mzt').hidden=true};
+if(SB)avg2d();}
 }
 </script>
 </body>
