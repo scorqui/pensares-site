@@ -336,7 +336,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           </div>
 
           <p class="n3" id="n3"></p>
-          </div>          <p class="n3" id="n3cob">La ciudad 3D tiene, por ahora, los edificios de los 31 municipios de Tenerife (Catastro); las otras islas llegarán. Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
+          </div>          <p class="n3" id="av3n" hidden></p><p class="n3" id="n3cob">La ciudad 3D tiene, por ahora, los edificios de los 31 municipios de Tenerife (Catastro); las otras islas llegarán. Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
         </div>
       </section>
       <nav class="tabs" role="tablist" aria-label="Secciones del gemelo" id="tabs"><a role="tab" href="#resumen" id="tab-resumen" aria-controls="p-resumen" aria-selected="false" tabindex="-1">Resumen</a><a role="tab" href="#indicadores" id="tab-indicadores" aria-controls="p-indicadores" aria-selected="false" tabindex="-1">Indicadores</a><a role="tab" href="#mi-seccion" id="tab-mi-seccion" aria-controls="p-mi-seccion" aria-selected="false" tabindex="-1">Mi sección</a><a role="tab" href="#comparar" id="tab-comparar" aria-controls="p-comparar" aria-selected="false" tabindex="-1">Comparar</a><a role="tab" href="#prioridades" id="tab-prioridades" aria-controls="p-prioridades" aria-selected="false" tabindex="-1">Prioridades</a><a role="tab" href="#hoy" id="tab-hoy" aria-controls="p-hoy" aria-selected="false" tabindex="-1">Hoy</a><a role="tab" href="#metodo" id="tab-metodo" aria-controls="p-metodo" aria-selected="false" tabindex="-1">Método</a></nav>
@@ -969,7 +969,7 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
   try{const sv=JSON.parse(localStorage.getItem('gemeloSCLL')||'null');if(sv&&sv.pol==='base'&&!sv.hor){sv.hor='hoy';sv.pol='Tendencial'}if(sv){if(sv.cats)for(const k of Object.keys(CAT))if($('c_'+k))$('c_'+k).checked=sv.cats.includes(k);}if(sv&&typeof sv.vmix==='string'&&sv.vmix){const m=sv.vmix.split(',');for(const x of document.querySelectorAll('#vmix input'))x.checked=m.includes(x.value)}if(sv)for(const[k,v]of Object.entries(sv)){const el=$(k);if(k==='vmix')continue;if(!el)continue;if(el.type==='checkbox')el.checked=v;else if([...(el.options||[])].some(o=>o.value===String(v))||el.type==='range')el.value=v}}catch(e){}
   $('fuente').textContent=d.fuente+'. Umbrales y puente: hipótesis de trabajo, no resultados validados.';
   $('load').hidden=true;$('app').hidden=false;
-  fetch(vq('sombra.json')).then(r=>r.ok?r.json():null).then(sb=>{if(sb){sombra(sb);upd();$('hoyvacio').hidden=true;if(window.avg2d)avg2d();if(AVI.size||AVIA.size)$('tab-hoy').classList.add('alerta')}}).catch(()=>{});
+  fetch(vq('sombra.json')).then(r=>r.ok?r.json():null).then(sb=>{if(sb){sombra(sb);upd();$('hoyvacio').hidden=true;if(window.avg2d){avg2d();if(location.hash==='#hoy')avAuto()}if(AVI.size||AVIA.size)$('tab-hoy').classList.add('alerta')}}).catch(()=>{});
   for(const el of [$('f'),$('strip'),$('fsvul')]){el.addEventListener('input',upd);el.addEventListener('change',upd)}
   for(const b of document.querySelectorAll('[data-hor]'))b.addEventListener('click',()=>{$('hor').value=b.dataset.hor;upd()});
   for(const b of document.querySelectorAll('#mapm button'))b.addEventListener('click',()=>{MAPM=b.dataset.m;paint();upd()});
@@ -1249,7 +1249,7 @@ function sombras3(){const {alt,az}=sol3(),m=$('c3smod').value;SOMB=[];
     if(SDIA.k!==k){const v=[],paso=modo3()==='sola'?.5:1;let n=0;for(let h=6;h<=21;h+=paso){const s=sol3(h);if(s.alt<4)continue;n++;for(const p of somb1(s.alt,s.az))v.push(p)}SDIA={k,v,n}}
     SOMB=SDIA.v;SALPHA=Math.max(18,Math.round(255*(1-Math.pow(.25,1/Math.max(1,SDIA.n)))));return alt}
   SALPHA=150;if(m==='no'||alt<4)return alt;SOMB=somb1(alt,az,true);return alt}
-function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSETS,v=JSON.stringify(par())+$('c3col').value+$('mvar').value+$('amb').value+$('refA').value+JSON.stringify(MIA)+$('unc').value+(MC?MC.p50:'');
+function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSETS,v=JSON.stringify(par())+(window.AVK||'')+$('c3col').value+$('mvar').value+$('amb').value+$('refA').value+JSON.stringify(MIA)+$('unc').value+(MC?MC.p50:'');
   return[new deck.SolidPolygonLayer({id:'suelo',data:[(c=>[[c[0]-15000,c[1]-15000],[c[2]+15000,c[1]-15000],[c[2]+15000,c[3]+15000],[c[0]-15000,c[3]+15000]])(M3.caja_m||[-9000,-5000,15000,9000])],getPolygon:d=>d.map(q=>[q[0],q[1],TER?-1:0]),coordinateSystem:CS,coordinateOrigin:O,getFillColor:TER?[178,201,219]:[226,229,232],parameters:{depthWriteEnabled:!!TER}}),
     ...(!TER&&USO&&$('c3uso').checked?[new deck.SolidPolygonLayer({id:'usos',data:USO,getPolygon:u=>u.r,getFillColor:u=>UCOL[u.c],coordinateSystem:CS,coordinateOrigin:O,material:false,parameters:{depthWriteEnabled:false}})]:[]),
     ...(MESH?[new deck.SimpleMeshLayer({id:'terreno',data:[0],mesh:MESH,texture:textura3(),getPosition:[0,0,0],getColor:[255,255,255],coordinateSystem:CS,coordinateOrigin:O,
@@ -1269,7 +1269,7 @@ function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSE
       parameters:{depthWriteEnabled:false,depthBias:-80,depthBiasSlopeScale:-6}})]:[]),
     new deck.PolygonLayer({id:'edif',data:bldV(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
       material:{ambient:.45,diffuse:.55,shininess:8,specularColor:[40,40,40]},updateTriggers:{getFillColor:v+modo3()+sec3()}}),
-    ...(FI<0?[]:[new deck.PathLayer({id:'limite',data:lim3(),getPath:d=>d,getColor:[255,196,0],getWidth:3,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})])]}
+    ...(FI<0?[]:[...(window.av3s?[new deck.PathLayer({id:'avisos3',data:av3s(),getPath:d=>d.p,getColor:d=>d.c,getWidth:8,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})]:[]),new deck.PathLayer({id:'limite',data:lim3(),getPath:d=>d,getColor:[255,196,0],getWidth:3,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})])]}
 // v22: la luz viene del sol de la fecha y hora elegidas; en «En un instante», sombras reales (mapa de sombras de deck.gl):
 // caen sobre el suelo, el relieve, los tejados y las fachadas. «Acumuladas en el día» sigue con las huellas de sombra.
 let FX3=null,FXk='';
@@ -1493,11 +1493,21 @@ window.avg2d=()=>{const b=$('avb'),n=cuenta(AVI);b.hidden=!AVI.size;b.textConten
   let g=svg.querySelector('#avg');if(!g){g=document.createElementNS(NS,'g');g.id='avg';svg.insertBefore(g,svg.querySelector('#lin,#pts'))}
   const z=VB?svg.clientWidth/VB[2]:1;g.innerHTML=!nv?'':[...svg.querySelectorAll(':scope>path.av')].map(p=>{const b=p.getBBox();
     return`<circle class="${[...p.classList].find(k=>/^av\d/.test(k))}" cx="${(b.x+b.width/2).toFixed(1)}" cy="${(b.y+b.height/2).toFixed(1)}" r="${(7/z).toFixed(2)}"/>`}).join('');
+  window.AVK=AVON?'av'+AVI.size:'';{const e=$('av3n');e.hidden=!(AVON&&AVI.size);e.textContent=`Avisos de hoy: las secciones con aviso de AEMET llevan una banda ancha amarilla, naranja o roja según el nivel (${fmt(n)} en el ámbito); el contorno fino amarillo es la sección elegida.`}if(typeof DK!=='undefined'&&DK)pinta3();
   avleg()};
 function avleg(){const l=$('leg');let e=l.querySelector('.avl');if(!AVON||!AVI.size){if(e)e.remove();return}
   if(!e){e=document.createElement('span');e.className='avl';l.appendChild(e)}const ts=new Set();
   S.forEach((x,i)=>{if(IN[i]&&AVI.has(x.CUSEC))for(const t of AVIP.get(x.CUSEC)||[])if(t!=='aire')ts.add(t)});const na=cuenta(AVIA);
   e.innerHTML=`<i></i>Con aviso de AEMET hoy · ${fmt(cuenta(AVI))}${ts.size?' ('+[...ts].map(HZT).join(', ')+')':''}: borde y anillo amarillo, naranja o rojo según el nivel; el resto, atenuado.${na?` Además, ${fmt(na)} secciones con aviso de calidad del aire (no se resaltan; véase Hoy).`:''}`}
+let A3={k:'',p:[]};
+window.av3s=()=>{if(!AVON||!AVI.size)return[];const B=bld3(),k=B.length+'|'+AVI.size+'|'+ESC3;if(A3.k===k)return A3.p;
+  const nv=niveles(),C={1:[242,197,0,140],2:[240,138,36,170],3:[215,38,61,170]},out=[];
+  for(const i of new Set(B.map(b=>b.s))){const c=S[i]&&S[i].CUSEC;if(!c||!AVI.has(c))continue;const col=C[ORD[nv.get(c)]||1];
+    for(const r of S[i].anillos){const q=r.map(([x,y])=>loc(x,y)),path=[];
+      for(let k=0;k<q.length-1;k++){const a=q[k],b=q[k+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/20));
+        for(let t=0;t<n;t++){const x=a[0]+(b[0]-a[0])*t/n,y=a[1]+(b[1]-a[1])*t/n;path.push([x,y,zT(x,y)+3])}}
+      path.push(path[0]);out.push({p:path,c:col})}}
+  A3={k,p:out};return out};
 const _leg=leg2d;leg2d=function(){_leg();avleg()};
 $('avb').addEventListener('click',()=>{AVON=!AVON;avUser=true;avg2d()});
 window.avAuto=()=>{if(!avUser&&AVI.size&&!AVON){AVON=true;avg2d()}};
