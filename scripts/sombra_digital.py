@@ -486,11 +486,42 @@ def aire(estado):
             for k in ("ica", "ica_est", "ica_km", "ica_detalle"):
                 e.pop(k, None)
     malas = sorted({s["name"] for s in est if s["ica"]["icaValue"] in ICA_MAL})
+    nh = serie_aire(j)
     print(f"aire: {len(est)} estaciones con ICA a las {ref}; desfavorables: {len(malas)}; secciones afectadas: {n}; "
-          f"bruto {'nuevo' if nuevo else 'sin cambios'}")
+          f"bruto {'nuevo' if nuevo else 'sin cambios'}; serie horaria: {nh} valores nuevos")
     estado["fuentes"]["aire"] = {"nombre": "Gobierno de Canarias, calidad del aire en tiempo real (ICA por estación)",
                                  "periodo": ref, "consulta": AHORA.isoformat(timespec="minutes"), "cambio": nuevo,
                                  "estaciones": len(est), "desfavorables": malas, "secciones_desfavorables": n, "km": ICA_KM}
+
+
+AIRE_PAR = {"PM10", "PM25", "NO2", "O3", "SO2"}
+
+
+def serie_aire(j):
+    """Serie horaria propia (v31): cada consulta trae las últimas 24 h de cada estación; se guardan los valores de PM10,
+    PM2,5, NO2, O3 y SO2 en datos/sombra/aire/horario_<AAAAMM>.csv (sin repetir estación-contaminante-hora). Con dos
+    consultas al día la serie queda completa. Es la base de las medias anuales por estación (calidad del aire de fondo)."""
+    P = {p["parameter"]["id"]: p["parameter"]["name"] for p in j.get("parameters", [])}
+    N = {s["id"]: s["name"] for s in j.get("stations", [])}
+    filas = [(x["stationId"], N.get(x["stationId"], ""), P.get(x["parameterId"]), x["timestamp"], x.get("temporalValue"),
+              (x.get("temporalFlag") or {}).get("value"))
+             for x in j.get("datasets", []) if P.get(x["parameterId"]) in AIRE_PAR and x.get("temporalValue") is not None]
+    if not filas:
+        return 0
+    t = pd.DataFrame(filas, columns=["estacion_id", "estacion", "contaminante", "hora", "valor_ugm3", "marca"])
+    d = RAW / "aire"
+    d.mkdir(parents=True, exist_ok=True)
+    nuevos = 0
+    for mes, g in t.groupby(t.hora.str[:7].str.replace("-", "")):
+        f = d / f"horario_{mes}.csv"
+        if f.exists():
+            v = pd.read_csv(f, dtype={"hora": str})
+            clave = set(zip(v.estacion_id, v.contaminante, v.hora))
+            g = g[[k not in clave for k in zip(g.estacion_id, g.contaminante, g.hora)]]
+        if len(g):
+            g.sort_values(["estacion_id", "contaminante", "hora"]).to_csv(f, mode="a", header=not f.exists(), index=False)
+            nuevos += len(g)
+    return nuevos
 
 
 FUENTES = {"censo": censo, "renta": renta, "avisos": avisos, "seccionado": seccionado, "catastro": catastro,
