@@ -325,7 +325,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="leg3" id="leg3"></div>
           <div class="c3p" id="c3p" hidden role="dialog" aria-label="Ajustes de la vista 3D"><div class="c3ph"><b>Ajustes de la vista 3D</b><button type="button" id="c3x">Cerrar</button></div>
           <div class="c3">
-            <div><label for="c3amb">Ver</label><select id="c3amb"><option value="todo">Todo el municipio</option><option value="entorno">Una sección, con el entorno en gris</option><option value="sola">Solo una sección</option></select></div>
+            <div><label for="c3amb">Ver</label><select id="c3amb"><option value="todo">Todo el municipio</option><option value="entorno" selected>Una sección, con el entorno en gris</option><option value="sola">Solo una sección</option></select></div>
             <div class="w2"><label for="c3pick_q">Sección</label><div class="pick" id="c3pick"></div><p class="hint" style="font-size:12px;color:#B9B6CC;margin:4px 0 0">Búscala por nombre, tócala en el minimapa o toca un edificio.</p><select id="c3sec" hidden aria-hidden="true" tabindex="-1"></select></div>
             <div><label for="c3col">Color de los edificios</label><select id="c3col"><option value="prio">Prioridad de su sección (simulación)</option><option value="cambio">Cambio de prioridad frente a la referencia</option><option value="rob">Firmeza de «muy alta» con la incertidumbre</option><option value="sol">Horas de sol de tarde en la fachada</option><option value="svf">Apertura al cielo de la calle (SVF)</option><option value="anio">Año de construcción</option><option value="var">Un indicador de su sección</option></select></div><div id="c3varb" hidden><label for="c3var">Indicador</label><select id="c3var"></select></div>
             <div class="w2"><div class="row"><label for="c3d">Día</label><output id="o_c3d"></output></div><div class="d3"><select id="c3mes" aria-label="Mes"><option value="0">enero</option><option value="1">febrero</option><option value="2">marzo</option><option value="3">abril</option><option value="4">mayo</option><option value="5" selected>junio</option><option value="6">julio</option><option value="7">agosto</option><option value="8">septiembre</option><option value="9">octubre</option><option value="10">noviembre</option><option value="11">diciembre</option></select><input type="range" id="c3d" min="1" max="31" value="21" aria-label="Día del mes"></div>
@@ -501,7 +501,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261210j',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261210k',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -941,7 +941,7 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
   {const IS=d.islas||{Tenerife:Object.keys(MUN)},MI={};for(const[n,ms]of Object.entries(IS))for(const m of ms)MI[m]=n;ISN=Object.keys(IS);ISL=S.map(s=>MI[s.CUSEC.slice(0,5)]||'Tenerife')}
   $('c3sec').innerHTML=S.map((x,i)=>[x.CUSEC,i]).sort().map(([c,i])=>`<option value="${i}">${c} · ${MUN[c.slice(0,5)]}</option>`).join('');
   $('fsinf').hidden=!I.length;$('fsec').innerHTML=$('c3sec').innerHTML;
-  PK=[picker('fpick',i=>elige(i,{zoom:false,z2:true})),picker('c3pick',i=>elige(i))];
+  PK=[picker('fpick',i=>elige(i)),picker('c3pick',i=>elige(i))];
   fetch(vq('escenarios_equipo.json')).then(r=>r.ok?r.json():null).then(x=>{const ok=new Set(SIMK);let n=0;
     for(const e of x?.escenarios||[]){if(!e||e.activo===false||!e.id||!e.t||ESC.some(y=>y.id===e.id))continue;const p={};for(const[k,v]of Object.entries(e.p||{}))if(ok.has(k))p[k]=v;
       ESC.push({id:String(e.id),c:'eq',t:String(e.t),d:String(e.d||''),au:e.autor?String(e.autor):'',p});n++}
@@ -1537,6 +1537,8 @@ function calles2d(){let g=svg.querySelector('#cal2');if(!g){g=document.createEle
     if(z>=12)for(const r of c.R){if(nt>=250||r.x<vx0||r.x>vx1||r.y<vy0||r.y>vy1)continue;nt++;
       let a=-(r.a||0);if(a>90)a-=180;if(a<-90)a+=180;tx+=`<text transform="translate(${X(r.x)},${Y(r.y)}) rotate(${a.toFixed(0)})" font-size="${fs.toFixed(3)}" stroke-width="${(2.5/z).toFixed(3)}">${esc(r.t)}</text>`}}
   g.innerHTML=(d0?`<path class="c0" fill-rule="evenodd" d="${d0}"/>`:'')+(d2?`<path class="c2" fill-rule="evenodd" d="${d2}"/>`:'')+tx;$('mosm').hidden=!(d0||d2)}
+let F3=-1;const _vista=vista;vista=function(v){_vista(v);if(v==='3d'&&DK&&modo3()!=='todo'&&F3!==FI){F3=FI;setTimeout(enfoca3,60)}};
+{const _e=enfoca3;enfoca3=function(){F3=FI;return _e()}}
 const _leg=leg2d;leg2d=function(){_leg();avleg()};
 $('avb').addEventListener('click',()=>{AVON=!AVON;avUser=true;avg2d()});
 window.avAuto=()=>{if(!avUser&&AVI.size&&!AVON){AVON=true;avg2d()}};
