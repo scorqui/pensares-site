@@ -10,7 +10,8 @@
   "suelo": true,
   "lidar": true,
   "edificios": 66286,
-  "mb": 10.9
+  "mb": 10.9,
+  "osm3d": true
  },
  "38001": {
   "nombre": "Adeje",
@@ -30,7 +31,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Adeje",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38004": {
   "nombre": "Arafo",
@@ -50,7 +52,8 @@
   "plan": "Aprobación Definitiva de Plan General de la Villa de Arafo por COTMAC 26/01/2005",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38005": {
   "nombre": "Arico",
@@ -70,7 +73,8 @@
   "plan": "Aprobación Definitiva de Normas Subsidiarias de Arico por Pleno COTMAC el 12/08/1997",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38006": {
   "nombre": "Arona",
@@ -90,7 +94,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Arona, publicado el 03/08/1994 en el BOC 095/94",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38010": {
   "nombre": "Buenavista del Norte",
@@ -110,7 +115,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Buenavista del Norte",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38011": {
   "nombre": "Candelaria",
@@ -130,7 +136,8 @@
   "plan": "Texto Refundido de Aprobación Definitiva de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de Candelaria",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38012": {
   "nombre": "Fasnia",
@@ -150,7 +157,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Fasnia",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38015": {
   "nombre": "Garachico",
@@ -170,7 +178,8 @@
   "plan": "Aprobación definitiva de Plan General de Ordenación de Garachico",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38017": {
   "nombre": "Granadilla de Abona",
@@ -190,7 +199,8 @@
   "plan": "Aprobación Definitiva Parcial de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de Granadilla de Abona",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38018": {
   "nombre": "La Guancha",
@@ -210,7 +220,8 @@
   "plan": "Aprobación Definitiva de Adaptación al D.L. 1/2000 de Plan General de Ordenación de La Guancha",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38019": {
   "nombre": "Guía de Isora",
@@ -230,7 +241,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Guía de Isora",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38020": {
   "nombre": "Güímar",
@@ -250,7 +262,8 @@
   "plan": "Aprobación Definitiva de Modo Parcial de Plan General de Ordenación de Güímar",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38022": {
   "nombre": "Icod de los Vinos",
@@ -270,7 +283,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Icod de Los Vinos",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38025": {
   "nombre": "La Matanza de Acentejo",
@@ -290,7 +304,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de La Matanza de Acentejo, publicado el 20/04/2004 en el BOC 075/04",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38026": {
   "nombre": "La Orotava",
@@ -310,7 +325,8 @@
   "plan": "Aprobación Definitiva de Modo Parcial de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de La Orotava",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38028": {
   "nombre": "Puerto de la Cruz",
@@ -330,7 +346,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Puerto de la Cruz",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38031": {
   "nombre": "Los Realejos",
@@ -350,7 +367,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Los Realejos, publicado el 05/12/2025 en el BOC 242/25 y el 28/11/2025 en el BOP 144/25",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38032": {
   "nombre": "El Rosario",
@@ -370,7 +388,8 @@
   "plan": "Aprobación Definitiva de Texto Refundido de las Normas Subsidiarias de El Rosario publicada el 10/01/1992 en el BOC 005/92",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38034": {
   "nombre": "San Juan de la Rambla",
@@ -390,7 +409,8 @@
   "plan": "Aprobación Definitiva de Modo Parcial de Adaptación Plena al D.L. 1/2000 de Plan General de Ordenación de San Juan de La Rambla",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38035": {
   "nombre": "San Miguel de Abona",
@@ -410,7 +430,8 @@
   "plan": "Aprobación Definitiva de Plan General Supletorio de San Miguel de Abona, publicado el 13/01/2026 en el BOC 007/26 y el 07/01/2026 en el BOP003/26",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38039": {
   "nombre": "Santa Úrsula",
@@ -430,7 +451,8 @@
   "plan": "Aprobación Definitiva Parcial de Plan General de Ordenación de Santa Úrsula",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38040": {
   "nombre": "Santiago del Teide",
@@ -450,7 +472,8 @@
   "plan": "Aprobación Definitiva de Modo Parcial de Adaptación Plena de Plan General de Ordenación de Santiago del Teide",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38041": {
   "nombre": "El Sauzal",
@@ -470,7 +493,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de El Sauzal por Pleno COTMAC el 01/10/2010",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38042": {
   "nombre": "Los Silos",
@@ -490,7 +514,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Los Silos por Acuerdo COTMAC 30/06/2004",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38043": {
   "nombre": "Tacoronte",
@@ -510,7 +535,8 @@
   "plan": "Aprobación Definitiva de Adaptación Básica al D.L. 1/2000 del Plan General de Ordenación de Tacoronte, publicado el 23/08/2004 en el BOC 162/04 y el 27/08/2004 en el BOP 121/04",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38044": {
   "nombre": "El Tanque",
@@ -530,7 +556,8 @@
   "plan": "Aprobación Definitiva de Normas Subsidiarias de Planeamiento de El Tanque",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38046": {
   "nombre": "Tegueste",
@@ -550,7 +577,8 @@
   "plan": "Aprobación Definitiva de Plan General de Ordenación de Tegueste, publicado el 03/12/2014 en el BOP 158/14",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38051": {
   "nombre": "La Victoria de Acentejo",
@@ -570,7 +598,8 @@
   "plan": "Aprobación definitiva de Normas Subsidiarias de La Victoria",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "38052": {
   "nombre": "Vilaflor de Chasna",
@@ -590,7 +619,8 @@
   "plan": "Aprobación Definitiva de Normas Subsidiarias de Vilaflor",
   "siose": true,
   "lidar": true,
-  "isla": "Tenerife"
+  "isla": "Tenerife",
+  "osm3d": true
  },
  "35001": {
   "nombre": "Agaete",
@@ -609,7 +639,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35002": {
   "nombre": "Agüimes",
@@ -628,7 +659,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35003": {
   "nombre": "Antigua",
@@ -647,7 +679,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35004": {
   "nombre": "Arrecife",
@@ -666,7 +699,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35005": {
   "nombre": "Artenara",
@@ -685,7 +719,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35006": {
   "nombre": "Arucas",
@@ -704,7 +739,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35007": {
   "nombre": "Betancuria",
@@ -723,7 +759,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35008": {
   "nombre": "Firgas",
@@ -742,7 +779,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35009": {
   "nombre": "Gáldar",
@@ -761,7 +799,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35010": {
   "nombre": "Haría",
@@ -780,7 +819,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35011": {
   "nombre": "Ingenio",
@@ -799,7 +839,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35012": {
   "nombre": "Mogán",
@@ -818,7 +859,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35013": {
   "nombre": "Moya",
@@ -837,7 +879,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35014": {
   "nombre": "La Oliva",
@@ -856,7 +899,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35015": {
   "nombre": "Pájara",
@@ -875,7 +919,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35016": {
   "nombre": "Las Palmas de Gran Canaria",
@@ -894,7 +939,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35017": {
   "nombre": "Puerto del Rosario",
@@ -913,7 +959,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35018": {
   "nombre": "San Bartolomé",
@@ -932,7 +979,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35019": {
   "nombre": "San Bartolomé de Tirajana",
@@ -951,7 +999,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35020": {
   "nombre": "La Aldea de San Nicolás",
@@ -970,7 +1019,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35021": {
   "nombre": "Santa Brígida",
@@ -989,7 +1039,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35022": {
   "nombre": "Santa Lucía de Tirajana",
@@ -1008,7 +1059,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35023": {
   "nombre": "Santa María de Guía de Gran Canaria",
@@ -1027,7 +1079,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35024": {
   "nombre": "Teguise",
@@ -1046,7 +1099,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35025": {
   "nombre": "Tejeda",
@@ -1065,7 +1119,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35026": {
   "nombre": "Telde",
@@ -1084,7 +1139,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35027": {
   "nombre": "Teror",
@@ -1103,7 +1159,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35028": {
   "nombre": "Tías",
@@ -1122,7 +1179,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35029": {
   "nombre": "Tinajo",
@@ -1141,7 +1199,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35030": {
   "nombre": "Tuineje",
@@ -1160,7 +1219,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35031": {
   "nombre": "Valsequillo de Gran Canaria",
@@ -1179,7 +1239,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35032": {
   "nombre": "Valleseco",
@@ -1198,7 +1259,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35033": {
   "nombre": "Vega de San Mateo",
@@ -1217,7 +1279,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "35034": {
   "nombre": "Yaiza",
@@ -1236,7 +1299,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38002": {
   "nombre": "Agulo",
@@ -1255,7 +1319,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38003": {
   "nombre": "Alajeró",
@@ -1274,7 +1339,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38007": {
   "nombre": "Barlovento",
@@ -1293,7 +1359,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38008": {
   "nombre": "Breña Alta",
@@ -1312,7 +1379,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38009": {
   "nombre": "Breña Baja",
@@ -1331,7 +1399,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38013": {
   "nombre": "Frontera",
@@ -1350,7 +1419,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38014": {
   "nombre": "Fuencaliente de La Palma",
@@ -1369,7 +1439,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38016": {
   "nombre": "Garafía",
@@ -1388,7 +1459,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38021": {
   "nombre": "Hermigua",
@@ -1407,7 +1479,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38024": {
   "nombre": "Los Llanos de Aridane",
@@ -1426,7 +1499,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38027": {
   "nombre": "El Paso",
@@ -1445,7 +1519,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38029": {
   "nombre": "Puntagorda",
@@ -1464,7 +1539,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38030": {
   "nombre": "Puntallana",
@@ -1483,7 +1559,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38033": {
   "nombre": "San Andrés y Sauces",
@@ -1502,7 +1579,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38036": {
   "nombre": "San Sebastián de La Gomera",
@@ -1521,7 +1599,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38037": {
   "nombre": "Santa Cruz de La Palma",
@@ -1540,7 +1619,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38045": {
   "nombre": "Tazacorte",
@@ -1559,7 +1639,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38047": {
   "nombre": "Tijarafe",
@@ -1578,7 +1659,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38048": {
   "nombre": "Valverde",
@@ -1597,7 +1679,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38049": {
   "nombre": "Valle Gran Rey",
@@ -1616,7 +1699,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38050": {
   "nombre": "Vallehermoso",
@@ -1635,7 +1719,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38053": {
   "nombre": "Villa de Mazo",
@@ -1654,7 +1739,8 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  },
  "38901": {
   "nombre": "El Pinar de El Hierro",
@@ -1673,6 +1759,7 @@
   "relieve": true,
   "suelo": false,
   "siose": true,
-  "lidar": true
+  "lidar": true,
+  "osm3d": true
  }
 }
