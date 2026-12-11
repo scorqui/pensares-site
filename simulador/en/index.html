@@ -297,7 +297,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tip.fija{pointer-events:auto;padding-right:30px}.tip .tipx{position:absolute;top:4px;right:4px;margin:0;padding:0 6px;min-height:0;line-height:20px;background:transparent;color:#1B1B24;border:0;font-size:14px}
 #tab tr.on td{background:color-mix(in srgb,#ffc400 22%,transparent)}
 #tab .fbt{font-size:12px;margin-left:6px;opacity:.85}
-.svl{font-weight:600;text-decoration:underline}#sv3 .svl{color:#FFD27A}
+.svl{font-weight:600;text-decoration:underline}.mvl{margin:-4px 0 12px}#sv3 .svl{color:#FFD27A}
 .idioma{float:right;font-size:14px;font-weight:600;margin:2px 0 0 12px}
 </style>
 <script>try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
@@ -506,7 +506,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261211b',vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261211c',vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-GB');
@@ -878,11 +878,13 @@ function ficha(){if(FI<0||!res[FI])return;const o=par(),q=eff(o),r=res[FI],s=r.s
       <p class="note" style="margin:0">In ${MC.N} runs varying ${mcQue()}: ${c.map((n,j)=>n?`${Q[j].t.split(':')[0].toLowerCase()} ${PC(n/MC.N)}`:'').filter(Boolean).join(' · ')}.</p>
       ${amp?`<h3 style="margin-top:10px">Thresholds that change its level on their own</h3>`:''}${!amp?'':cam.length?'<ul>'+cam.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p class="note">None: moving a single threshold to the edge of its range does not change the section’s level.</p>'}`}
   const ra=resA[FI];
-  $('fichab').innerHTML=`<p class="por"><b>${esc(nombre(FI))}</b><br><span class="note" style="font-size:14px">Section ${esc(s.CUSEC)} · ${MUN[s.CUSEC.slice(0,5)]} · ${fmt(r.pob)} res. aged 16+</span> ${LV(r.q)}<br>It is rated <b>${Q[+r.q-1].t.split(':')[0].toLowerCase()}</b> because ${vt}, and ${pt}.${ra?` In reference A (${esc(refNom())}) it is ${LV(ra.q)}${ra.q!==r.q?': '+esc(porque(ra,r)):''}.`:''}</p>
+  $('fichab').innerHTML=`<p class="por"><b>${esc(nombre(FI))}</b><br><span class="note" style="font-size:14px">Section ${esc(s.CUSEC)} · ${MUN[s.CUSEC.slice(0,5)]} · ${fmt(r.pob)} res. aged 16+</span> ${LV(r.q)}<br>It is rated <b>${Q[+r.q-1].t.split(':')[0].toLowerCase()}</b> because ${vt}, and ${pt}.${ra?` In reference A (${esc(refNom())}) it is ${LV(ra.q)}${ra.q!==r.q?': '+esc(porque(ra,r)):''}.`:''}</p>${mvA(s.CUSEC)}
     <div class="f2"><div>${SCQ?`<h3>Vulnerability: ${esc(vmedNom(q))}</h3>${indBarras(FI,q)}`:`<h3>Vulnerability: the six criteria (0 to 1)</h3>${cr}<p class="note">The index is the geometric mean of the six: a low criterion pulls it down more than a high one lifts it. The line is the median of the area.${arr.length?` Above the median: ${arr.join(', ')}.`:''}</p>`}</div>
     <div><h3>Hazards</h3><div class="scroll">${hz}</div></div></div>
     <h3 style="margin-top:16px">Is this level robust?</h3>${inc}
     <details class="ind" style="margin-top:16px"><summary><b>All indicators for the section</b></summary>${indTabla(FI)}</details>`}
+/* v36 */const MVU='https://pensares.webs.ull.es/vulnerabilidad/multivuln.html';
+function mvA(c){return`<p class="mvl"><a class="svl" href="${MVU}#${document.documentElement.lang==='en'?'lang=en&':''}seccion=${encodeURIComponent(c)}" target="_blank" rel="noopener">See this section in the PENSARes Multi-vulnerability portal ↗</a> <span class="note">(IDV Global+ index, its 9 dimensions and the 2015–2023 trend; opens in a new tab)</span></p>`}
 function indBarras(i,q){const vs=vids(q).map(vById).filter(Boolean);
   return vs.map(v=>{const r=rango(v,q),x=vval(v,S[i]),p=r[i],md=pctl(r.filter((y,j)=>y!=null&&IN[j]),50);return`<div class="cr ${p!=null&&p>md?'hi':''}"><span title="${esc(v.t)}">${esc(v.t)}</span><div class="t"><div style="width:${p==null?0:100*p}%"></div><i style="left:${100*md}%" title="Median of the area"></i></div><span class="v">${p==null?'n/a':Math.round(100*p)}</span></div><p class="note" style="margin:-2px 0 6px">${vfmt(v,x)} · ${v.dir===-1?'the lower, the less favourable':'the higher, the less favourable'} · ${esc(v.src)}</p>`}).join('')
     +`<p class="note">Bar: percentile in ${esc(RKN(q,i))} in the unfavourable direction (100 = the worst-off section). The line is the median of the area.${q.hor!=='hoy'?' In 2049 the indicators stay at their latest value: the PGI does not project them by section; population and hazards change.':''}</p>`}
