@@ -330,7 +330,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <div class="c3">
             <div><label for="c3amb">Ver</label><select id="c3amb"><option value="todo">Todo el municipio</option><option value="entorno" selected>Una sección, con el entorno en gris</option><option value="sola">Solo una sección</option></select></div>
             <div class="w2"><label for="c3pick_q">Sección</label><div class="pick" id="c3pick"></div><p class="hint" style="font-size:12px;color:#B9B6CC;margin:4px 0 0">Búscala por nombre, tócala en el minimapa o toca un edificio.</p><select id="c3sec" hidden aria-hidden="true" tabindex="-1"></select></div>
-            <div><label for="c3col">Color de los edificios</label><select id="c3col"><option value="prio">Prioridad de su sección (simulación)</option><option value="cambio">Cambio de prioridad frente a la referencia</option><option value="rob">Firmeza de «muy alta» con la incertidumbre</option><option value="sol">Horas de sol de tarde en la fachada</option><option value="svf">Apertura al cielo de la calle (SVF)</option><option value="anio">Año de construcción</option><option value="var">Un indicador de su sección</option></select></div><div id="c3varb" hidden><label for="c3var">Indicador</label><select id="c3var"></select></div>
+            <div><label for="c3col">Color de los edificios</label><select id="c3col"><option value="prio">Prioridad de su sección (simulación)</option><option value="cambio">Cambio de prioridad frente a la referencia</option><option value="rob">Firmeza de «muy alta» con la incertidumbre</option><option value="sol">Horas de sol de tarde en la fachada</option><option value="svf">Apertura al cielo de la calle (SVF)</option><option value="uso">Uso del edificio (viviendas, servicios, turismo)</option><option value="anio">Año de construcción</option><option value="var">Un indicador de su sección</option></select></div><div id="c3varb" hidden><label for="c3var">Indicador</label><select id="c3var"></select></div>
             <div class="w2"><div class="row"><label for="c3d">Día</label><output id="o_c3d"></output></div><div class="d3"><select id="c3mes" aria-label="Mes"><option value="0">enero</option><option value="1">febrero</option><option value="2">marzo</option><option value="3">abril</option><option value="4">mayo</option><option value="5" selected>junio</option><option value="6">julio</option><option value="7">agosto</option><option value="8">septiembre</option><option value="9">octubre</option><option value="10">noviembre</option><option value="11">diciembre</option></select><input type="range" id="c3d" min="1" max="31" value="21" aria-label="Día del mes"></div>
               <div class="q3"><button type="button" data-q="2-20">Equinoccio (mar)</button><button type="button" data-q="5-21">Solsticio de verano</button><button type="button" data-q="8-22">Equinoccio (sep)</button><button type="button" data-q="11-21">Solsticio de invierno</button></div></div>
             <div><div class="row"><label for="c3h">Hora oficial canaria</label><output id="o_c3h"></output></div><input type="range" id="c3h" min="5" max="21.5" step="0.0833333" value="17"><p class="sol3" id="sol3"></p></div>
@@ -504,7 +504,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261210m',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261211a',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -1010,7 +1010,9 @@ const RBC=[[214,210,200],RGB('#F0DDB5'),RGB('#E0896A'),RGB('#A11D3A'),RGB('#6E0F
 const CHC={in:RGB('#6E0F28'),up:RGB('#E0896A'),eq:[214,210,200],dn:RGB('#7FA0F0'),out:RGB('#1740B0')};
 const SOL=['#fff5c8','#fdbb60','#f0703c','#b2182b'].map(RGB),SVF=['#3f007d','#807dba','#dadaeb','#f7f7fb'].map(RGB);
 const ANIO=[[1940,'#6b3d0e','Antes de 1940'],[1980,'#c58a3a','1940–1979'],[2007,'#7fc8bd','1980–2006'],[9999,'#0b6b60','2007 o después (CTE)']].map(([y,c,t])=>[y,RGB(c),t,c]);
-function color3(b){const m=$('c3col').value;if(m==='var'&&(!VK||VK.v!==vcur()))vclases();
+const USOC={v:['#F4F1EA','Viviendas'],o:['#8A8FA6','Otros usos no residenciales (comercio, oficinas, industria, almacén…)'],e:['#2F6FD6','Centros educativos'],s:['#D7263D','Centros sanitarios'],a:['#9B5DE5','Residencias y servicios sociales'],t:['#F29F05','Alojamiento turístico'],p:['#16A085','Seguridad y emergencias']};
+const USOR=Object.fromEntries(Object.entries(USOC).map(([k,v])=>[k,RGB(v[0])]));
+function color3(b){if($('c3col').value==='uso')return b.u?USOR[b.u]:GRIS;const m=$('c3col').value;if(m==='var'&&(!VK||VK.v!==vcur()))vclases();
   if(m==='prio'){const r=res[b.s];const c=r?QC[+r.q-1]:GRIS;return b.res?c:mezcla(c,[236,238,240],.55)}
   if(m==='rob'){const c=res[b.s]?RBC[rob(b.s)]:GRIS;return b.res?c:mezcla(c,[236,238,240],.55)}
   if(m==='cambio'){const k=res[b.s]?cambio(b.s):null,c=k?CHC[k]:GRIS;return b.res?c:mezcla(c,[236,238,240],.55)}
@@ -1275,7 +1277,7 @@ function capas3(){const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSE
       billboard:true,sizeUnits:'pixels',getSize:14,characterSet:'auto',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',fontWeight:600,
       getColor:[34,34,40],fontSettings:{sdf:true},background:true,getBackgroundColor:[255,255,255,240],backgroundPadding:[5,2],backgroundBorderRadius:4,getBorderColor:[60,60,72,160],getBorderWidth:1,coordinateSystem:CS,coordinateOrigin:O,
       parameters:{depthWriteEnabled:false,depthCompare:'always'}})]:[]),
-    new deck.PolygonLayer({id:'edif',data:bldV(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
+    new deck.PolygonLayer({id:'edif',data:bldV(),extruded:true,wireframe:true,getLineColor:[40,36,44,90],lineWidthUnits:'pixels',getPolygon:b=>b.hp?[b.p,...b.hp]:b.p,getElevation:b=>b.h,getFillColor:b=>modo3()==='entorno'&&b.s!==sec3()&&$('c3col').value!=='uso'?[208,212,217]:color3(b),coordinateSystem:CS,coordinateOrigin:O,pickable:true,
       material:{ambient:.45,diffuse:.55,shininess:8,specularColor:[40,40,40]},updateTriggers:{getFillColor:v+modo3()+sec3()}}),
     ...(FI<0?[]:[...(window.av3s?[new deck.PathLayer({id:'avisos3',data:av3s(),getPath:d=>d.p,getColor:d=>d.c,getWidth:8,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})]:[]),new deck.PathLayer({id:'limite',data:lim3(),getPath:d=>d,getColor:[255,196,0],getWidth:3,widthUnits:'pixels',coordinateSystem:CS,coordinateOrigin:O,parameters:{depthCompare:'always'}})])]}
 // v22: la luz viene del sol de la fecha y hora elegidas; en «En un instante», sombras reales (mapa de sombras de deck.gl):
@@ -1304,6 +1306,7 @@ function leyenda3(){const m=$('c3col').value;let h='';$('c3varb').hidden=m!=='va
   if(m==='cambio')h=CH.map(x=>`<span><i style="background:${x.k==='eq'?'#D6D2C8':x.c}"></i>${x.t}</span>`).join('')+`<span>Referencia A: ${esc(refNom())}</span>`;
   if(m==='sol')h=`<span><i style="background:#fff5c8"></i>0 h</span><span><i style="background:#f0703c"></i>≈4 h</span><span><i style="background:#b2182b"></i>7 h de sol de tarde (más calor)</span>`;
   if(m==='svf')h=`<span><i style="background:#3f007d"></i>Calle cerrada (SVF bajo: retiene calor de noche)</span><span><i style="background:#f7f7fb"></i>Abierta</span>`;
+  if(m==='uso'){const n={};for(const b of BLD)if(!b.pt&&b.u)n[b.u]=(n[b.u]||0)+1;h=Object.entries(USOC).map(([k,[c,t]])=>`<span><i style="background:${c}"></i>${t}${n[k]?' · '+fmt(n[k]):''}</span>`).join('')+`<span style="opacity:.8">Viviendas y no residenciales: Catastro. Servicios: centros educativos del Gobierno de Canarias, REGCESS, Registro General Turístico y OpenStreetMap, situados sobre la huella del edificio (pueden caer en el de al lado)</span>`}
   if(m==='anio')h=ANIO.map(a=>`<span><i style="background:${a[3]}"></i>${a[2]}</span>`).join('');
   if(m==='var')h=`<span><b>${esc(vcur().t)}</b> (cada edificio toma el valor de su sección; los no residenciales, más claros)</span>`+vleg();
   if(modo3()!=='todo'){const i=sec3(),r=res.find(x=>x.s===S[i]),bs=BLD.filter(b=>b.s===i&&!b.pt);
@@ -1316,7 +1319,7 @@ function leyenda3(){const m=$('c3col').value;let h='';$('c3varb').hidden=m!=='va
   $('leg3').innerHTML=h}
 let rafp=0;function pinta3(){if(!DK||rafp||cargando3)return;if(esc3(sec3())!==ESC3){cambia3();return}nota3();rafp=requestAnimationFrame(()=>{rafp=0;luz3();DK.setProps({layers:capas3()});leyenda3()})}
 function tip3({object:b}){if(!b)return null;const s=S[b.s];
-  return{html:`<b>${esc(s?nombre(b.s):'')}</b><br>${esc(s?s.CUSEC:'')} · ${s?MUN[s.CUSEC.slice(0,5)]:''} · toca para elegir esta sección<br>${b.pt?'Otro cuerpo del mismo edificio (altura distinta, según el LiDAR)':b.res?fmt(b.viv)+' viviendas':'No residencial'} · ${b.anio??'año s. d.'}<br>Altura ${b.h.toFixed(0)} m${TER?' · suelo a '+b.z0.toFixed(0)+' m':''}${b.af===0?' (LiDAR)':b.af===2?' (plantas × 3 m)':''}<br>Sol de tarde en fachada: ${b.sol==null?'s. d.':b.sol.toFixed(1).replace('.',',')+' h'} · SVF: ${b.svf==null?'s. d.':b.svf.toFixed(2).replace('.',',')}`,
+  return{html:`<b>${esc(s?nombre(b.s):'')}</b><br>${esc(s?s.CUSEC:'')} · ${s?MUN[s.CUSEC.slice(0,5)]:''} · toca para elegir esta sección<br>${b.u&&b.u!=='v'&&b.u!=='o'?`<b>${esc(USOC[b.u][1])}</b>${b.un?': '+esc(b.un):''}<br>`:''}${b.pt?'Otro cuerpo del mismo edificio (altura distinta, según el LiDAR)':b.res?fmt(b.viv)+' viviendas':'No residencial'} · ${b.anio??'año s. d.'}<br>Altura ${b.h.toFixed(0)} m${TER?' · suelo a '+b.z0.toFixed(0)+' m':''}${b.af===0?' (LiDAR)':b.af===2?' (plantas × 3 m)':''}<br>Sol de tarde en fachada: ${b.sol==null?'s. d.':b.sol.toFixed(1).replace('.',',')+' h'} · SVF: ${b.svf==null?'s. d.':b.svf.toFixed(2).replace('.',',')}`,
     style:{background:'#fff',color:'#1B1B24',borderRadius:'8px',fontSize:'13px',padding:'8px 10px',fontFamily:'Hanken Grotesk,sans-serif'}}}
 // --- escenas 3D: SC-LL (ficheros en la raiz, con relieve y planeamiento) y una por municipio en 3d/<INE>/ ---
 let ESC3=null,ESCS=null;const ESCC={};
@@ -1332,6 +1335,7 @@ async function escena3(k){const L=$('load3');L.style.display='';
     // v22: e[13] patios interiores (huecos) y e[14]=1 en las partes secundarias de un edificio (sin viviendas; no se cuentan como edificio)
     const par2=a=>{const p=[];for(let i=0;i<a.length;i+=2)p.push([a[i],a[i+1]]);return p};
     BLD=J.edificios.map(e=>({s:e[0],p:par2(e[1]),hp:e[13]?e[13].map(par2):null,pt:e[14]?1:0,h:Math.max(2.5,e[2]||3),viv:e[3]||0,anio:e[4],res:e[5],sol:e[6],svf:e[8],af:e[10]}));
+    /* v34 */try{const ru=await fetch(vq(b+'usos3d.json'));if(ru.ok){const U=await ru.json();if(U.meta.edificios===BLD.length){for(let i=0;i<BLD.length;i++){BLD[i].u=U.u[i];const n=U.n[i];if(n)BLD[i].un=n}}}}catch(e){console.warn('Sin usos de los edificios:',e.message)}
     const hay=q=>k==='SC_LL'||ESCS?.[k]?.[q];
     if(hay('suelo'))try{L.textContent='Cargando usos del suelo…';const ru=await fetch(vq(b+'suelo.json'));if(ru.ok){const U=await ru.json();
         USO=U.poligonos.map(p=>({c:U.meta.categorias[p[0]],r:p.slice(1).map(a=>{const q=[];for(let i=0;i<a.length;i+=2)q.push([a[i],a[i+1]]);return q})}))}}catch(e){USO=null;console.warn('Sin usos del suelo:',e.message)}
