@@ -553,7 +553,7 @@ function sombra(sb){SB=sb;const F=sb.fuentes||{},av=(sb.avisos||[]).map(a=>({...
     if(v.length)dr=`; median change vs the twin’s income: ${(100*v[v.length>>1]).toFixed(1)} % (${fmt(v.filter(x=>x<0).length)} sections fall)${r.periodo>2024?'. Vulnerability still uses 2024 income: vulnerabilidad_2024.py must be run again':''}`}
   const nuevas=(c?.secciones_nuevas||[]).filter(n=>!S.some(x=>x.CUSEC===n.CUSEC)),yaN=S.filter(x=>x.nueva_2024).length;
   const li=[];
-  li.push(av.length?`<b>${av.length} AEMET warning${av.length>1?'s':''}</b> affect${av.length>1?'':'s'} the area:<ul>`+av.map(a=>`<li><span class="av" style="background:${NIV[a.nivel]||'#999'}"></span>${esc(a.titular)} · ${fechaES(a.inicio)} → ${fechaES(a.fin)} · ${fmt(a.secciones.length)} sections (counts as ${HZT(a.peligro)})</li>`).join('')+'</ul>'
+  li.push(av.length?`<b>${av.length} AEMET warning${av.length>1?'s':''}</b> affect${av.length>1?'':'s'} the area:<ul>`+av.map(a=>`<li><span class="av" style="background:${NIV[a.nivel]||'#999'}"></span>${esc(avEN(a.titular))} · ${fechaES(a.inicio)} → ${fechaES(a.fin)} · ${fmt(a.secciones.length)} section${a.secciones.length===1?'':'s'} (counts as ${HZT(a.peligro)})</li>`).join('')+'</ul>'
     :`No AEMET warning affects the area${F.avisos?.en_canarias?` (${F.avisos.en_canarias} in other parts of the Canary Islands)`:''}.`);
   if(c)li.push(`Population: ${esc(c.nombre)}, year ${c.periodo}${c.periodo>2024?' (now the baseline of the simulator)':' (the same one the twin uses)'}.`+(nuevas.length?` <b>INE has created ${nuevas.length} new sections</b> (${nuevas.map(n=>n.CUSEC).join(', ')}; ${fmt(nuevas.reduce((a,n)=>a+n.pob16,0))} res. 16+) that the twin does not have yet: the geometry needs updating (scripts/secciones_nuevas_2024.py).`:yaN?` The ${yaN} new sections of the 2024 section boundaries are already in the twin.`:''));
   if(r)li.push(`Income: ${esc(r.nombre)}, year ${r.periodo}${dr}.`);
@@ -777,6 +777,12 @@ const F1=(v,d=1)=>v==null||isNaN(v)?'n/a':(+v).toFixed(d),PC=x=>Math.round(100*x
 const lab=k=>document.querySelector(`label[for="${k}"]`)?.textContent||k;
 let MC=null,tInc=0,FI=-1,NOM={};
 const sinAc=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function avEN(t){const m=/^Aviso de (.+?) de nivel (\w+)\.\s*(.*)$/.exec(String(t||''));if(!m)return t;
+  const F={'costeros':'coastal events','polvo en suspensión':'airborne dust','temperaturas máximas':'maximum temperatures','temperaturas mínimas':'minimum temperatures','vientos':'wind','viento':'wind','lluvias':'rain','lluvia':'rain','tormentas':'thunderstorms','nevadas':'snow','nieves':'snow','nieblas':'fog','niebla':'fog','aludes':'avalanches','deshielos':'thaw','galernas':'sudden squalls (galerna)','rissagas':'rissagas (meteotsunami)','fenómenos costeros':'coastal events','calor':'heat','frío':'cold'},
+  C={'amarillo':'Yellow','naranja':'Orange','rojo':'Red','verde':'Green'};
+  let z=m[3].replace(/^Costa - /,'Coast – ').replace(/^Área metropolitana de (.+)$/,'$1 metropolitan area');
+  for(const[a,b]of[['Este, sur y oeste de ','East, south and west of '],['Norte y nordeste de ','North and north-east of '],['Nordeste de ','North-east of '],['Noroeste de ','North-west of '],['Sureste de ','South-east of '],['Suroeste de ','South-west of '],['Norte de ','North of '],['Sur de ','South of '],['Este de ','East of '],['Oeste de ','West of '],['Cumbres de ','Summits of '],['Interior de ','Inland '],['Litoral de ','Coastline of ']])z=z.replace(a,b);
+  return `${C[m[2]]||m[2]} warning for ${F[m[1]]||m[1]}. ${z}`}
 function ambNom(){return AMB==='CAN'?'the Canary Islands':IC[AMB]?IC[AMB]:AMB==='SC_LL'?'Santa Cruz and La Laguna':MUN[AMB]||AMB}
 const cobN=k=>{const c=D?.cobertura?.[k]||['38038','38023'],I=D?.islas;if(!I)return c.map(x=>MUN[x]).join(' and ');const p=[];let todas=1;for(const[i,ms]of Object.entries(I)){const h=ms.filter(x=>c.includes(x));if(h.length<ms.length)todas=0;if(h.length)p.push(h.length===ms.length?i:h.map(x=>MUN[x]).join(', '))}return todas?'all of the Canary Islands':p.join(' and ')};
 // ámbito: qué secciones se ven y cuentan (el cálculo es siempre de toda la isla; el ámbito filtra)
