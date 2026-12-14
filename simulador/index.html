@@ -506,7 +506,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261211c',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261214a',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -1005,7 +1005,14 @@ fetch(vq('datos.json')).then(r=>r.json()).then(d=>{
     t.insertAdjacentHTML('beforeend','<br>'+svA(lo,la,'Ver la calle aquí en Google Street View'))},0));$('tip').addEventListener('click',e=>{if(e.target.closest('.tipx'))tipX()});
   $('map').addEventListener('click',e=>{tip(e);const t=$('tip');if(t.style.display==='block'){t.classList.add('fija');t.insertAdjacentHTML('afterbegin','<button type="button" class="tipx" aria-label="Cerrar" title="Cerrar">✕</button>')}else t.classList.remove('fija')});
   upd();const ro=new ResizeObserver(draw);ro.observe($('map'));
-  if(location.hash==='#ciudad-3d'){vista('3d');history.replaceState(null,'','#mi-seccion')}window.tabsIni&&tabsIni();
+  /* v37 */const SECRE=/(^|[#&])(seccion|cusec)=/;
+  window.irSec=(hs=location.hash)=>{const h=new URLSearchParams(hs.replace(/^#/,'')),c=(h.get('seccion')||h.get('cusec')||'').trim(),i=c?S.findIndex(s=>s.CUSEC===c):-1;
+    if(!c)return false;history.replaceState(null,'','#mi-seccion');if(i<0)return false;
+    if(!IN[i]){const m=c.slice(0,5),is=Object.entries(D?.islas||{}).find(([k,v])=>v.includes(m));$('amb').value=is&&ICR[is[0]]?ICR[is[0]]:'CAN';setAmb();draw();upd()}
+    window.irTab&&irTab('mi-seccion');elige(i,{zoom:true,ir:true});return true};
+  addEventListener('hashchange',()=>{if(SECRE.test(location.hash))irSec()});
+  const SEC0=SECRE.test(location.hash)?location.hash:'';if(SEC0)history.replaceState(null,'','#mi-seccion');
+  if(location.hash==='#ciudad-3d'){vista('3d');history.replaceState(null,'','#mi-seccion')}window.tabsIni&&tabsIni();if(SEC0)irSec(SEC0);
 }).catch(()=>{$('load').textContent='No se pudieron cargar los datos (datos.json).'});
 
 /* ---------- vista 3D ---------- */
