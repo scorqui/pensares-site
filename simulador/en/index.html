@@ -506,7 +506,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261214a',vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261214b',vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-GB');
@@ -1574,11 +1574,19 @@ function calles2d(){let g=svg.querySelector('#cal2');if(!g){g=document.createEle
   const ux=X=>(X-T.ox)/T.k+geo.x0,uy=Y=>geo.y1-(Y-T.oy)/T.k,vx0=ux(VB[0]),vx1=ux(VB[0]+VB[2]),vy1=uy(VB[1]),vy0=uy(VB[1]+VB[3]),
     fuera=b=>b[2]<vx0||b[0]>vx1||b[3]<vy0||b[1]>vy1,ks=new Set();
   S.forEach((s,i)=>{if(IN[i]&&!fuera(SBB[i])){const e=M2E[s.CUSEC.slice(0,5)];if(e)ks.add(e)}});
-  const X=x=>((x-geo.x0)*T.k+T.ox).toFixed(2),Y=y=>((geo.y1-y)*T.k+T.oy).toFixed(2);let d0='',d2='',tx='',nt=0;const fs=11/z;
+  const X=x=>((x-geo.x0)*T.k+T.ox).toFixed(2),Y=y=>((geo.y1-y)*T.k+T.oy).toFixed(2);let d0='',d2='',tx='',nt=0;/* v38 */const MOV=matchMedia('(max-width:760px)').matches,fs=(MOV?12:11)/z,CR=[];
   for(const k of ks){const c=CAL[k];if(!c){cargaCal(k);continue}if(typeof c!=='object')continue;
     for(const p of c.P){if(fuera(p.b))continue;let d='';for(const r of p.r){d+='M'+X(r[0])+','+Y(r[1]);for(let i=2;i<r.length;i+=2)d+='L'+X(r[i])+','+Y(r[i+1]);d+='Z'}if(p.c)d2+=d;else d0+=d}
-    if(z>=12)for(const r of c.R){if(nt>=250||r.x<vx0||r.x>vx1||r.y<vy0||r.y>vy1)continue;nt++;
-      let a=-(r.a||0);if(a>90)a-=180;if(a<-90)a+=180;tx+=`<text transform="translate(${X(r.x)},${Y(r.y)}) rotate(${a.toFixed(0)})" font-size="${fs.toFixed(3)}" stroke-width="${(2.5/z).toFixed(3)}">${esc(r.t)}</text>`}}
+    if(z>=12)for(const r of c.R){if((!MOV&&nt>=250)||r.x<vx0||r.x>vx1||r.y<vy0||r.y>vy1)continue;nt++;CR.push(r)}}
+  let RS=CR;if(MOV){const W=svg.clientWidth,H=svg.clientHeight,cx=W/2,cy=H/2,cajas=[],vistos=[];RS=[];
+    const sx=x=>(X(x)-VB[0])*z,sy=y=>(Y(y)-VB[1])*z,pr=r=>(/^(Avenida|Av\.|Autopista|Carretera|Rambla|Paseo|Autovía)/.test(r.t)?0:1e6)+Math.hypot(sx(r.x)-cx,sy(r.y)-cy);
+    for(const r of CR.map(r=>[pr(r),r]).sort((a,b)=>a[0]-b[0]).map(a=>a[1])){if(RS.length>=35)break;
+      const px=sx(r.x),py=sy(r.y),al=(r.a||0)*Math.PI/180,w=r.t.length*12*.56,h=14,hw=(w*Math.abs(Math.cos(al))+h*Math.abs(Math.sin(al)))/2+4,hh=(w*Math.abs(Math.sin(al))+h*Math.abs(Math.cos(al)))/2+4;
+      if(px-hw<-8||px+hw>W+8||py-hh<-8||py+hh>H-26)continue;
+      if(cajas.some(b=>Math.abs(b[0]-px)<b[2]+hw&&Math.abs(b[1]-py)<b[3]+hh))continue;
+      if(vistos.some(v=>v[0]===r.t&&Math.hypot(v[1]-px,v[2]-py)<160))continue;
+      cajas.push([px,py,hw,hh]);vistos.push([r.t,px,py]);RS.push(r)}}
+  for(const r of RS){let a=-(r.a||0);if(a>90)a-=180;if(a<-90)a+=180;tx+=`<text transform="translate(${X(r.x)},${Y(r.y)}) rotate(${a.toFixed(0)})" font-size="${fs.toFixed(3)}" stroke-width="${(2.5/z).toFixed(3)}">${esc(r.t)}</text>`}
   g.innerHTML=(d0?`<path class="c0" fill-rule="evenodd" d="${d0}"/>`:'')+(d2?`<path class="c2" fill-rule="evenodd" d="${d2}"/>`:'')+tx;$('mosm').hidden=!(d0||d2)}
 let F3=-1;const _vista=vista;vista=function(v){_vista(v);if(v==='3d'&&DK&&modo3()!=='todo'&&F3!==FI){F3=FI;setTimeout(enfoca3,60)}};
 {const _e=enfoca3;enfoca3=function(){F3=FI;return _e()}}
