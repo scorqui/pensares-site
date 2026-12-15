@@ -298,6 +298,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #tab tr.on td{background:color-mix(in srgb,#ffc400 22%,transparent)}
 #tab .fbt{font-size:12px;margin-left:6px;opacity:.85}
 .svl{font-weight:600;text-decoration:underline}.mvl{margin:-4px 0 12px}#sv3 .svl{color:#FFD27A}
+#tip3f{display:none;pointer-events:auto;padding-right:30px;z-index:9;max-width:min(280px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;box-sizing:border-box}#tip3f .svl{color:#1B1B24}
 .idioma{float:right;font-size:14px;font-weight:600;margin:2px 0 0 12px}
 </style>
 <script>try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
@@ -326,7 +327,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div id="p2d"><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicator</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Priority map by census section"></svg><div class="tip" id="tip"></div><div class="mosm" id="mosm" hidden>Streets © OpenStreetMap contributors (ODbL)</div><div class="mzb" id="mzb"><button type="button" id="mz1" title="Zoom in" aria-label="Zoom in on the map">+</button><button type="button" id="mz0" title="Zoom out" aria-label="Zoom out of the map">−</button><button type="button" id="mzt" hidden>Show all</button></div></div>
         <div class="leg" id="leg"></div></div>
         <div id="p3d" hidden>
-          <div class="f3" id="fig3"><div class="load3" id="load3">Loading the city in 3D…</div><div class="loc3" id="loc3" aria-label="Minimap: tap a section to see it in 3D"><svg id="loc3svg" role="img" aria-label="Section minimap"></svg><p>Tap a section</p></div></div>
+          <div class="f3" id="fig3"><div class="tip" id="tip3f" role="dialog" aria-label="Building details"></div><div class="load3" id="load3">Loading the city in 3D…</div><div class="loc3" id="loc3" aria-label="Minimap: tap a section to see it in 3D"><svg id="loc3svg" role="img" aria-label="Section minimap"></svg><p>Tap a section</p></div></div>
           <div class="leg3" id="leg3"></div>
           <div class="c3p" id="c3p" hidden role="dialog" aria-label="3D view settings"><div class="c3ph"><b>3D view settings</b><button type="button" id="c3x">Close</button></div>
           <div class="c3">
@@ -506,7 +507,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261214b',vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261215a',vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-GB');
@@ -1339,6 +1340,11 @@ function leyenda3(){const m=$('c3col').value;let h='';$('leg3').classList.toggle
   if(cb)h+='<br><span style="opacity:.85">Land cover (SIOSE 2020):</span>'+COB.m.clases.map((k,i)=>COB.m.porcentaje[k]>=.5?`<span><i style="background:rgb(${COB.m.colores[i]})"></i>${COB.m.textos[i]}</span>`:'').join('');
   $('leg3').innerHTML=h}
 let rafp=0;function pinta3(){if(!DK||rafp||cargando3)return;if(esc3(sec3())!==ESC3){cambia3();return}nota3();rafp=requestAnimationFrame(()=>{rafp=0;luz3();DK.setProps({layers:capas3()});leyenda3()})}
+/* v39 */let PIN3=null;function pin3(b,x,y){const t=$('tip3f'),h=tip3({object:b});if(!h)return;PIN3=b;const dt=document.querySelector('#fig3 .deck-tooltip');if(dt)dt.style.display='none';
+  t.innerHTML='<button type="button" class="tipx" aria-label="Close" title="Close">✕</button>'+h.html.replace(' · tap to select this section<br>',' · section selected<br>')+'<br>'+((a=>a?`<a class="svl" href="${a.href.replace(/&/g,'&amp;')}" target="_blank" rel="noopener">See the street in Google Street View ↗</a>`:'')($('sv3').querySelector('a')))+'<br><button type="button" class="ver3f">Open the section profile</button>';
+  t.style.display='block';const F=$('fig3'),W=F.clientWidth,H=F.clientHeight,w=t.offsetWidth,hh=t.offsetHeight;
+  let l=x+12,u=y+12;if(l+w>W-8)l=Math.max(8,x-12-w);if(u+hh>H-8)u=Math.max(8,y-12-hh);t.style.left=l+'px';t.style.top=u+'px'}
+function pin3x(){PIN3=null;const t=$('tip3f');if(t)t.style.display='none'}
 function tip3({object:b}){if(!b)return null;const s=S[b.s];
   return{html:`<b>${esc(s?nombre(b.s):'')}</b><br>${esc(s?s.CUSEC:'')} · ${s?MUN[s.CUSEC.slice(0,5)]:''} · tap to select this section<br>${b.u&&b.u!=='v'&&b.u!=='o'?`<b>${esc(USOC[b.u][1])}</b>${b.un?': '+esc(b.un):''}<br>`:''}${b.pt?'Another part of the same building (different height, from the LiDAR)':b.res?fmt(b.viv)+' dwellings':'Non-residential'} · ${b.anio??'year n/a'}<br>Height ${b.h.toFixed(0)} m${TER?' · ground at '+b.z0.toFixed(0)+' m':''}${b.af===0?' (LiDAR)':b.af===2?' (storeys × 3 m)':''}<br>Afternoon sun on façade: ${b.sol==null?'n/a':b.sol.toFixed(1)+' h'} · SVF: ${b.svf==null?'n/a':b.svf.toFixed(2)}`,
     style:{background:'#fff',color:'#1B1B24',borderRadius:'8px',fontSize:'13px',padding:'8px 10px',fontFamily:'Hanken Grotesk,sans-serif'}}}
@@ -1392,7 +1398,7 @@ async function escena3(k){const L=$('load3');L.style.display='';
 // v22: hay ciudad 3D en todo municipio con escena en 3d/escenas.json; fuera de Tenerife, solo donde ya se ha hecho
 const fuera3=i=>{const m=S[i]?.CUSEC.slice(0,5);return!!(m&&D?.islas?.Tenerife&&!D.islas.Tenerife.includes(m)&&!(ESCS&&ESCS[m]))};
 let N3='';const nota3=()=>{const i=sec3();if(fuera3(i))$('n3cob').textContent=`${zona(i)} (${ISL[i]}): this municipality does not have a 3D city yet. Still showing ${escNom(ESC3)}.`;else if(N3)$('n3cob').textContent=N3};
-async function cambia3(){if(cargando3)return;if(fuera3(sec3())){nota3();return}const k=esc3(sec3());if(k===ESC3){nota3();return}cargando3=true;const prev=ESC3;
+async function cambia3(){if(cargando3)return;if(fuera3(sec3())){nota3();return}const k=esc3(sec3());if(k===ESC3){nota3();return}cargando3=true;pin3x();const prev=ESC3;
   try{await escena3(k)}catch(e){console.warn('Escena 3D:',e.message);if(prev&&ESCC[prev])await escena3(prev);$('n3cob').textContent=`Could not load ${escNom(k)}: ${e.message}`}
   cargando3=false;if(esc3(sec3())!==ESC3&&ESCC[esc3(sec3())])return cambia3();
   if(DK){DK.setProps({layers:(luz3(),capas3())});leyenda3();enfoca3()}}
@@ -1400,9 +1406,9 @@ async function abrir3d(){if(DK||cargando3)return;cargando3=true;const L=$('load3
   try{await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='../deck.gl-9.3.11.min.js';sc.onload=ok;sc.onerror=ko;document.head.append(sc)});
     try{const re=await fetch(vq('3d/escenas.json'));ESCS=re.ok?await re.json():null}catch(e){ESCS=null}
     await escena3(esc3(sec3()));
-    DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,onViewStateChange:({viewState:w})=>{if(window.rotSched)rotSched();const z=w.zoom>=15.6;if(z!==ROTV){ROTV=z;if(ROT)setTimeout(()=>DK.setProps({layers:capas3()}),0)}},getTooltip:i=>tip3(pick3(i)),onClick:i=>{window.OC3=Date.now();const b=pick3(i).object;if(!b)return;{const O=M3.origen_lonlat,p=b.p;let x=0,y=0;for(const q of p){x+=q[0];y+=q[1]}x/=p.length;y/=p.length;
+    DK=new deck.Deck({parent:$('fig3'),initialViewState:{...todo3(),maxPitch:80},controller:true,onViewStateChange:({viewState:w})=>{if(window.rotSched)rotSched();const z=w.zoom>=15.6;if(z!==ROTV){ROTV=z;if(ROT)setTimeout(()=>DK.setProps({layers:capas3()}),0)}},getTooltip:i=>{const o=pick3(i);return PIN3&&o.object===PIN3?null:tip3(o)},onClick:i=>{window.OC3=Date.now();const b=pick3(i).object;if(!b){pin3x();return}{const O=M3.origen_lonlat,p=b.p;let x=0,y=0;for(const q of p){x+=q[0];y+=q[1]}x/=p.length;y/=p.length;
       const la=O[1]+y/6378137*180/Math.PI,lo=O[0]+x/(6378137*Math.cos(O[1]*Math.PI/180))*180/Math.PI,e=$('sv3');e.hidden=false;
-      e.innerHTML=svA(lo,la,'See the street of the building you tapped in Google Street View')+' <span style="opacity:.75">(opens in a new tab)</span>'}elige(b.s,{zoom:false})},layers:(luz3(),capas3()),
+      e.innerHTML=svA(lo,la,'See the street of the building you tapped in Google Street View')+' <span style="opacity:.75">(opens in a new tab)</span>'}elige(b.s,{zoom:false});pin3(b,i.x,i.y)},layers:(luz3(),capas3()),
       effects:[efecto3()]});
     cargando3=false;leyenda3();if(modo3()!=='todo')enfoca3();window.camara3=v=>DK.setProps({initialViewState:{maxPitch:80,...v}});
     if(esc3(sec3())!==ESC3||fuera3(sec3()))cambia3();
@@ -1418,6 +1424,9 @@ $('loc3svg').addEventListener('click',e=>{const p=e.target.closest('path');if(p)
 let P3D=null;$('fig3').addEventListener('pointerdown',e=>{P3D=[e.clientX,e.clientY]});
 $('fig3').addEventListener('click',e=>{if(!DK||!P3D||e.target.tagName!=='CANVAS'||Math.hypot(e.clientX-P3D[0],e.clientY-P3D[1])>6)return;const t0=Date.now();
   setTimeout(()=>{if(window.OC3>=t0)return;const r=e.target.getBoundingClientRect(),i=DK.pickObject({x:e.clientX-r.left,y:e.clientY-r.top,radius:2});if(i)DK.props.onClick(i,e)},0)});
+$('tip3f').addEventListener('click',e=>{if(e.target.closest('.tipx'))pin3x();else if(e.target.closest('.ver3f')){pin3x();window.irTab?irTab('mi-seccion'):$('fichab')?.scrollIntoView()}});
+$('tip3f').addEventListener('pointerdown',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(e.key==='Escape')pin3x()});
 $('tip').addEventListener('click',e=>{const b=e.target.closest('.ver3');if(!b)return;$('tip').style.display='none';vista('3d');elige(b.dataset.s)});
 $('c3play').addEventListener('click',()=>{if(juego){clearInterval(juego);juego=null;$('c3play').textContent='▶ Animate the day';return}
   if($('c3smod').value!=='inst')$('c3smod').value='inst';
