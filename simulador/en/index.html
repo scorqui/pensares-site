@@ -296,7 +296,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #cal2{pointer-events:none}#cal2 path{stroke:none!important}#cal2 .c0{fill:rgba(255,255,255,.62)}#cal2 .c2{fill:rgba(255,255,255,.38)}
 #cal2 text{fill:#141B3C;paint-order:stroke;stroke:rgba(255,255,255,.9);text-anchor:middle;dominant-baseline:middle;font-family:var(--sans,sans-serif);font-weight:500}
 .mosm{position:absolute;left:8px;bottom:6px;font-size:11px;color:#E9E7F2;background:rgba(20,27,60,.7);padding:1px 6px;border-radius:4px;z-index:2}
-.tip.fija{pointer-events:auto;padding-right:30px}.tip .tipx{position:absolute;top:4px;right:4px;margin:0;padding:0 6px;min-height:0;line-height:20px;background:transparent;color:#1B1B24;border:0;font-size:14px}
+.tip.fija{pointer-events:auto;padding-right:30px}
+#tip{max-height:calc(100% - 12px);overflow:auto;box-sizing:border-box}#map>path.mzon{stroke:#FFD27A!important;stroke-width:2px!important;vector-effect:non-scaling-stroke}#munl text{fill:#fff;paint-order:stroke;stroke:#141B3C;stroke-linejoin:round;font-family:var(--sans,sans-serif);font-weight:700;text-anchor:middle;dominant-baseline:middle;pointer-events:none}#mzb button{white-space:nowrap}@media(max-width:760px){#irmun{max-width:6em}}#irmun{min-height:34px;max-width:8.5em;font-size:13px;background:#141B3C;color:#E9E7F2;border:1px solid #2E3A6E;border-radius:6px;padding:0 6px}.tip .tipx{position:absolute;top:4px;right:4px;margin:0;padding:0 6px;min-height:0;line-height:20px;background:transparent;color:#1B1B24;border:0;font-size:14px}
 #tab tr.on td{background:color-mix(in srgb,#ffc400 22%,transparent)}
 #tab .fbt{font-size:12px;margin-left:6px;opacity:.85}
 .svl{font-weight:600;text-decoration:underline}.mvl{margin:-4px 0 12px}#sv3 .svl{color:#FFD27A}
@@ -326,7 +327,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <div class="views" role="group" aria-label="What to show"><button type="button" data-view="dat" aria-pressed="true">Data</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
       <section class="plate mapa" id="mapa" aria-label="Map and 3D view">
         <div class="mtop"><div class="vistas" role="tablist" aria-label="View"><button type="button" role="tab" id="v2d" aria-selected="true">Map</button><button type="button" role="tab" id="v3d" aria-selected="false">3D</button></div><div class="seg" role="group" aria-label="Map colour" id="mapm"><button type="button" data-m="prio" aria-pressed="true">Priority</button><button type="button" data-m="cambio" aria-pressed="false">Change vs A</button><button type="button" data-m="rob" aria-pressed="false">Robustness of "very high"</button><button type="button" data-m="var" aria-pressed="false">One indicator</button></div><button type="button" id="avb" aria-pressed="false" hidden title="Draw on the map the sections with an AEMET warning today">Today’s warnings</button><span class="msp"></span><div class="msz" role="group" aria-label="Map height"><button type="button" data-mh="t" aria-pressed="false">Strip</button><button type="button" data-mh="m" aria-pressed="true">Medium</button><button type="button" data-mh="g" aria-pressed="false">Large</button></div><button type="button" class="c3b" id="c3b" hidden aria-expanded="false" aria-controls="c3p">3D settings</button></div>
-        <div id="p2d"><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicator</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Priority map by census section"></svg><div class="tip" id="tip"></div><div class="mosm" id="mosm" hidden>Streets © OpenStreetMap contributors (ODbL)</div><div class="mzb" id="mzb"><button type="button" id="mz1" title="Zoom in" aria-label="Zoom in on the map">+</button><button type="button" id="mz0" title="Zoom out" aria-label="Zoom out of the map">−</button><button type="button" id="mzt" hidden>Show all</button></div></div>
+        <div id="p2d"><div id="mvarb" hidden style="margin:8px 0"><label for="mvar" style="margin-right:8px">Indicator</label><select id="mvar"></select><p class="note" id="mvarn" style="margin:4px 0 0"></p></div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Priority map by census section"></svg><div class="tip" id="tip"></div><div class="mosm" id="mosm" hidden>Streets © OpenStreetMap contributors (ODbL)</div><div class="mzb" id="mzb"><select id="irmun" aria-label="Go to an island or a municipality"><option value="">Go to…</option></select><button type="button" id="mz1" title="Zoom in" aria-label="Zoom in on the map">+</button><button type="button" id="mz0" title="Zoom out" aria-label="Zoom out of the map">−</button><button type="button" id="mzt" hidden>Show all</button></div></div>
         <div class="leg" id="leg"></div></div>
         <div id="p3d" hidden>
           <div class="f3" id="fig3"><div class="tip" id="tip3f" role="dialog" aria-label="Building details"></div><div class="load3" id="load3">Loading the city in 3D…</div><div class="loc3" id="loc3" aria-label="Minimap: tap a section to see it in 3D"><svg id="loc3svg" role="img" aria-label="Section minimap"></svg><p>Tap a section</p></div></div>
@@ -509,7 +510,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261217a',vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261217b',vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-GB');
@@ -899,7 +900,8 @@ function tip(e){const c=e.target.closest('circle'),p=e.target.closest('path'),t=
   const r=res[p.dataset.i],s=r.s;
   const ra=resA[p.dataset.i];
   t.innerHTML=`<b>${esc(nombre(S.indexOf(s)))}</b><br>${esc(s.CUSEC)} · ${MUN[s.CUSEC.slice(0,5)]}<br>${Q[+r.q-1].t}${MAPM==='cambio'&&ra?`<br>In A: ${Q[+ra.q-1].t.split(':')[0]} · ${esc(porque(ra,r))}`:''}<br>Pop. 16+: ${fmt(r.pob)} · ${par().vmed==='comp'?'vulnerab.':'score'} ${VTX(r.comp,par())}${MAPM==='var'?`<br><b>${esc(vcur().t)}: ${vfmt(vcur(),vval(vcur(),s))}</b>`:''}${MAPM==='var'?'':`<br>Median income ${par().anyos==='2023'?'2023':'2024'}: ${(par().anyos==='2023'?s.eco_renta_mediana_uc:s.renta_mediana_uc_24)?fmt(par().anyos==='2023'?s.eco_renta_mediana_uc:s.renta_mediana_uc_24)+' €/c.u.':'n/a'}`}<br>Hazards: ${r.h.length?r.h.map(k=>HZ[k]).join(', '):'none'}<br>Infrastructure (selected categories): ${r.ni}<br><button type="button" data-fi="${S.indexOf(s)}" data-ir="1">Why</button> <button type="button" class="ver3" data-s="${S.indexOf(s)}">View in 3D</button>`;if(e.type==='click')abreFicha(S.indexOf(s))}
-  t.style.display='block';const x=e.clientX-b.left+12,y=e.clientY-b.top+12;t.style.left=Math.min(x,b.width-270)+'px';t.style.top=Math.min(y,b.height-120)+'px'}
+  t.style.display='block';ponTip(t,e.clientX,e.clientY)}
+/* v41 */function ponTip(t,cx,cy){const b=$('fig').getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;let x=cx-b.left+12,y=cy-b.top+12;if(x+w>b.width-6)x=Math.max(6,cx-b.left-12-w);if(y+h>b.height-6)y=Math.max(6,Math.min(cy-b.top-12-h,b.height-6-h));t.style.left=x+'px';t.style.top=y+'px'}
 // ---------- explorador de indicadores (v19) ----------
 function exStats(a){const s=[...a].sort((x,y)=>x-y);return{n:s.length,md:pctl(s,50),p25:pctl(s,25),p75:pctl(s,75),mn:s[0],mx:s[s.length-1]}}
 function exEje(a,b,n){const st=(b-a)/n,m=10**Math.floor(Math.log10(st||1)),k=[1,2,2.5,5,10].find(k=>k*m>=st)*m,t=[];for(let x=Math.ceil(a/k)*k;x<=b+1e-9;x+=k)t.push(+x.toFixed(10));return t}
@@ -1618,6 +1620,44 @@ window.rotVis=()=>{if(!DK||!ROT)return ROT||[];if(RVK===ROT)return RVF;RVK=ROT;c
 const _leg=leg2d;leg2d=function(){_leg();avleg()};
 $('avb').addEventListener('click',()=>{AVON=!AVON;avUser=true;avg2d()});
 window.avAuto=()=>{if(!avUser&&AVI.size&&!AVON){AVON=true;avg2d()}};
+/* v41 */const tipF2=()=>$('tip').style.display==='block'&&$('tip').classList.contains('fija');
+function islaDe(m){const e=Object.entries(D?.islas||{}).find(([k,v])=>v.includes(m));return e?e[0]:''}
+function muniBox(ms){const T=window.T2;if(!T||!SB2())return null;let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12,n=0;
+  S.forEach((s,i)=>{if(!IN[i]||!ms.includes(s.CUSEC.slice(0,5)))return;const b=SBB[i];n++;if(b[0]<x0)x0=b[0];if(b[1]<y0)y0=b[1];if(b[2]>x1)x1=b[2];if(b[3]>y1)y1=b[3]});
+  if(!n)return null;const X=x=>(x-geo.x0)*T.k+T.ox,Y=y=>(geo.y1-y)*T.k+T.oy,[,,W,H]=full(),bx=X(x0),by=Y(y1),bw=X(x1)-bx,bh=Y(y0)-by;
+  let w=Math.max(bw*1.15,bh*1.15*W/H,W/60);w=Math.min(w,W*1.2);const h=w*H/W;return[bx+bw/2-w/2,by+bh/2-h/2,w,h]}
+function SB2(){if(!SBB)SBB=S.map(s=>{let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;for(const r of s.anillos)for(const[x,y]of r){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return[x0,y0,x1,y1]});return SBB}
+function muniTip(m){let n=0,k=0,pob=0;S.forEach((s,i)=>{if(!IN[i]||s.CUSEC.slice(0,5)!==m)return;n++;const r=res[i];if(!r)return;if(+r.q===1)k++;pob+=r.pob||0});
+  return`<b>${esc(MUN[m]||m)}</b> · ${esc(islaDe(m))}<br>${fmt(n)} sections · ${fmt(k)} at very high priority<br>Pop. 16+: ${fmt(pob)}<br><span style="opacity:.75">Tap a section to see its data; if they are still too small, tap again to zoom in.</span>`}
+function secDe(t){const p=t.closest?.('path[data-i]');if(p&&p.parentNode===svg)return+p.dataset.i;const c=t.closest?.('#pts circle');if(c){const q=I[c.dataset.j];return q?+q[5]:null}return null}
+function chica(i){const p=svg.querySelector(':scope>path[data-i="'+i+'"]');if(!p)return false;const r=p.getBoundingClientRect();return r.width<14&&r.height<14}
+function fijaMuni(m,cx,cy){const t=$('tip');t.innerHTML='<button type="button" class="tipx" aria-label="Close" title="Close">✕</button>'+muniTip(m);t.classList.add('fija');t.style.display='block';ponTip(t,cx,cy)}
+function marcaMuni(m){for(const q of svg.querySelectorAll(':scope>path.mzon'))q.classList.remove('mzon');if(m)S.forEach((s,i)=>{if(IN[i]&&s.CUSEC.slice(0,5)===m)svg.querySelector(':scope>path[data-i="'+i+'"]')?.classList.add('mzon')})}
+function vaMuni(m,cx,cy){const c=muniBox([m]);if(!c)return;ZI=null;va(c);marcaMuni(m);const b=$('fig').getBoundingClientRect();fijaMuni(m,cx??b.left+b.width/2,cy??b.top+40)}
+svg.addEventListener('click',e=>{const i=secDe(e.target);if(i==null||!chica(i))return;e.stopImmediatePropagation();e.preventDefault();
+  const m=S[i].CUSEC.slice(0,5),c=muniBox([m]),a=VB||full();
+  if(c&&a[2]>c[2]*1.6){vaMuni(m,e.clientX,e.clientY);return}
+  const sv=svg,M=sv.getScreenCTM?.();if(!M)return;const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(M.inverse()),w=a[2]/3,h=a[3]/3;
+  ZI=null;va([p.x-w/2,p.y-h/2,w,h]);if(!tipF2())$('tip').style.display='none'},true);
+svg.addEventListener('mousemove',e=>{if(tipF2())return;const i=secDe(e.target);if(i==null||!chica(i))return;e.stopImmediatePropagation();
+  const t=$('tip');t.classList.remove('fija');t.innerHTML=muniTip(S[i].CUSEC.slice(0,5));t.style.display='block';ponTip(t,e.clientX,e.clientY)},true);
+function munl(){let g=svg.querySelector('#munl');if(!g){g=document.createElementNS(NS,'g');g.id='munl';svg.appendChild(g)}
+  const T=window.T2,z=VB?svg.clientWidth/VB[2]:1;if(!T||z>=4){g.innerHTML='';return}
+  const ms={};S.forEach((s,i)=>{if(!IN[i])return;const m=s.CUSEC.slice(0,5);(ms[m]=ms[m]||{p:0,i:[]}).i.push(i);ms[m].p+=res[i]?.pob||0});
+  const L=Object.keys(ms);if(L.length<2){g.innerHTML='';return}SB2();
+  const X=x=>(x-geo.x0)*T.k+T.ox,Y=y=>(geo.y1-y)*T.k+T.oy,a=VB||full(),fs=11/z,cajas=[];let h='';
+  for(const m of L.sort((p,q)=>ms[q].p-ms[p].p)){let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;for(const i of ms[m].i){const b=SBB[i];if(b[0]<x0)x0=b[0];if(b[1]<y0)y0=b[1];if(b[2]>x1)x1=b[2];if(b[3]>y1)y1=b[3]}
+    const cx=X((x0+x1)/2),cy=Y((y0+y1)/2),sx=(cx-a[0])*z,sy=(cy-a[1])*z,t=MUN[m]||m,hw=t.length*3.4+3,hh=8;
+    if(sx<hw||sy<hh||sx>svg.clientWidth-hw||sy>svg.clientHeight-hh)continue;
+    if(cajas.some(c=>Math.abs(c[0]-sx)<c[2]+hw&&Math.abs(c[1]-sy)<hh*2))continue;cajas.push([sx,sy,hw]);
+    h+=`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${fs.toFixed(2)}" stroke-width="${(3/z).toFixed(2)}">${esc(t)}</text>`}
+  g.innerHTML=h;svg.appendChild(g)}
+{const _cal=calles2d;calles2d=function(){_cal();munl()}}
+$('irmun').addEventListener('focus',()=>{const el=$('irmun'),ms=new Set(S.filter((s,i)=>IN[i]).map(s=>s.CUSEC.slice(0,5)));let o='<option value="">Go to…</option>';
+  for(const[isla,v]of Object.entries(D?.islas||{})){const l=v.filter(m=>ms.has(m));if(!l.length)continue;o+=`<optgroup label="${esc(isla)}">`+(l.length>1?`<option value="i:${esc(isla)}">${esc(isla)} (whole island)</option>`:'')+l.sort((p,q)=>(MUN[p]||'').localeCompare(MUN[q]||'','es')).map(m=>`<option value="${m}">${esc(MUN[m]||m)}</option>`).join('')+'</optgroup>'}
+  el.innerHTML=o});
+$('irmun').addEventListener('change',()=>{const v=$('irmun').value;$('irmun').value='';if(!v)return;if(!$('p3d').hidden)vista('2d');
+  if(v.startsWith('i:')){const c=muniBox(D.islas[v.slice(2)]||[]);if(c){ZI=null;va(c);$('tip').style.display='none';$('tip').classList.remove('fija')}}else vaMuni(v)});
 window.tras2d=()=>{if(window.T2){const g=svg.querySelector('#cal2');if(g)g.remove()}calles2d();sel();avg2d();if(ZI!=null){const c=caja(ZI);if(c)pon(c);else{ZI=null;VB=null}}else if(VB)pon(VB)
   if(!VB)$('mzt').hidden=true};
 if(SB)avg2d();}
