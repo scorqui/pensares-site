@@ -510,7 +510,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261217b',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261217c',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -799,9 +799,17 @@ function setAmb(){AMB=$('amb').value||'CAN';const cs=AMB==='CAN'?null:IC[AMB]?(D
 function nombre(i){const s=S[i],n=NOM[s?.CUSEC];if(!n)return MUN[s.CUSEC.slice(0,5)];return n.zona+(n.ref?` · ${n.cerca?'cerca de ':''}${n.ref}`:'')}
 function zona(i){const n=NOM[S[i]?.CUSEC];return n?n.zona:MUN[S[i].CUSEC.slice(0,5)]}
 // buscador de secciones: por núcleo, lugar con nombre o código
-function picker(id,onPick){const el=$(id);el.innerHTML=`<input type="search" id="${id}_q" placeholder="Barrio, calle, colegio, centro de salud o código…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}_l"><ul id="${id}_l" role="listbox" hidden></ul>`;
+/* v42 */let CPT=null,SIX=null;fetch(vq('cp.json')).then(r=>r.ok?r.json():null).then(j=>{CPT=j}).catch(()=>{});
+function cpHits(cp){const L=CPT?.[cp];if(!L)return null;if(!SIX)SIX=Object.fromEntries(S.map((s,i)=>[s.CUSEC,i]));const tot=L.reduce((a,x)=>a+x[1],0)||1;
+  return L.map(([c,n])=>({i:SIX[c],p:n/tot})).filter(o=>o.i!=null)}
+function picker(id,onPick){const el=$(id);el.innerHTML=`<input type="search" id="${id}_q" placeholder="Barrio, calle, colegio, código postal o de sección…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}_l"><ul id="${id}_l" role="listbox" hidden></ul>`;
   const inp=el.querySelector('input'),ul=el.querySelector('ul');let hits=[],on=0;
   const show=()=>{const t=sinAc(inp.value).split(/\s+/).filter(Boolean);
+    const CH=t.length===1&&/^\d{5}$/.test(t[0])?cpHits(t[0]):null;
+    if(CH){const D=CH.filter(o=>IN[o.i]);hits=D.map(o=>o.i).slice(0,40);on=0;MATCH={};const ms=[...new Set(CH.map(o=>MUN[S[o.i].CUSEC.slice(0,5)]))].join(', ');
+      ul.innerHTML=hits.length?`<li class="note" style="padding:6px 8px">Código postal ${t[0]} (${esc(ms)}): sus secciones, de más a menos portales.</li>`+D.slice(0,40).map((o,k)=>`<li><button type="button" role="option" data-i="${o.i}" class="${k?'':'on'}">${LV(res[o.i].q)}<span>${esc(nombre(o.i))}</span><small>CP ${t[0]} · ${Math.max(1,Math.round(o.p*100))} % de sus portales · ${esc(S[o.i].CUSEC)} · ${MUN[S[o.i].CUSEC.slice(0,5)]} · ${fmt(res[o.i].pob)} hab.</small></button></li>`).join('')
+        :`<li class="note" style="padding:8px">El código postal ${t[0]} está en ${esc(ms)}, fuera del ámbito elegido. <button type="button" data-amb="CAN">Ver toda Canarias</button></li>`;
+      ul.hidden=false;inp.setAttribute('aria-expanded','true');return}
     const pts=i=>{const n=NOM[S[i].CUSEC]||{},et=sinAc(nombre(i)+' '+S[i].CUSEC),lu=(n.lug||[]).concat(CAL?.[S[i].CUSEC]||[]).map(x=>[x,sinAc(x)]);
       if(!t.every(w=>(et+' '+sinAc(MUN[S[i].CUSEC.slice(0,5)])+' '+lu.map(x=>x[1]).join(' ')).includes(w)))return null;
       const enEt=t.filter(w=>et.includes(w)).length,todo=lu.find(([x,s])=>t.every(w=>s.includes(w))),ph=t.join(' '),fl=t.length>1&&lu.find(([x,s])=>s.includes(ph)),fe=t.length>1&&et.includes(ph),lm=!t.every(w=>et.includes(w))&&(todo||lu.find(([x,s])=>t.some(w=>s.includes(w))));return{i,sc:enEt+(todo&&enEt<t.length?.5:0)+(fe||fl?t.length+1:0),lm:fe||(enEt===t.length&&!fl)?null:(fl||lm)?.[0]}};
@@ -817,7 +825,7 @@ function picker(id,onPick){const el=$(id);el.innerHTML=`<input type="search" id=
   ul.addEventListener('mousedown',e=>e.preventDefault());
   ul.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pick(b.dataset.i)});
   inp.addEventListener('blur',()=>setTimeout(()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false')},150));
-  return{set:i=>{inp.placeholder=i>=0?`${nombre(i)} (${S[i].CUSEC}) — busca otra…`:'Barrio, calle, colegio, centro de salud o código…'}}}
+  return{set:i=>{inp.placeholder=i>=0?`${nombre(i)} (${S[i].CUSEC}) — busca otra…`:'Barrio, calle, colegio, código postal o de sección…'}}}
 let PK=[],MATCH={};
 // una sola sección elegida para la ficha, el 3D y el minimapa
 function elige(i,{ir=false,zoom=true,z2=zoom}={}){i=+i;FI=i;if(window.marca2d)marca2d(z2);$('fsec').value=i;$('c3sec').value=i;for(const p of PK)p.set(i);ficha();loc3();
