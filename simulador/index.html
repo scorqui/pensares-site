@@ -186,7 +186,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sbtn[aria-expanded=true]{background:var(--pzb);color:#fff}
 #smas{display:none}
 .views{display:none}
-.mapa{position:sticky;top:var(--barh);z-index:20;margin-top:10px;height:var(--mh);min-height:220px;display:grid;grid-template-rows:auto minmax(0,1fr);padding:10px 12px;transition:height .25s}
+.mapa{position:relative;z-index:20;margin-top:10px;height:var(--mh);min-height:220px;display:grid;grid-template-rows:auto minmax(0,1fr);padding:10px 12px;transition:height .25s}
 .mtop{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:8px}
 .mapa .vistas{margin:0}
 .mapa .vistas button{min-height:34px;font-size:14px;background:transparent;color:#E9E7F2;border-color:#2E3A6E}
@@ -229,7 +229,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pane[hidden]{display:none}
 .plead{color:var(--mute);margin:0 0 12px;max-width:75ch}
 .plead:empty{display:none}
-.pane [id]{scroll-margin-top:calc(var(--barh) + var(--mh) + 24px)}
+.pane [id]{scroll-margin-top:calc(var(--barh) + 24px)}
+/* v40 */#volmapa{position:fixed;right:18px;bottom:18px;z-index:40;min-height:40px;padding:0 16px;border-radius:20px;background:#141B3C;color:#fff;border:1px solid #E9E7F2;font-weight:700;box-shadow:0 4px 14px #0005;cursor:pointer}
+@media(max-width:760px){#volmapa{display:none!important}}
 .subn{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .subn button{font-size:14px;border-radius:999px;padding:0 12px;min-height:36px}
 .modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
@@ -507,7 +509,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261215a',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261217a',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -1452,7 +1454,7 @@ function mapaPara(t){
 function show(t,{scroll=true}={}){if(!TABS.includes(t))t='resumen';const cambia=t!==tabAct;tabAct=t;
   for(const x of TABS){const on=x===t;$('p-'+x).hidden=!on;const a=$('tab-'+x);a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;if(on&&cambia)a.scrollIntoView({block:'nearest',inline:'nearest'})}
   if(cambia){mapaPara(t);if(t==='prioridades')pagina();if(t==='indicadores')syncVm()}
-  if(scroll&&cambia){const y=$('tabs').getBoundingClientRect().top+scrollY-bar.offsetHeight-(movil()?60:$('mapa').offsetHeight+18);if(scrollY>y)scrollTo(0,Math.max(0,y))}
+  if(scroll&&cambia){const y=$('tabs').getBoundingClientRect().top+scrollY-bar.offsetHeight-(movil()?60:18);if(scrollY>y)scrollTo(0,Math.max(0,y))}
   try{localStorage.setItem('gemelo_tab',t)}catch(e){}}
 window.irTab=t=>{if(location.hash!=='#'+t)history.pushState(null,'','#'+t);show(t);if(movil())irVista('dat')};
 addEventListener('hashchange',()=>{show(location.hash.slice(1));if(movil())irVista('dat')});
@@ -1513,7 +1515,9 @@ function sel(){for(const p of svg.querySelectorAll(':scope>path.sel'))p.classLis
   if(p){p.classList.add('sel');svg.insertBefore(p,svg.querySelector('#cal2,#avg,#lin,#pts'))}}
 window.marca2d=zoom=>{sel();if(zoom){ZI=FI;const c=svg.clientWidth&&caja(FI);if(c)va(c)}
   for(const tr of document.querySelectorAll('#tab tr[data-ti]'))tr.classList.toggle('on',+tr.dataset.ti===FI)};
-window.centra=i=>{if(!$('p3d').hidden)vista('2d');if(matchMedia('(max-width:760px)').matches&&window.irVista)irVista('map');elige(i,{zoom:true})};
+window.centra=i=>{if(!$('p3d').hidden)vista('2d');if(matchMedia('(max-width:760px)').matches&&window.irVista)irVista('map');else aMapa();elige(i,{zoom:true})};
+/* v40 */function aMapa(){const m=$('mapa'),r=m.getBoundingClientRect(),b=document.querySelector('.bar')?.offsetHeight||0;if(r.top<b-1||r.bottom>innerHeight+1)scrollTo({top:Math.max(0,r.top+scrollY-b-10),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+{const vb=document.createElement('button');vb.type='button';vb.id='volmapa';vb.hidden=true;vb.textContent='↑ Mapa';vb.title='Volver al mapa';vb.addEventListener('click',aMapa);document.body.appendChild(vb);new IntersectionObserver(([e])=>{vb.hidden=e.isIntersecting||e.boundingClientRect.top>0},{threshold:0,rootMargin:'-'+(document.querySelector('.bar')?.offsetHeight||0)+'px 0px 0px 0px'}).observe($('mapa'))}
 function zm(f){const a=VB||full(),[,,W,H]=full(),w=Math.min(W,Math.max(W/60,a[2]*f)),h=w*H/W,cx=a[0]+a[2]/2,cy=a[1]+a[3]/2;ZI=null;
   w>=W-.5?va(full(),1):va([cx-w/2,cy-h/2,w,h])}
 $('mz1').addEventListener('click',()=>zm(.5));$('mz0').addEventListener('click',()=>zm(2));$('mzt').addEventListener('click',()=>{ZI=null;va(full(),1)});
