@@ -37,12 +37,13 @@ HOY = dt.date.today().strftime("%Y%m%d")
 POBREZA_BASE = 29.9
 import sys; sys.path.insert(0, str(Path(__file__).parent))
 from ambito import ETQ, MUNIS, CORTO
+from exportacion import RUTA as EXP, ETIQUETA   # v43: exportacion del corpus (v13.1)
 CRIT = ["crit_socioeconómico", "crit_riesgos", "crit_edificación", "crit_demográfico", "crit_accesibilidad"]
 CLIMAS = ["HIS", "12M", "12E", "58M", "58E"]
 
 g = gpd.read_file(sorted(OUT.glob(f"gemelo_{ETQ}_v2_*.gpkg"))[-1])
-m = pd.read_csv(C / "PENSARes_secciones_v12_20261021_i04_multivulnerabilidad.csv", dtype={"CUSEC": str})
-d = pd.read_csv(C / "PENSARes_secciones_v12_20261021_d02_censo_anual.csv", dtype={"CUSEC": str})
+m = pd.read_csv(f"{EXP}i04_multivulnerabilidad.csv", dtype={"CUSEC": str})
+d = pd.read_csv(f"{EXP}d02_censo_anual.csv", dtype={"CUSEC": str})
 g = (g[[c for c in g.columns if not c.startswith(("crit_", "compuesto", "n_criterios", "tipologia"))]]
      .merge(m[["CUSEC"] + CRIT + [f"crit_climático_{k}" for k in CLIMAS] + ["compuesto_geo_HIS"]], on="CUSEC")
      .merge(d[["CUSEC", "CEN_act_total_21"]].rename(columns={"CEN_act_total_21": "pob16_2021"}), on="CUSEC"))
@@ -51,7 +52,7 @@ IND12 = ["edi_pct_viv_pre1980", "edi_pct_viv_altas_sin_ascensor", "edi_horas_sol
          "rie_pct_viv_incendio", "rie_pct_viv_ladera", "rie_pct_viv_inundacion", "rie_pct_viv_volcanico", "rie_pct_viv_sismico",
          "cli_noches_tropicales_HIS", "cli_noches_tropicales_58E", "cli_dias_ola_calor_HIS", "cli_dias_ola_calor_58E",
          "cli_isla_calor_nocturna", "acc_min_refugio_verde", "acc_min_refugio_interior", "eco_pct_bajo_10k_uc", "lab_tasa_paro"]
-i01 = pd.read_csv(C / "PENSARes_secciones_v12_20261021_i01_indicadores_criterio.csv", dtype={"CUSEC": str})
+i01 = pd.read_csv(f"{EXP}i01_indicadores_criterio.csv", dtype={"CUSEC": str})
 g = g.merge(i01[["CUSEC"] + [c for c in IND12 if c not in g]], on="CUSEC", how="left")
 fv = sorted(OUT.glob("vulnerabilidad_socio_2024_v*.csv"))
 V24 = []
@@ -166,7 +167,7 @@ if fcs:
 cob = {k: sorted({r["CUSEC"][:5] for r in secs if r.get("calor")}) if k == "calor" else sorted({secs[p[5]]["CUSEC"][:5] for p in infra}) for k in ("calor", "infra")}
 json.dump({"ambito": ETQ, "municipios": {c: CORTO[c] for c in MUNIS}, "cobertura": cob,
            "secciones": secs, "infra": infra, "pgi_tenerife": pgi, "pobreza_base": POBREZA_BASE,
-           "fuente": f"PENSARes gemelo {ETQ} v3 ({HOY}); PGI v32 20261129; exportacion v12 20261021; OpenStreetMap (ODbL), extracto Geofabrik 16-09-2026" + FUENTE_EQ},
+           "fuente": f"PENSARes gemelo {ETQ} v3 ({HOY}); PGI v32 20261129; exportacion {ETIQUETA}; OpenStreetMap (ODbL), extracto Geofabrik 16-09-2026" + FUENTE_EQ},
           open(SALIDA, "w"), ensure_ascii=False, separators=(",", ":"))
 print(SALIDA.name, SALIDA.stat().st_size // 1024, "KB")
 # v17: el seccionado 2024 del INE parte 4 secciones; puente_pgi.py escribe las 595 del canonico. Despues de este script

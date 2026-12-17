@@ -18,7 +18,8 @@ import geopandas as gpd
 import pandas as pd
 
 BASE = Path(__file__).resolve().parents[1]
-C = BASE / "datos/corpus_copias/PENSARes_secciones_v12_20261021_"
+import sys; sys.path.insert(0, str(Path(__file__).parent))
+from exportacion import RUTA as C   # v43: exportacion del corpus (v13.1)
 OUT = BASE / "processed"
 HOY = dt.date.today().strftime("%Y%m%d")
 import sys; sys.path.insert(0, str(Path(__file__).parent))
