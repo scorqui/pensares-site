@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       fuentes:
-        description: "Fuentes a actualizar, separadas por espacios (avisos aire censo renta seccionado catastro incendios puertos). Vacío = todas"
+        description: "Fuentes a actualizar, separadas por espacios (avisos aire censo renta seccionado catastro incendios puertos calor). Vacío = todas"
         required: false
         default: ""
   push:
@@ -49,8 +49,8 @@ jobs:
         run: |
           F="$FUENTES"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            F="avisos aire incendios"
-            if [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" -lt 12 ]; then F="avisos aire incendios censo renta seccionado catastro puertos"; fi
+            F="avisos aire incendios calor"
+            if [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" -lt 12 ]; then F="avisos aire incendios calor censo renta seccionado catastro puertos"; fi
           fi
           echo "Fuentes: ${F:-todas}"
           python scripts/sombra_digital.py $F || echo "::warning::Alguna fuente ha fallado; queda anotado en sombra.json"

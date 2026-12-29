@@ -17,6 +17,9 @@ Fuentes (todas abiertas y sin clave):
   puertos     Puertos del Estado (THREDDS): series de boyas y mareografos de Canarias y su ultimo fichero. Semanal.
   aire        Gobierno de Canarias: calidad del aire en tiempo real (ICA por estacion); la seccion toma la estacion mas
               cercana (< 10 km) y, si esta desfavorable o peor, cuenta hoy como peligro de calidad del aire. Diario.
+  v46:
+  calor       AEMET, prediccion horaria por municipio (XML): calor sentido (UTCI) al sol y a la sombra, hoy y manana,
+              en las 29 zonas de Pasea tu clima (fisica de Pasea en calor_calle.py). Diario.
 
 Por cada fuente:
   1. descarga a datos/sombra/<fuente>/raw/<AAAAMMDDTHHMM>_<fichero>, anota SHA-256 en SHA256SUMS y una fila en
@@ -524,8 +527,63 @@ def serie_aire(j):
     return nuevos
 
 
+AEMET_H = "https://www.aemet.es/xml/municipios_h/localidad_h_{}.xml"
+
+
+def calor(estado):
+    """v46: calor sentido de hoy y mañana (UTCI al sol y a la sombra, de 8 a 20 h) en las zonas de «Pasea tu clima».
+    Predicción horaria por municipio de AEMET (XML abierto, sin clave) y física de Pasea tu clima (calor_calle.py).
+    Un valor por municipio de las zonas (simulador/pasea.json). El bruto se guarda comprimido (gzip), unos 4 KB."""
+    import gzip
+    from calor_calle import calor_zona, categoria, horas_aemet
+    fp = SIM / "pasea.json"
+    if not fp.exists():
+        raise RuntimeError("falta simulador/pasea.json (v46)")
+    Z = json.load(open(fp))["zonas"]
+    muns = {}
+    for z in Z:
+        m = z["municipios"][0]
+        muns.setdefault(m, []).append(z)
+    out, nuevos, err = {}, 0, []
+    for m, zs in sorted(muns.items()):
+        url = AEMET_H.format(m)
+        try:
+            x = bajar(url, 60)
+        except Exception as e:                       # un municipio caído no tira los demás
+            err.append(f"{m}: {e}")
+            continue
+        _, nuevo = guardar("calor", f"localidad_h_{m}.xml.gz", gzip.compress(x, mtime=0), url,
+                           "AEMET, predicción horaria por municipio (XML)",
+                           "© AEMET. Autorizado el uso de la información y su reproducción citando a AEMET como autora")
+        nuevos += nuevo
+        lat = sum(z["lat"] for z in zs) / len(zs)
+        lon = sum(z["lon"] for z in zs) / len(zs)
+        el = re.search(rb"<elaborado>([^<]+)</elaborado>", x)
+        H = calor_zona(horas_aemet(x), lat, lon)
+        dias = sorted({h["fecha"] for h in H})[:2]
+        H = [h for h in H if h["fecha"] in dias]
+        if not H:
+            err.append(f"{m}: sin horas de 8 a 20")
+            continue
+        mx = max(H, key=lambda h: h["utci_sol"])
+        out[m] = dict(elaborado=el.group(1).decode() if el else None, zonas=[z["id"] for z in zs],
+                      campos=["fecha", "hora", "t", "hr", "viento_ms", "nubes", "utci_sol", "utci_sombra"],
+                      horas=[[h["fecha"], h["hora"], h["t"], h["hr"], h["viento"], h["nubes"], h["utci_sol"], h["utci_sombra"]] for h in H],
+                      max_sol=mx["utci_sol"], max_hora=f'{mx["fecha"]} {mx["hora"]}:00', max_cat=categoria(mx["utci_sol"]))
+    if not out:
+        raise RuntimeError("ningún municipio con predicción: " + "; ".join(err))
+    estado["calor_calle"] = dict(consulta=AHORA.isoformat(timespec="minutes"), municipios=out,
+                                 metodo=("UTCI estimado en un punto tipo de calle (la mitad del cielo visible, asfalto) al sol y a la "
+                                         "sombra, con la predicción horaria de AEMET del municipio y la física de Pasea tu clima; la "
+                                         "nubosidad se aplica de forma aproximada. Orientativo: no es una medida."))
+    print(f"calor: {len(out)} municipios, {len(Z)} zonas; brutos nuevos: {nuevos}" + (f"; fallos: {err}" if err else ""))
+    estado["fuentes"]["calor"] = {"nombre": "AEMET, predicción horaria por municipio; calor sentido (UTCI) en las zonas de Pasea tu clima",
+                                  "consulta": AHORA.isoformat(timespec="minutes"), "municipios": len(out), "cambio": bool(nuevos),
+                                  **({"avisos": err} if err else {})}
+
+
 FUENTES = {"censo": censo, "renta": renta, "avisos": avisos, "seccionado": seccionado, "catastro": catastro,
-           "incendios": incendios, "puertos": puertos, "aire": aire}
+           "incendios": incendios, "puertos": puertos, "aire": aire, "calor": calor}
 
 if __name__ == "__main__":
     pedidas = sys.argv[1:] or list(FUENTES)

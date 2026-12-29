@@ -303,8 +303,21 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .svl{font-weight:600;text-decoration:underline}.mvl{margin:-4px 0 12px}#sv3 .svl{color:#FFD27A}
 #tip3f{display:none;pointer-events:auto;padding-right:30px;z-index:9;max-width:min(280px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;box-sizing:border-box}#tip3f .svl{color:#1B1B24}
 .idioma{float:right;font-size:14px;font-weight:600;margin:2px 0 0 12px}
+
+/* v46: a pie (Pasea tu clima) */
+.pzh{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:0 0 12px}.pzh select{min-width:16rem;max-width:100%}
+.pzh2{margin:6px 0 2px}.pzacts{margin:8px 0}.pzacts .btn{display:inline-block;padding:6px 12px;border:1px solid currentColor;border-radius:6px;text-decoration:none}
+table.pzt{width:100%;border-collapse:collapse;font-size:14px}table.pzt th,table.pzt td{padding:5px 6px;border-bottom:1px solid rgba(127,127,127,.25);text-align:left;vertical-align:top}
+table.pzt .n{text-align:right;white-space:nowrap}.pzmed{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0}.pzr{margin:8px 0 4px}
+.pzl{margin:4px 0 8px;padding-left:1.2em}.pzl li{margin:3px 0}.pzcat{display:inline-block;padding:1px 7px;border-radius:9px;color:#111;font-size:12px;font-weight:600}
+.pzhrs{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0 8px}.pzhrs span{display:inline-flex;flex-direction:column;align-items:center;min-width:34px;padding:2px 3px;border-radius:4px;color:#111;font-size:12px;line-height:1.15}
+.pzhrs b{font-weight:600;font-size:11px;opacity:.8}.pzhrs i{font-style:normal;font-size:10px;opacity:.75}
+.pzfi{margin:14px 0 4px;padding:10px 12px;border-left:4px solid #3a7d44;background:rgba(58,125,68,.08);border-radius:4px}.pzfi h3{margin:0 0 6px;font-size:16px}
+.pz2 path{fill:none;pointer-events:visibleStroke;cursor:pointer}.pz2 path.pzc{stroke:#1f6f3a;stroke-dasharray:6 4}.pz2 path.pzc.on{stroke:#0b4d24;stroke-dasharray:none}
+.pz2 path.pztr{stroke:#d7301f;stroke-linecap:round;opacity:.9}.pz2 path.pztr.on{stroke:#1a9850}.pz2 circle.pzd{fill:#fff;stroke:#333}.pz2 circle.pzd.s{fill:#e7298a}.pz2 circle.pzd.c{fill:#386cb0}
+.pzhoy{margin-top:18px}
 </style>
-<script>/* v43 */ /* v44 */ /* v45 */try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<script>/* v43 */ /* v44 */ /* v45 */ /* v46 */try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
 <div class="band">
@@ -351,7 +364,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           </div>          <p class="n3" id="av3n" hidden></p><p class="n3" id="sv3" hidden></p><p class="n3" id="n3cob">La ciudad 3D tiene, por ahora, los edificios de los 31 municipios de Tenerife (Catastro); las otras islas llegarán. Al elegir una sección se carga su municipio; Santa Cruz y La Laguna van juntos.</p>
         </div>
       </section>
-      <nav class="tabs" role="tablist" aria-label="Secciones del gemelo" id="tabs"><a role="tab" href="#resumen" id="tab-resumen" aria-controls="p-resumen" aria-selected="false" tabindex="-1">Resumen</a><a role="tab" href="#indicadores" id="tab-indicadores" aria-controls="p-indicadores" aria-selected="false" tabindex="-1">Indicadores</a><a role="tab" href="#mi-seccion" id="tab-mi-seccion" aria-controls="p-mi-seccion" aria-selected="false" tabindex="-1">Mi sección</a><a role="tab" href="#comparar" id="tab-comparar" aria-controls="p-comparar" aria-selected="false" tabindex="-1">Comparar</a><a role="tab" href="#prioridades" id="tab-prioridades" aria-controls="p-prioridades" aria-selected="false" tabindex="-1">Prioridades</a><a role="tab" href="#hoy" id="tab-hoy" aria-controls="p-hoy" aria-selected="false" tabindex="-1">Hoy</a><a role="tab" href="#metodo" id="tab-metodo" aria-controls="p-metodo" aria-selected="false" tabindex="-1">Método</a></nav>
+      <nav class="tabs" role="tablist" aria-label="Secciones del gemelo" id="tabs"><a role="tab" href="#resumen" id="tab-resumen" aria-controls="p-resumen" aria-selected="false" tabindex="-1">Resumen</a><a role="tab" href="#indicadores" id="tab-indicadores" aria-controls="p-indicadores" aria-selected="false" tabindex="-1">Indicadores</a><a role="tab" href="#mi-seccion" id="tab-mi-seccion" aria-controls="p-mi-seccion" aria-selected="false" tabindex="-1">Mi sección</a><a role="tab" href="#comparar" id="tab-comparar" aria-controls="p-comparar" aria-selected="false" tabindex="-1">Comparar</a><a role="tab" href="#prioridades" id="tab-prioridades" aria-controls="p-prioridades" aria-selected="false" tabindex="-1">Prioridades</a><a role="tab" href="#a-pie" id="tab-a-pie" aria-controls="p-a-pie" aria-selected="false" tabindex="-1">A pie</a><a role="tab" href="#hoy" id="tab-hoy" aria-controls="p-hoy" aria-selected="false" tabindex="-1">Hoy</a><a role="tab" href="#metodo" id="tab-metodo" aria-controls="p-metodo" aria-selected="false" tabindex="-1">Método</a></nav>
       <section class="pane" role="tabpanel" id="p-resumen" aria-labelledby="tab-resumen" hidden>
         <p class="plead"></p>
         <h1 id="titulo">Gemelo digital de Canarias: simulación a 2049</h1>
@@ -409,14 +422,25 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <section style="margin-top:24px" id="pp-lista"><h2>Secciones en prioridad muy alta</h2><div class="scroll"><table id="tab"><thead><tr><th>Sección</th><th>Municipio</th><th class="n">Pob. 16+ 2049</th><th class="n" id="thv">Vulnerab.</th><th>Peligros</th><th class="n">Infraestr.</th><th class="n">Firmeza</th></tr></thead><tbody></tbody></table></div><div class="pager" id="pager"></div></section>
 
       </section>
+      <section class="pane" role="tabpanel" id="p-a-pie" aria-labelledby="tab-a-pie" hidden>
+        <p class="plead">Calle a calle: cuánto sol y calor se llevan los mayores camino del centro de salud y los niños camino del colegio, dónde falta sombra y qué cambiaría con árboles, toldos o pérgolas. De «Pasea tu clima», en 29 zonas de las siete islas.</p>
+        <div class="pzh"><div><label for="pzsel">Zona</label><select id="pzsel"><option value="-1">…</option></select></div><button type="button" id="pzmapa" aria-pressed="false">Ver todas las zonas en el mapa</button></div>
+        <p class="note" id="pznota" hidden></p>
+        <div id="pzb"><p class="note">Cargando las zonas de Pasea tu clima…</p></div>
+      </section>
       <section class="pane" role="tabpanel" id="p-hoy" aria-labelledby="tab-hoy" hidden>
         <p class="plead">Lo que pasa ahora: avisos de AEMET en vigor, calidad del aire y últimos datos. Se actualiza dos veces al día.</p>
-        <p class="note" id="hoyvacio">Todavía no han llegado los datos de hoy (sombra digital).</p><section class="sombra" id="sombra" hidden><h2>Sombra digital: estado actual</h2><div id="sombrab"></div></section>
+        <p class="note" id="hoyvacio">Todavía no han llegado los datos de hoy (sombra digital).</p><section class="pzhoy" id="pzhoy" hidden></section><section class="sombra" id="sombra" hidden><h2>Sombra digital: estado actual</h2><div id="sombrab"></div></section>
 
       </section>
       <section class="pane" role="tabpanel" id="p-metodo" aria-labelledby="tab-metodo" hidden>
         <p class="plead">De dónde salen los datos, cuánta incertidumbre tienen, qué significa cada término y cómo citar.</p>
         <p class="note" style="margin-top:16px" id="fuente"></p>
+<div class="glos" id="realidad"><h2>Qué es real, qué es modelo y qué es solo verosímil</h2><p class="note" style="margin:0 0 8px">Separación tomada de «Pasea tu clima» (v46). Sirve para saber qué se puede medir en el gemelo y qué está solo para verse.</p><dl>
+<dt>Real (dato registrado o medido)</dt><dd>Límites, población, renta y paro de las secciones (INE); huella, altura, año, uso y plantas de los edificios (Catastro); relieve (MDT25 del CNIG) y superficie LiDAR a 2 m (PNOA); calles, agua, piscinas y árboles sueltos (OpenStreetMap); zonas de peligro oficiales (RIESGOMAP, ARPSI, ZARI, PIMA); equipamientos (REGCESS, Catálogo Nacional de Hospitales, centros educativos); avisos de AEMET, calidad del aire del Gobierno de Canarias y áreas quemadas de EFFIS, el día que llegan; en las 29 zonas de Pasea, la posición y la altura de cada árbol (LiDAR, con la copa situada en la ortofoto).</dd>
+<dt>Modelo (cálculo con supuestos, con su incertidumbre)</dt><dd>El índice PENSARes y sus umbrales; los escenarios a 2049 (PGI) y el clima futuro (proyecciones); las horas de sol, las sombras y el calor en la vivienda; el cribado propio de peligro por cota y pendiente; el calor sentido de hoy en la calle (punto tipo con la predicción de AEMET); los minutos al sol, el calor acumulado y el efecto de las medidas de «A pie» (modelo de Pasea tu clima, sin validar en la calle); la firmeza de cada resultado.</dd>
+<dt>Solo verosímil (para ver, no para medir)</dt><dd>Los edificios son prismas con la altura del Catastro: sin tejados, fachadas, balcones ni patios a la vista de la calle. Los árboles son una columna y una copa redonda; los de OpenStreetMap sin altura se dibujan de 6 m. Las palmeras reconocidas de forma automática pueden fallar alguna vez. El color del suelo fuera de la ventana LiDAR viene de capas de 25 m o más.</dd></dl>
+<p class="note">Pruebas automáticas (v46): <code>pruebas/prueba_navegador.mjs</code> abre la página en un navegador sin pantalla, recorre las pestañas, carga la vista 3D de Santa Cruz y La Laguna y de una escena de otra isla, prueba las zonas de «A pie» y falla si la consola da algún error.</p></div>
 <div class="glos"><h2>Glosario</h2><dl><dt>Sección censal</dt><dd>Unidad territorial del INE, de unos 1.000 a 2.500 habitantes; el gemelo trabaja con las 1.399 de Canarias.</dd><dt>Vulnerabilidad</dt><dd>Índice PENSARes v13.3 (media geométrica de cinco criterios: socioeconómico, riesgos, edificación, accesibilidad y climático) o los indicadores que elijas. Mayores, niños pequeños y hogares de una persona se muestran aparte, en la ficha de cada sección. «Alta» es estar por encima del percentil elegido.</dd><dt>Peligro</dt><dd>Exposición de la sección a incendio (ZARI, FWI), costa (PIMA, ARPSI), geotecnia, calor en la vivienda, avisos de AEMET y, si se activan, aire y RIESGOMAP.</dd><dt>Prioridad</dt><dd>Cruce de vulnerabilidad y peligro: muy alta (vulnerable y con peligro), alta (vulnerable), media (con peligro) y baja.</dd><dt>PGI</dt><dd>Modelo socioeconómico por isla que proyecta población y pobreza hasta 2049 con cada política.</dd><dt>Firmeza</dt><dd>Parte de las 200 repeticiones, moviendo umbrales (y datos, si se elige), en las que la sección sigue en «muy alta».</dd></dl></div>
         <div class="glos"><h2>Cómo citar</h2><p id="cita">PENSARes (2026). Gemelo digital multivulnerabilidad de Canarias. Universidad de La Laguna. https://scorqui.github.io/pensares-site/gemelo/</p><button type="button" id="citab">Copiar la cita</button> <span class="note" id="citao" aria-live="polite"></span></div>
         <p class="note">¿Prefieres la página anterior, en una sola columna? Sigue disponible: <a href="old/">versión anterior (v31)</a>.</p>
@@ -510,7 +534,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261217f',vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261229a'/* v46 */,vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -1444,7 +1468,7 @@ $('c3play').addEventListener('click',()=>{if(juego){clearInterval(juego);juego=n
   juego=setInterval(()=>{let v=+el.value+(lento?.5:1/6);if(sa!=null&&(v>pu||v<sa-.25))v=Math.max(+el.min,sa-.25);if(v>+el.max)v=+el.min;el.value=v;pinta3()},lento?1200:modo3()==='sola'?90:180)});
 /* ---------- v32: pestañas, mapa fijo arriba, panel de ajustes; en el móvil, Datos | Mapa ---------- */
 {
-const TABS=['resumen','indicadores','mi-seccion','comparar','prioridades','hoy','metodo'];
+const TABS=['resumen','indicadores','mi-seccion','comparar','prioridades','a-pie','hoy','metodo'];
 const app=$('app'),bar=$('bar'),root=document.documentElement,lento=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const movil=()=>matchMedia('(max-width:760px)').matches;
 let tabAct=null,mPrev=null,auto3=false,pg=0;const PG=25;
@@ -1518,7 +1542,7 @@ $('citab').addEventListener('click',()=>navigator.clipboard.writeText($('cita').
 let VB=null,ZI=null,raf=0,AVON=false,avUser=false;
 const full=()=>[0,0,svg.clientWidth,svg.clientHeight];
 let ct=0;function pon(v){VB=v;clearTimeout(ct);ct=setTimeout(calles2d,160);svg.setAttribute('viewBox',v.map(x=>x.toFixed(1)).join(' '));const z=svg.clientWidth/v[2];
-  for(const c of svg.querySelectorAll('#pts circle')){if(!c.dataset.r)c.dataset.r=c.getAttribute('r');c.setAttribute('r',(+c.dataset.r/Math.pow(z,.75)).toFixed(2))}
+  if(z>0&&isFinite(z))for(const c of svg.querySelectorAll('#pts circle')){if(!c.dataset.r)c.dataset.r=c.getAttribute('r');c.setAttribute('r',(+c.dataset.r/Math.pow(z,.75)).toFixed(2))}
   for(const c of svg.querySelectorAll('#avg circle'))c.setAttribute('r',(7/z).toFixed(2))
   $('mzt').hidden=z<1.01}
 function va(t,fin){cancelAnimationFrame(raf);const a=VB||full(),ok=()=>{if(fin){VB=null;svg.removeAttribute('viewBox');$('mzt').hidden=true;for(const c of svg.querySelectorAll('#pts circle'))if(c.dataset.r)c.setAttribute('r',c.dataset.r)}};if(lento2()){pon(t);ok();return}const t0=performance.now();
@@ -1666,6 +1690,185 @@ $('irmun').addEventListener('change',()=>{const v=$('irmun').value;$('irmun').va
   if(v.startsWith('i:')){const c=muniBox(D.islas[v.slice(2)]||[]);if(c){ZI=null;va(c);$('tip').style.display='none';$('tip').classList.remove('fija')}}else vaMuni(v)});
 window.tras2d=()=>{if(window.T2){const g=svg.querySelector('#cal2');if(g)g.remove()}calles2d();sel();avg2d();if(ZI!=null){const c=caja(ZI);if(c)pon(c);else{ZI=null;VB=null}}else if(VB)pon(VB)
   if(!VB)$('mzt').hidden=true};
+/* ---------- v46: a pie con calor (Pasea tu clima v17 y Sombra primero v5, PENSARes, 29-12-2026) ---------- */
+{
+const T46={loc:'es-ES',
+elige:'Las 29 zonas (resumen)',
+resumen:'Veintinueve zonas de siete islas donde «Pasea tu clima» calcula, calle a calle y en celdas de 2 m, la sombra y el calor sentido (UTCI) en los trayectos a pie. Ordenadas por el calor que acumula el camino de los mayores a su centro de salud. Elige una para ver sus tramos sin sombra y qué pasaría si se pusieran árboles, toldos o pérgolas.',
+zona:'Zona',isla:'Isla',minsol:'Min al sol',calor:'Calor acumulado (°C·min)',calsombra:'Calle en sombra, 14 h',
+m:{salud:'Centro de salud',colegio:'Colegio',paradas:'Parada de guagua'},
+mq:{salud:'65 años o más, a las 12 h, agosto',colegio:'menores de 18, a las 14 h, septiembre',paradas:'solo Tenerife, días laborables de 14 a 15 h'},
+res:(n,p)=>`${n} residentes, ${p} % con 65 años o más`,ver:'Pasea tu clima, versión',
+ver3d:'Ver la zona en 3D',abrir:'Abrir en Pasea tu clima',vermapa:'Ver en el mapa',
+sinurl:a=>`Pasea tu clima todavía no está publicado en la web: esta zona es el archivo <code>${a}</code> de la carpeta PASEA_TU_CLIMA_29zonas del corpus (se abre con doble clic, sin internet).`,
+h_hoy:'El camino a pie, con la sombra que hay hoy',motivo:'Trayecto',mincam:'Min de camino',pct5:'Más de 5 min al sol',
+n_hoy:'Media por trayecto de los residentes de la zona por el camino más rápido. «Calor acumulado»: grados de UTCI por encima de 26 °C, sumados minuto a minuto. Valores del modelo de Pasea tu clima, sin validar en la calle.',
+h_med:'¿Y si se da sombra a los tramos que más calor suman?',
+n_med:'Los diez tramos de calle de «Sombra primero» donde más falta la sombra (trayectos × minutos al sol × calor). Marca tramos y elige una medida: el gemelo suma lo que cada tramo le quita a cada trayecto.',
+medida:'Medida',todos:'Marcar todos',ninguno:'Ninguno',tramo:'Tramo',pctcal:'Calor de la zona',alsol:'Al sol',
+marca:(n,c)=>`Tramo ${n}, ${c}`,
+r_sel:(n,m,u)=>`${n} de 10 tramos marcados (${m} m)${u}.`,r_ud:(u,m)=>`: ${u} unidades de «${m}»`,
+n_pav:'El pavimento claro refleja más sol hacia quien camina: de día puede subir el calor sentido aunque la calle se caliente menos.',
+n_cab:'No se ha comprobado si las medidas caben (aceras, redes, garajes) ni su coste. Árboles: laureles de Indias cada 8 m, adultos o recién plantados.',
+h_dia:'Calor sentido hoy y mañana',sindia:'Todavía no hay predicción para esta zona (la sombra digital la trae dos veces al día).',
+d_max:(u,h,t)=>`máximo de ${u} °C de UTCI al sol a las ${h} h`+(t?` (aire a ${t} °C)`:''),
+d_tip:(h,t,r,us,um)=>`${h} h · aire ${t} °C, humedad ${r} % · UTCI al sol ${us} °C, a la sombra ${um} °C`,
+n_dia:(m,e,s)=>`Cada casilla: hora, calor sentido al sol y, en pequeño, a la sombra. Predicción horaria de AEMET para ${m} (elaborada ${e}). El trayecto medio al centro de salud pasa ${s} min al sol con las sombras de agosto; en invierno el sol va más bajo y hay más sombra.`,
+cat:['Calor extremo','Calor muy fuerte','Calor fuerte','Calor moderado','Sin estrés térmico','Frío'],
+h_clima:'La calle y el clima de la zona',
+c_sombra:(a,b)=>`A las 14 h de un día muy caluroso de agosto, ${a} % de la calle está en sombra y ${b} % bajo la copa de un árbol.`,
+c_utci:(s,m,t)=>`Calor sentido (UTCI) a las 14 h: ${s} °C al sol y ${m} °C a la sombra, con ${t} °C de máxima.`,
+c_noches:(a,b)=>`Noches tropicales al año: ${a} hoy; ${b} a final de siglo con el escenario SSP5-8.5.`,
+c_verde:a=>`Refugio verde más cercano: ${a} min a pie de media.`,
+c_arb:(a,p)=>`${a} árboles medidos con LiDAR, de ellos ${p} palmeras reconocidas de forma automática.`,
+c_est:(e,p)=>`Clima de la estación ${e}, ${p}.`,
+c_estab:o=>`Robustez de los diez tramos: siguen entre los diez ${o.manana} si se camina por la mañana, ${o.tarde} por la tarde, ${o.dia_normal} en un día normal y ${o.octubre_junio} de octubre a junio.`,
+h_secs:n=>`Secciones censales en el recuadro (${n})`,dentro:p=>`${p} % de la sección dentro`,
+h_fi:'A pie con calor (Pasea tu clima)',
+fi:(z,p,c,s,k,o)=>`El ${p} % de esta sección está en la zona <b>${z}</b>. Allí, el camino medio de los mayores al centro de salud dura ${c} min, ${s} de ellos al sol; el de los niños al colegio pasa ${k} min al sol. A las 14 h de agosto, ${o} % de la calle está en sombra.`,
+verzona:'Ver la zona y qué se puede hacer',n_fi:'Cifras de la zona entera (media por trayecto), no de esta sección.',
+h_hoyres:'Calor sentido en la calle, hoy y mañana',
+n_hoyres:'Máximo de UTCI al sol en un punto tipo de calle de los municipios con zonas de Pasea tu clima, con la predicción horaria de AEMET. Orientativo, no es una medida.',
+fueramb:'La zona queda fuera del ámbito que estás viendo: elige Canarias o su isla en «Dónde» para verla en el mapa.',
+n3:(n,z)=>`Árboles de Pasea tu clima en ${z} ${z>1?'zonas':'zona'} (${n}): LiDAR con el sitio de la copa corregido con la ortofoto; palmeras y dragos aparte.`,
+med:['árboles adultos','árboles recién plantados','toldos 12 x 6 m','pérgolas vegetales 8 x 6 m','pavimento claro'],
+medn:['Árboles adultos','Árboles recién plantados','Toldos de 12 × 6 m','Pérgolas vegetales de 8 × 6 m','Pavimento claro'],
+fuente:null,sup:null,nsec:null,metodo:null};
+// Carpeta pública con los HTML de Pasea tu clima (un archivo por zona). Vacía mientras no estén publicados.
+const PASEA_URL='';
+let PZ=null,PZI=-1,PZM=T46.med[0],PZON=false,CI=null;const PZS=new Set(),PZK={};
+const LOC46=T46.loc,n1=v=>v==null?'—':Number(v).toLocaleString(LOC46,{minimumFractionDigits:1,maximumFractionDigits:1}),n0=v=>v==null?'—':fmt(v);
+const ci=()=>{if(!CI&&typeof S!=='undefined'&&S&&S.length)CI=new Map(S.map((s,i)=>[s.CUSEC,i]));return CI};
+const pzAct=()=>!$('p-a-pie').hidden;
+const catU=u=>u>=46?[T46.cat[0],'#7a0019']:u>=38?[T46.cat[1],'#b2182b']:u>=32?[T46.cat[2],'#d6604d']:u>=26?[T46.cat[3],'#f4a582']:u>=9?[T46.cat[4],'#92c5de']:[T46.cat[5],'#4393c3'];
+fetch(vq('pasea.json')).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;PZ=j;pzIni()}).catch(e=>console.warn('Sin Pasea:',e.message));
+function pzIni(){const s=$('pzsel'),g={};PZ.zonas.forEach((z,i)=>(g[z.isla]=g[z.isla]||[]).push(i));
+  s.innerHTML=`<option value="-1">${esc(T46.elige)}</option>`+Object.entries(g).map(([is,l])=>`<optgroup label="${esc(is)}">`+l.sort((a,b)=>PZ.zonas[a].nombre.localeCompare(PZ.zonas[b].nombre,'es')).map(i=>`<option value="${i}">${esc(PZ.zonas[i].nombre)}</option>`).join('')+'</optgroup>').join('');
+  let q=-1;try{q=PZ.zonas.findIndex(z=>z.id===localStorage.getItem('gemelo_pz'))}catch(e){}
+  s.value=q;pzPinta(q,false);if(FI>=0)ficha();pzHoyRes()}
+$('pzsel').addEventListener('change',()=>pzPinta(+$('pzsel').value,true));
+function pzPinta(i,zoom){PZI=i;PZS.clear();try{localStorage.setItem('gemelo_pz',i>=0?PZ.zonas[i].id:'')}catch(e){}
+  const b=$('pzb');if(i<0){b.innerHTML=pzResumen();pz2d();return}
+  const z=PZ.zonas[i];for(const t of z.tramos)PZS.add(t.n);b.innerHTML=pzZona(z);pzEsc();pz2d();if(zoom)pzVa(z)}
+// tabla de las 29 zonas (sin zona elegida)
+function pzResumen(){const Z=PZ.zonas.slice().sort((a,b)=>(b.a_pie.salud?.calor_utci_min||0)-(a.a_pie.salud?.calor_utci_min||0));
+  return`<p class="note">${T46.resumen}</p><div class="scroll"><table class="pzt"><thead><tr><th>${T46.zona}</th><th>${T46.isla}</th><th class="n">${T46.minsol} · ${T46.m.salud}</th><th class="n">${T46.calor} · ${T46.m.salud}</th><th class="n">${T46.minsol} · ${T46.m.colegio}</th><th class="n">${T46.calsombra}</th></tr></thead><tbody>`
+   +Z.map(z=>`<tr><td><button type="button" class="lnk" data-pz="${PZ.zonas.indexOf(z)}">${esc(z.nombre)}</button></td><td>${esc(z.isla)}</td><td class="n">${n1(z.a_pie.salud?.min_sol)}</td><td class="n">${n0(z.a_pie.salud?.calor_utci_min)}</td><td class="n">${n1(z.a_pie.colegio?.min_sol)}</td><td class="n">${n0(z.calle.pct_sombra_14h)} %</td></tr>`).join('')+'</tbody></table></div>'+pzFuente()}
+function pzFuente(){return`<p class="note pzf">${esc(T46.fuente||PZ.meta.fuente)} ${(T46.sup||PZ.meta.supuestos).map(esc).join(' ')}</p>`}
+const MOT=['salud','colegio','paradas'];
+function pzZona(z){const ap=z.a_pie,secs=z.secciones.filter(s=>s[1]>=.05),U=ci();
+  const url=PASEA_URL?PASEA_URL.replace(/\/?$/,'/')+z.archivo:'';
+  let h=`<h2 class="pzh2">${esc(z.nombre)}</h2><p class="note" style="margin:0 0 8px">${esc(z.lugar)} · ${T46.res(n0(z.residentes),n1(z.pct_65))} · ${T46.ver} ${esc(z.version)}</p>
+  <div class="acts pzacts"><button type="button" id="pz3d">${T46.ver3d}</button>${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${T46.abrir}</a>`:''}<button type="button" id="pzmap">${T46.vermapa}</button></div>
+  ${url?'':`<p class="note">${T46.sinurl(esc(z.archivo))}</p>`}
+  <h3>${T46.h_hoy}</h3><div class="scroll"><table class="pzt"><thead><tr><th>${T46.motivo}</th><th class="n">${T46.mincam}</th><th class="n">${T46.minsol}</th><th class="n">${T46.pct5}</th><th class="n">${T46.calor}</th></tr></thead><tbody>`
+   +MOT.filter(m=>ap[m]).map(m=>`<tr><td>${T46.m[m]}<br><span class="note">${T46.mq[m]}</span></td><td class="n">${n1(ap[m].min_camino)}</td><td class="n">${n1(ap[m].min_sol)}</td><td class="n">${n0(ap[m].pct_5min_sol)} %</td><td class="n">${n0(ap[m].calor_utci_min)}</td></tr>`).join('')
+   +`</tbody></table></div><p class="note">${T46.n_hoy}</p>
+  <h3>${T46.h_med}</h3><p class="note">${T46.n_med}</p>
+  <div class="pzmed"><label for="pzmed">${T46.medida}</label><select id="pzmed">${T46.med.map((m,i)=>`<option value="${esc(m)}"${m===PZM?' selected':''}>${esc(T46.medn[i])}</option>`).join('')}</select>
+   <button type="button" class="lnk" id="pztodos">${T46.todos}</button><button type="button" class="lnk" id="pzning">${T46.ninguno}</button></div>
+  <div id="pzres"></div>
+  <div class="scroll"><table class="pzt" id="pztr"><thead><tr><th></th><th>${T46.tramo}</th><th class="n">m</th><th class="n">${T46.pctcal}</th><th class="n">${T46.m.salud}</th><th class="n">${T46.m.colegio}</th><th class="n">UTCI</th><th class="n">${T46.alsol}</th></tr></thead><tbody></tbody></table></div>
+  <h3>${T46.h_dia}</h3><div id="pzdia"></div>
+  <h3>${T46.h_clima}</h3><ul class="pzl">
+   <li>${T46.c_sombra(n0(z.calle.pct_sombra_14h),n0(z.calle.pct_bajo_copa))}</li>
+   <li>${T46.c_utci(n1(z.calle.utci_sol_14h),n1(z.calle.utci_sombra_14h),n1(z.clima.tmax_agosto))}</li>
+   <li>${T46.c_noches(n0(z.clima.noches_trop),n0(z.clima.noches_trop_ssp585))}</li>
+   <li>${T46.c_verde(n0(z.calle.min_refugio_verde))}</li>
+   <li>${T46.c_arb(n0(z.arboles.dibujados),n0(z.arboles.palmeras))}</li>
+   <li>${T46.c_est(esc(z.clima.estacion),esc(z.clima.periodo))}</li>
+   <li>${T46.c_estab(z.estabilidad)}</li></ul>
+  <h3>${T46.h_secs(secs.length)}</h3><p class="note">${esc(T46.nsec||PZ.meta.nota_secciones)}</p><ul class="pzl pzsecs">`
+   +secs.map(s=>{const i=U?.get(s[0]);return`<li>${i!=null?`<button type="button" class="lnk" data-pzs="${i}">${esc(typeof zona==='function'?zona(i):s[0])}</button>`:esc(s[0])} <span class="note">${s[0]} · ${T46.dentro(n0(s[1]*100))}</span></li>`}).join('')+'</ul>'+pzFuente();
+  return h}
+// escenario: medida elegida en los tramos marcados (los efectos se suman: cada trayecto pasa por varios tramos)
+function pzEsc(){const z=PZ.zonas[PZI];if(!z)return;const tb=$('pztr').tBodies[0];
+  tb.innerHTML=z.tramos.map(t=>{const m=t.medidas[PZM]||{};return`<tr><td><input type="checkbox" data-pzt="${t.n}"${PZS.has(t.n)?' checked':''} aria-label="${esc(T46.marca(t.n,t.calle))}"></td><td><b>${t.n}</b> ${esc(t.calle)}</td><td class="n">${n0(t.m)}</td><td class="n">${n1(t.pct_calor)} %</td><td class="n">${t.pct.salud!=null?n0(t.pct.salud)+' %':'—'}</td><td class="n">${t.pct.colegio!=null?n0(t.pct.colegio)+' %':'—'}</td><td class="n">${n1(m.utci)} → <b>${n1(m.utci_con)}</b></td><td class="n">${n0(m.sol)} → <b>${n0(m.sol_con)}</b> %</td></tr>`}).join('');
+  const sel=z.tramos.filter(t=>PZS.has(t.n)),ud=sel.reduce((a,t)=>a+(t.medidas[PZM]?.ud||0),0),m=sel.reduce((a,t)=>a+t.m,0);
+  const filas=MOT.filter(k=>z.a_pie[k]).map(k=>{const b=z.a_pie[k],dm=sel.reduce((a,t)=>a+(t.medidas[PZM]?.['min_'+k]||0),0),dc=sel.reduce((a,t)=>a+(t.medidas[PZM]?.['calor_'+k]||0),0);
+    return`<tr><td>${T46.m[k]}</td><td class="n">${n1(b.min_sol)} → <b>${n1(b.min_sol-dm)}</b></td><td class="n">${n0(b.calor_utci_min)} → <b>${n0(b.calor_utci_min-dc)}</b> <span class="note">(${b.calor_utci_min?((q=>q?(dc>=0?'−':'+')+n0(q)+' %':'0 %')(Math.round(Math.abs(dc)/b.calor_utci_min*100))):'—'})</span></td></tr>`}).join('');
+  $('pzres').innerHTML=`<p class="pzr">${T46.r_sel(sel.length,n0(m),ud?T46.r_ud(n0(ud),T46.medn[T46.med.indexOf(PZM)]):'')}</p>`+(sel.length?`<div class="scroll"><table class="pzt"><thead><tr><th>${T46.motivo}</th><th class="n">${T46.minsol}</th><th class="n">${T46.calor}</th></tr></thead><tbody>${filas}</tbody></table></div>`:'')
+   +(PZM===T46.med[4]?`<p class="note">${T46.n_pav}</p>`:'')+`<p class="note">${T46.n_cab}</p>`;pzDia();pz2d()}
+// calor sentido de hoy (sombra digital, fuente «calor»)
+function pzDia(){const e=$('pzdia');if(!e)return;const z=PZ.zonas[PZI],C=typeof SB!=='undefined'&&SB?.calor_calle,M=C?.municipios?.[z.municipios[0]];
+  if(!M){e.innerHTML=`<p class="note">${T46.sindia}</p>`;return}
+  const dias=[...new Set(M.horas.map(h=>h[0]))],ap=z.a_pie.salud;
+  e.innerHTML=dias.map(d=>{const H=M.horas.filter(h=>h[0]===d),mx=H.reduce((a,h)=>h[6]>a[6]?h:a,H[0]),[c,col]=catU(mx[6]);
+    return`<p class="pzr"><b>${esc(new Date(d+'T12:00').toLocaleDateString(LOC46,{weekday:'long',day:'numeric',month:'long'}))}</b>: ${T46.d_max(n1(mx[6]),mx[1],n1(mx[2]))} <span class="pzcat" style="background:${col}">${esc(c)}</span></p>
+     <div class="pzhrs">${H.map(h=>{const[c1,k1]=catU(h[6]);return`<span title="${esc(c1)} · ${T46.d_tip(h[1],n1(h[2]),n0(h[3]),n1(h[6]),n1(h[7]))}" style="background:${k1}"><b>${h[1]}</b>${Math.round(h[6])}°<i>${Math.round(h[7])}°</i></span>`}).join('')}</div>`}).join('')
+   +`<p class="note">${T46.n_dia(esc(MUN[z.municipios[0]]||z.municipios[0]),esc(M.elaborado||''),ap?n1(ap.min_sol):'—')} ${esc(T46.metodo||C.metodo)}</p>`}
+function pzHoyRes(){const e=$('pzhoy');if(!e||!PZ)return;const C=typeof SB!=='undefined'&&SB?.calor_calle;if(!C){e.hidden=true;return}
+  const L=Object.entries(C.municipios).sort((a,b)=>b[1].max_sol-a[1].max_sol);e.hidden=false;
+  e.innerHTML=`<h2>${T46.h_hoyres}</h2><p class="note">${T46.n_hoyres}</p><ul class="pzl">`+L.map(([m,v])=>{const[c,col]=catU(v.max_sol);
+    return`<li><span class="pzcat" style="background:${col}">${esc(c)}</span> <b>${esc(MUN[m]||m)}</b>: ${T46.d_max(n1(v.max_sol),v.max_hora.slice(11,13)*1,'')} <span class="note">(${v.zonas.map(id=>{const i=PZ.zonas.findIndex(z=>z.id===id);return`<button type="button" class="lnk" data-pzh="${i}">${esc(PZ.zonas[i].nombre)}</button>`}).join(', ')})</span></li>`}).join('')+'</ul>'}
+{const _s=sombra;sombra=function(sb){_s(sb);try{pzHoyRes();if(PZI>=0)pzDia()}catch(e){console.warn(e)}}}
+$('p-hoy').addEventListener('click',e=>{const b=e.target.closest('[data-pzh]');if(!b)return;$('pzsel').value=b.dataset.pzh;pzPinta(+b.dataset.pzh,true);irTab('a-pie')});
+$('pzb').addEventListener('change',e=>{if(e.target.id==='pzmed'){PZM=e.target.value;pzEsc()}else if(e.target.dataset.pzt){const n=+e.target.dataset.pzt;e.target.checked?PZS.add(n):PZS.delete(n);pzEsc()}});
+$('pzb').addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.pz!=null){$('pzsel').value=t.dataset.pz;pzPinta(+t.dataset.pz,true);return}
+  if(t.dataset.pzs!=null){elige(+t.dataset.pzs);irTab('mi-seccion');return}
+  if(t.id==='pztodos'){for(const x of PZ.zonas[PZI].tramos)PZS.add(x.n);pzEsc();return}
+  if(t.id==='pzning'){PZS.clear();pzEsc();return}
+  if(t.id==='pzmap'){if(!$('p3d').hidden)vista('2d');requestAnimationFrame(()=>pzVa(PZ.zonas[PZI]));if(typeof irVista==='function'&&matchMedia('(max-width:760px)').matches)irVista('map');return}
+  if(t.id==='pz3d')pz3d(PZ.zonas[PZI])});
+$('pzmapa').addEventListener('click',()=>{PZON=!PZON;$('pzmapa').setAttribute('aria-pressed',PZON);pz2d()});
+// «Mi sección»: zona de Pasea cercana
+{const _f=ficha;ficha=function(){_f();try{pzFicha()}catch(e){console.warn(e)}}}
+function pzFicha(){if(!PZ||FI<0||!S[FI])return;const c=S[FI].CUSEC,L=[];PZ.zonas.forEach((z,i)=>{const s=z.secciones.find(q=>q[0]===c);if(s&&s[1]>=.2)L.push([i,s[1]])});
+  let e=$('pzfi');if(!L.length){if(e)e.remove();return}if(!e){e=document.createElement('section');e.id='pzfi';e.className='pzfi'}$('fichab').appendChild(e);
+  e.innerHTML=`<h3>${T46.h_fi}</h3>`+L.map(([i,p])=>{const z=PZ.zonas[i],s=z.a_pie.salud,k=z.a_pie.colegio;
+    return`<p>${T46.fi(esc(z.nombre),n0(p*100),s?n1(s.min_camino):'—',s?n1(s.min_sol):'—',k?n1(k.min_sol):'—',n0(z.calle.pct_sombra_14h))} <button type="button" class="lnk" data-pzf="${i}">${T46.verzona}</button></p>`}).join('')+`<p class="note">${T46.n_fi}</p>`}
+$('fichab').addEventListener('click',e=>{const b=e.target.closest('[data-pzf]');if(!b)return;$('pzsel').value=b.dataset.pzf;pzPinta(+b.dataset.pzf,true);irTab('a-pie')});
+// mapa 2D: recuadros de las zonas y tramos de la elegida (los trazos del mapa no escalan con el zum: grosor en píxeles)
+const NS46='http://www.w3.org/2000/svg';let raf46=0;
+function pz2d(){cancelAnimationFrame(raf46);raf46=requestAnimationFrame(pz2dYa)}
+function pz2dYa(){let g=svg.querySelector('#pz2');const T=window.T2;if(!svg.clientWidth)return;
+  if(!PZ||!T||!(PZON||pzAct())){if(g)g.remove();return}
+  if(!g){g=document.createElementNS(NS46,'g');g.id='pz2';g.setAttribute('class','pz2')}svg.appendChild(g);
+  const X=x=>((x-geo.x0)*T.k+T.ox).toFixed(2),Y=y=>((geo.y1-y)*T.k+T.oy).toFixed(2),z=typeof VB!=='undefined'&&VB?svg.clientWidth/VB[2]:1,w=v=>(v/z).toFixed(2);
+  let h='';PZ.zonas.forEach((q,i)=>{const d='M'+q.caja.map(p=>X(p[0])+','+Y(p[1])).join('L')+'Z';
+    h+=`<path d="${d}" class="pzc${i===PZI?' on':''}" style="stroke-width:${i===PZI?2.5:1.4}px" data-pzc="${i}"><title>${esc(q.nombre)} (Pasea tu clima)</title></path>`});
+  const q=PZ.zonas[PZI];if(q){for(const t of q.tramos){const on=PZS.has(t.n);let d='',fin='';for(const l of t.utm){const a=X(l[0][0])+','+Y(l[0][1]);d+=(a===fin?'':'M'+a)+l.slice(1).map(p=>'L'+X(p[0])+','+Y(p[1])).join('');fin=X(l[l.length-1][0])+','+Y(l[l.length-1][1])}
+    h+=`<path d="${d}" class="pztr${on?' on':''}" style="stroke-width:${on?5:3.5}px"><title>${t.n}. ${esc(t.calle)} · ${n1(t.pct_calor)} %</title></path>`}
+    for(const d of q.destinos)h+=`<circle cx="${X(d[3])}" cy="${Y(d[4])}" r="${w(4)}" class="pzd ${d[0].startsWith('centro')?'s':'c'}" stroke-width="${w(1.2)}"><title>${esc(d[1])}</title></circle>`}
+  g.innerHTML=h}
+svg.addEventListener('click',e=>{const p=e.target.closest?.('[data-pzc]');if(!p||!pzAct())return;e.stopImmediatePropagation();e.preventDefault();$('pzsel').value=p.dataset.pzc;pzPinta(+p.dataset.pzc,true)},true);
+new MutationObserver(()=>{if(PZ&&(PZON||pzAct())&&!svg.querySelector('#pz2'))pz2d()}).observe(svg,{childList:true});
+// el radio de los puntos va en unidades del mapa: se rehace al cambiar el zum
+new MutationObserver(()=>{if(PZ&&(PZON||pzAct()))pz2d()}).observe(svg,{attributes:true,attributeFilter:['viewBox']});
+new MutationObserver(()=>{pz2d();if(pzAct()&&window.T2&&PZI>=0&&!PZON)pzVa(PZ.zonas[PZI])}).observe($('p-a-pie'),{attributes:true,attributeFilter:['hidden']});
+{const _t=window.tras2d;window.tras2d=function(){if(_t)_t();pz2d()}}
+{const _v=vista;vista=function(v){_v(v);if(v!=='3d')pz2d()}}
+function pzVa(z){const T=window.T2;if(!T||!z||typeof va!=='function'||!svg.clientWidth)return;const xs=z.caja.map(p=>p[0]),ys=z.caja.map(p=>p[1]),X=x=>(x-geo.x0)*T.k+T.ox,Y=y=>(geo.y1-y)*T.k+T.oy;
+  const bx=X(Math.min(...xs)),by=Y(Math.max(...ys)),bw=X(Math.max(...xs))-bx,bh=Y(Math.min(...ys))-by,F=full(),W=F[2],H=F[3];
+  let ww=Math.max(bw*1.25,bh*1.25*W/H);const hh=ww*H/W;ZI=null;va([bx+bw/2-ww/2,by+bh/2-hh/2,ww,hh]);
+  const vis=z.secciones.some(s=>{const i=ci()?.get(s[0]);return i!=null&&IN[i]});$('pznota').hidden=vis;$('pznota').textContent=vis?'':T46.fueramb}
+// 3D: ir a la zona (su escena se carga al elegir una sección de dentro)
+function pz3d(z){const U=ci(),s=z.secciones.find(q=>U?.get(q[0])!=null);if(!s)return;const i=U.get(s[0]);elige(i,{zoom:false});vista('3d');
+  const t0=Date.now(),ir=()=>{if(DK&&!cargando3&&ESC3===esc3(i)){camara3({longitude:z.lon,latitude:z.lat,zoom:15.2,pitch:55,bearing:-20});return}if(Date.now()-t0<60000)setTimeout(ir,400)};ir()}
+// 3D: árboles de Pasea (LiDAR y ortofoto, palmeras y dragos) en lugar de los sueltos de OpenStreetMap dentro de cada recuadro
+{const _e=escena3;escena3=async function(k){await _e(k);try{await pzArb(k)}catch(e){console.warn('Sin árboles de Pasea:',e.message)}}}
+async function pzArb(k){if(!(k==='SC_LL'||ESCS?.[k]?.pasea))return;
+  if(!PZK[k]){const b=k==='SC_LL'?'':ESCS[k].ruta,r=await fetch(vq(b+'pasea_arboles.json'));if(!r.ok)throw new Error(r.status);const J=await r.json();
+    if(String(J.meta.origen_lonlat)!==String(M3.origen_lonlat))throw new Error('otro origen');
+    const A=J.arboles,a=[];for(let i=0;i<A.length;i+=5)a.push([A[i],A[i+1],A[i+2],A[i+3],A[i+4]]);PZK[k]={a,cajas:J.meta.zonas.map(z=>z.caja),n:J.meta.zonas.length,za:0}}
+  const P=PZK[k];if(ARB&&!P.filtrado){const den=t=>P.cajas.some(c=>t[0]>=c[0]&&t[0]<=c[2]&&t[1]>=c[1]&&t[1]<=c[3]);ARB=ARB.filter(t=>!den(t));if(ESCC[k])ESCC[k].ARB=ARB;P.filtrado=1}
+  if(P.a.length&&!P.z&&typeof zT==='function'){P.z=new Float32Array(P.a.length);P.a.forEach((t,i)=>P.z[i]=zT(t[0],t[1]))}
+  const tx=' '+T46.n3(fmt(P.a.length),P.n);if(!N3.includes(tx.trim()))N3+=tx;$('n3cob').textContent=N3}
+const ESF=(()=>{const P=[],N=[],I=[],a=6,b=4;for(let j=0;j<=b;j++){const v=j/b*Math.PI;for(let i=0;i<=a;i++){const u=i/a*2*Math.PI,x=Math.sin(v)*Math.cos(u),y=Math.sin(v)*Math.sin(u),zz=Math.cos(v);P.push(x,y,zz);N.push(x,y,zz)}}
+  for(let j=0;j<b;j++)for(let i=0;i<a;i++){const p=j*(a+1)+i,q=p+a+1;I.push(p,q,p+1,p+1,q,q+1)}
+  return{attributes:{positions:{value:new Float32Array(P),size:3},normals:{value:new Float32Array(N),size:3}},indices:{value:new Uint32Array(I),size:1}}})();
+const COPA={0:[78,124,64],1:[112,146,66],2:[68,108,78],3:[96,132,72]};
+{const _c=capas3;capas3=function(){const L=_c(),P=PZK[ESC3];if(!P||!P.a.length||!P.z||!(typeof osmOn==='function'&&osmOn()))return L;
+  const lr=lidAct(),ids=[];for(let i=0;i<P.a.length;i++){const t=P.a[i];if(lr&&t[0]>=LP.r[0]&&t[0]<=LP.r[2]&&t[1]>=LP.r[1]&&t[1]<=LP.r[3])continue;ids.push(i)}
+  const O=M3.origen_lonlat,CS=deck.COORDINATE_SYSTEM.METER_OFFSETS,mat={ambient:.5,diffuse:.6,shininess:1,specularColor:[0,0,0]},k=ESC3+(lr?lr.join():'');
+  const tr=i=>{const t=P.a[i];return t[4]===1?t[2]*.85:t[4]===2?t[2]*.5:t[2]*.45},ch=t=>t[4]===1?1.4:t[4]===2?Math.max(1.2,t[2]*.5):Math.max(1.6,t[2]*.6);
+  L.push(new deck.ColumnLayer({id:'pz-troncos',data:ids,diskResolution:6,radius:.3,extruded:true,getPosition:i=>[P.a[i][0],P.a[i][1],P.z[i]],getElevation:tr,getFillColor:[104,86,66],
+      coordinateSystem:CS,coordinateOrigin:O,material:mat,updateTriggers:{getPosition:k}}),
+    new deck.SimpleMeshLayer({id:'pz-copas',data:ids,mesh:ESF,getPosition:i=>{const t=P.a[i];return[t[0],t[1],P.z[i]+t[2]-ch(t)/2]},
+      getScale:i=>{const t=P.a[i],r=Math.max(.8,t[3]);return t[4]===1?[r*.9,r*.9,ch(t)/2]:[r,r,ch(t)/2]},getColor:i=>COPA[P.a[i][4]]||COPA[0],
+      coordinateSystem:CS,coordinateOrigin:O,material:mat,updateTriggers:{getPosition:k}}));return L}}
+}
 if(SB)avg2d();}
 }
 </script>
