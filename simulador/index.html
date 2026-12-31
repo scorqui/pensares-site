@@ -317,7 +317,7 @@ table.pzt .n{text-align:right;white-space:nowrap}.pzmed{display:flex;flex-wrap:w
 .pz2 path.pztr{stroke:#d7301f;stroke-linecap:round;opacity:.9}.pz2 path.pztr.on{stroke:#1a9850}.pz2 circle.pzd{fill:#fff;stroke:#333}.pz2 circle.pzd.s{fill:#e7298a}.pz2 circle.pzd.c{fill:#386cb0}
 .pzhoy{margin-top:18px}
 </style>
-<script>/* v43 */ /* v44 */ /* v45 */ /* v46 */try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<script>/* v43 */ /* v44 */ /* v45 */ /* v46 */ /* v47.1 */try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
 <div class="band">
@@ -436,11 +436,12 @@ table.pzt .n{text-align:right;white-space:nowrap}.pzmed{display:flex;flex-wrap:w
       <section class="pane" role="tabpanel" id="p-metodo" aria-labelledby="tab-metodo" hidden>
         <p class="plead">De dónde salen los datos, cuánta incertidumbre tienen, qué significa cada término y cómo citar.</p>
         <p class="note" style="margin-top:16px" id="fuente"></p>
+<div class="glos" id="version"><h2>Versión 47.1 (30-12-2026)</h2><p class="note" style="margin:0">Se han corregido la posición, la altura y los cuerpos que faltaban o sobraban de los edificios, con el Catastro (Dirección General del Catastro) y el LiDAR PNOA (IGN/CNIG). Las horas de sol en fachada y la apertura al cielo (SVF) siguen siendo las calculadas para la v46, y los edificios añadidos no las llevan. Quedan 7.985 cuerpos por revisar: el Catastro les da plantas, pero el LiDAR ve ahí el suelo.</p></div>
 <div class="glos" id="realidad"><h2>Qué es real, qué es modelo y qué es solo verosímil</h2><p class="note" style="margin:0 0 8px">Separación tomada de «Pasea tu clima» (v46). Sirve para saber qué se puede medir en el gemelo y qué está solo para verse.</p><dl>
 <dt>Real (dato registrado o medido)</dt><dd>Límites, población, renta y paro de las secciones (INE); huella, altura, año, uso y plantas de los edificios (Catastro); relieve (MDT25 del CNIG) y superficie LiDAR a 2 m (PNOA); calles, agua, piscinas y árboles sueltos (OpenStreetMap); zonas de peligro oficiales (RIESGOMAP, ARPSI, ZARI, PIMA); equipamientos (REGCESS, Catálogo Nacional de Hospitales, centros educativos); avisos de AEMET, calidad del aire del Gobierno de Canarias y áreas quemadas de EFFIS, el día que llegan; en las 29 zonas de Pasea, la posición y la altura de cada árbol (LiDAR, con la copa situada en la ortofoto).</dd>
 <dt>Modelo (cálculo con supuestos, con su incertidumbre)</dt><dd>El índice PENSARes y sus umbrales; los escenarios a 2049 (PGI) y el clima futuro (proyecciones); las horas de sol, las sombras y el calor en la vivienda; el cribado propio de peligro por cota y pendiente; el calor sentido de hoy en la calle (punto tipo con la predicción de AEMET); los minutos al sol, el calor acumulado y el efecto de las medidas de «A pie» (modelo de Pasea tu clima, sin validar en la calle); la firmeza de cada resultado.</dd>
 <dt>Solo verosímil (para ver, no para medir)</dt><dd>Los edificios son prismas con la altura del Catastro: sin tejados, fachadas, balcones ni patios a la vista de la calle. Los árboles son una columna y una copa redonda; los de OpenStreetMap sin altura se dibujan de 6 m. Las palmeras reconocidas de forma automática pueden fallar alguna vez. El color del suelo fuera de la ventana LiDAR viene de capas de 25 m o más.</dd></dl>
-<p class="note">Pruebas automáticas (v46): <code>pruebas/prueba_navegador.mjs</code> abre la página en un navegador sin pantalla, recorre las pestañas, carga la vista 3D de Santa Cruz y La Laguna y de una escena de otra isla, prueba las zonas de «A pie» y falla si la consola da algún error.</p></div>
+<p class="note">Pruebas automáticas (v47.1): <code>pruebas/prueba_navegador.mjs</code> abre la página en un navegador sin pantalla, recorre las pestañas, carga la vista 3D de Santa Cruz y La Laguna y de una escena de otra isla, prueba las zonas de «A pie» y falla si la consola da algún error.</p></div>
 <div class="glos"><h2>Glosario</h2><dl><dt>Sección censal</dt><dd>Unidad territorial del INE, de unos 1.000 a 2.500 habitantes; el gemelo trabaja con las 1.399 de Canarias.</dd><dt>Vulnerabilidad</dt><dd>Índice PENSARes v13.3 (media geométrica de cinco criterios: socioeconómico, riesgos, edificación, accesibilidad y climático) o los indicadores que elijas. Mayores, niños pequeños y hogares de una persona se muestran aparte, en la ficha de cada sección. «Alta» es estar por encima del percentil elegido.</dd><dt>Peligro</dt><dd>Exposición de la sección a incendio (ZARI, FWI), costa (PIMA, ARPSI), geotecnia, calor en la vivienda, avisos de AEMET y, si se activan, aire y RIESGOMAP.</dd><dt>Prioridad</dt><dd>Cruce de vulnerabilidad y peligro: muy alta (vulnerable y con peligro), alta (vulnerable), media (con peligro) y baja.</dd><dt>PGI</dt><dd>Modelo socioeconómico por isla que proyecta población y pobreza hasta 2049 con cada política.</dd><dt>Firmeza</dt><dd>Parte de las 200 repeticiones, moviendo umbrales (y datos, si se elige), en las que la sección sigue en «muy alta».</dd></dl></div>
         <div class="glos"><h2>Cómo citar</h2><p id="cita">PENSARes (2026). Gemelo digital multivulnerabilidad de Canarias. Universidad de La Laguna. https://scorqui.github.io/pensares-site/gemelo/</p><button type="button" id="citab">Copiar la cita</button> <span class="note" id="citao" aria-live="polite"></span></div>
         <p class="note">¿Prefieres la página anterior, en una sola columna? Sigue disponible: <a href="old/">versión anterior (v31)</a>.</p>
@@ -534,7 +535,7 @@ table.pzt .n{text-align:right;white-space:nowrap}.pzmed{display:flex;flex-wrap:w
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261229a'/* v46 */,vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261230b'/* v47.1 */,vq=u=>u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('es-ES');
@@ -1427,7 +1428,7 @@ async function escena3(k){const L=$('load3');L.style.display='';
   $('c3amb').options[0].textContent=k==='SC_LL'?'Todo Santa Cruz y La Laguna':'Todo '+escNom(k);
   $('n3cob').textContent=`Escena: ${escNom(k)} (${fmt(BLD.filter(b=>!b.pt).length)} edificios del Catastro). Al elegir una sección de otro municipio se carga el suyo; Santa Cruz y La Laguna van juntos. Luz y sombras del sol de la fecha y hora elegidas.`+(COB?' Fuera de la ciudad, cobertura del SIOSE 2020.':'')
     +(TER?'':' Aquí el suelo es plano (sin relieve).')+(USO?'':' Sin planeamiento entre edificios en este municipio.')
-    +(BLD.some(b=>b.sol!=null)?'':' Sin horas de sol ni apertura al cielo en este municipio.');N3=$('n3cob').textContent;
+    +(BLD.some(b=>b.sol!=null)?' Edificios de la v47.1; horas de sol y apertura al cielo, las calculadas para la v46.':' Sin horas de sol ni apertura al cielo en este municipio.');N3=$('n3cob').textContent;
   L.style.display='none'}
 // v22: hay ciudad 3D en todo municipio con escena en 3d/escenas.json; fuera de Tenerife, solo donde ya se ha hecho
 const fuera3=i=>{const m=S[i]?.CUSEC.slice(0,5);return!!(m&&D?.islas?.Tenerife&&!D.islas.Tenerife.includes(m)&&!(ESCS&&ESCS[m]))};
@@ -1690,7 +1691,7 @@ $('irmun').addEventListener('change',()=>{const v=$('irmun').value;$('irmun').va
   if(v.startsWith('i:')){const c=muniBox(D.islas[v.slice(2)]||[]);if(c){ZI=null;va(c);$('tip').style.display='none';$('tip').classList.remove('fija')}}else vaMuni(v)});
 window.tras2d=()=>{if(window.T2){const g=svg.querySelector('#cal2');if(g)g.remove()}calles2d();sel();avg2d();if(ZI!=null){const c=caja(ZI);if(c)pon(c);else{ZI=null;VB=null}}else if(VB)pon(VB)
   if(!VB)$('mzt').hidden=true};
-/* ---------- v46: a pie con calor (Pasea tu clima v17 y Sombra primero v5, PENSARes, 29-12-2026) ---------- */
+/* ---------- v46: a pie con calor; v47.1: con Pasea tu clima v20 y Sombra primero v8 (PENSARes, 30-12-2026) ---------- */
 {
 const T46={loc:'es-ES',
 elige:'Las 29 zonas (resumen)',

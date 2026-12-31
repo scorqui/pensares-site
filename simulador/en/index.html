@@ -317,7 +317,7 @@ table.pzt .n{text-align:right;white-space:nowrap}.pzmed{display:flex;flex-wrap:w
 .pz2 path.pztr{stroke:#d7301f;stroke-linecap:round;opacity:.9}.pz2 path.pztr.on{stroke:#1a9850}.pz2 circle.pzd{fill:#fff;stroke:#333}.pz2 circle.pzd.s{fill:#e7298a}.pz2 circle.pzd.c{fill:#386cb0}
 .pzhoy{margin-top:18px}
 </style>
-<script>/* v43 */ /* v44 */ /* v45 */ /* v46 */try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<script>/* v43 */ /* v44 */ /* v45 */ /* v46 */ /* v47.1 */try{const t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('pensares-theme');if(t==='oscuro'||t==='dark')document.documentElement.dataset.theme='dark';else if(t==='claro'||t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
 <div class="band">
@@ -436,11 +436,12 @@ table.pzt .n{text-align:right;white-space:nowrap}.pzmed{display:flex;flex-wrap:w
       <section class="pane" role="tabpanel" id="p-metodo" aria-labelledby="tab-metodo" hidden>
         <p class="plead">Where the data come from, how uncertain they are, what each term means and how to cite.</p>
         <p class="note" style="margin-top:16px" id="fuente"></p>
+<div class="glos" id="version"><h2>Version 47.1 (30-12-2026)</h2><p class="note" style="margin:0">The position and height of the buildings, and the parts that were missing or surplus, have been corrected with the Catastro (Dirección General del Catastro) and PNOA LiDAR (IGN/CNIG). The hours of sun on façades and the sky view factor (SVF) are still those calculated for v46, and the added buildings do not have them. There are 7,985 parts still to be reviewed: the Catastro gives them storeys, but the LiDAR sees ground there.</p></div>
 <div class="glos" id="realidad"><h2>What is real, what is modelled and what is only plausible</h2><p class="note" style="margin:0 0 8px">A split taken from «Pasea tu clima» (v46). It tells you what can be measured in the twin and what is only there to be seen.</p><dl>
 <dt>Real (recorded or measured data)</dt><dd>Section boundaries, population, income and unemployment (INE); building footprint, height, year, use and storeys (Catastro); terrain (CNIG MDT25) and 2 m LiDAR surface (PNOA); streets, water, pools and single trees (OpenStreetMap); official hazard zones (RIESGOMAP, ARPSI, ZARI, PIMA); facilities (REGCESS, National Hospital Catalogue, schools); AEMET warnings, Canary Islands Government air quality and EFFIS burnt areas, on the day they arrive; in the 29 Pasea areas, the position and height of each tree (LiDAR, with the crown placed on the orthophoto).</dd>
 <dt>Modelled (calculated with assumptions and their uncertainty)</dt><dd>The PENSARes index and its thresholds; the 2049 scenarios (PGI) and future climate (projections); hours of sun, shadows and heat in the home; our own hazard screening by elevation and slope; today's felt heat on the street (a typical point with the AEMET forecast); minutes in the sun, heat load and the effect of the measures in «On foot» (Pasea tu clima model, not validated on the street); how firm each result is.</dd>
 <dt>Only plausible (to look at, not to measure)</dt><dd>Buildings are prisms with the Catastro height: no roofs, façades, balconies or courtyards seen from the street. Trees are a column and a round crown; OpenStreetMap trees without a height are drawn 6 m tall. Automatically recognised palms may sometimes be wrong. Ground colour outside the LiDAR window comes from layers of 25 m or coarser.</dd></dl>
-<p class="note">Automated tests (v46): <code>pruebas/prueba_navegador.mjs</code> opens the page in a headless browser, goes through the tabs, loads the 3D view of Santa Cruz and La Laguna and of a scene on another island, tries the «On foot» areas and fails if the console shows any error.</p></div>
+<p class="note">Automated tests (v47.1): <code>pruebas/prueba_navegador.mjs</code> opens the page in a headless browser, goes through the tabs, loads the 3D view of Santa Cruz and La Laguna and of a scene on another island, tries the «On foot» areas and fails if the console shows any error.</p></div>
 <div class="glos"><h2>Glossary</h2><dl><dt>Census section</dt><dd>INE territorial unit of about 1.000 to 2.500 inhabitants; the twin works with the 1.399 in the Canary Islands.</dd><dt>Vulnerability</dt><dd>PENSARes v13.3 index (geometric mean of five criteria: socio-economic, risks, building, accessibility and climate) or the indicators you choose. Older people, young children and one-person households are shown separately, in each section's card. "High" means being above the chosen percentile.</dd><dt>Hazard</dt><dd>Exposure of the section to wildfire (ZARI, FWI), coast (PIMA, ARPSI), geotechnics, heat in the home, AEMET warnings and, if enabled, air and RIESGOMAP.</dd><dt>Priority</dt><dd>Crossing of vulnerability and hazard: very high (vulnerable and exposed to a hazard), high (vulnerable), medium (exposed to a hazard) and low.</dd><dt>PGI</dt><dd>Socio-economic model by island that projects population and poverty to 2049 under each policy.</dd><dt>Robustness</dt><dd>Share of the 200 repetitions, varying thresholds (and data, if chosen), in which the section remains "very high".</dd></dl></div>
         <div class="glos"><h2>How to cite</h2><p id="cita">PENSARes (2026). Canary Islands multi-vulnerability digital twin. Universidad de La Laguna. https://scorqui.github.io/pensares-site/gemelo/</p><button type="button" id="citab">Copy the citation</button> <span class="note" id="citao" aria-live="polite"></span></div>
         <p class="note">Prefer the previous single-column page? It is still available: <a href="../old/">previous version (v31)</a>.</p>
@@ -534,7 +535,7 @@ table.pzt .n{text-align:right;white-space:nowrap}.pzmed{display:flex;flex-wrap:w
 <script>
 {
 // v29: version de los datos en cada peticion, para que el navegador no mezcle copias viejas con las nuevas
-const VD='20261229a'/* v46 */,vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
+const VD='20261230b'/* v47.1 */,vq=u=>'../'+u+(u.includes('?')?'&':'?')+'v='+VD;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-GB');
@@ -1433,7 +1434,7 @@ async function escena3(k){const L=$('load3');L.style.display='';
   $('c3amb').options[0].textContent=k==='SC_LL'?'All of Santa Cruz and La Laguna':'All of '+escNom(k);
   $('n3cob').textContent=`Scene: ${escNom(k)} (${fmt(BLD.filter(b=>!b.pt).length)} Catastro buildings). Selecting a section in another municipality loads that municipality; Santa Cruz and La Laguna go together. Light and shadows from the sun at the chosen date and time.`+(COB?' Outside the city, SIOSE 2020 land cover.':'')
     +(TER?'':' Here the ground is flat (no terrain).')+(USO?'':' No zoning between buildings in this municipality.')
-    +(BLD.some(b=>b.sol!=null)?'':' No sun hours or sky view factor in this municipality.');N3=$('n3cob').textContent;
+    +(BLD.some(b=>b.sol!=null)?' Buildings from v47.1; sun hours and sky view factor as calculated for v46.':' No sun hours or sky view factor in this municipality.');N3=$('n3cob').textContent;
   L.style.display='none'}
 // v22: hay ciudad 3D en todo municipio con escena en 3d/escenas.json; fuera de Tenerife, solo donde ya se ha hecho
 const fuera3=i=>{const m=S[i]?.CUSEC.slice(0,5);return!!(m&&D?.islas?.Tenerife&&!D.islas.Tenerife.includes(m)&&!(ESCS&&ESCS[m]))};
@@ -1696,7 +1697,7 @@ $('irmun').addEventListener('change',()=>{const v=$('irmun').value;$('irmun').va
   if(v.startsWith('i:')){const c=muniBox(D.islas[v.slice(2)]||[]);if(c){ZI=null;va(c);$('tip').style.display='none';$('tip').classList.remove('fija')}}else vaMuni(v)});
 window.tras2d=()=>{if(window.T2){const g=svg.querySelector('#cal2');if(g)g.remove()}calles2d();sel();avg2d();if(ZI!=null){const c=caja(ZI);if(c)pon(c);else{ZI=null;VB=null}}else if(VB)pon(VB)
   if(!VB)$('mzt').hidden=true};
-/* ---------- v46: a pie con calor (Pasea tu clima v17 y Sombra primero v5, PENSARes, 29-12-2026) ---------- */
+/* ---------- v46: a pie con calor; v47.1: con Pasea tu clima v20 y Sombra primero v8 (PENSARes, 30-12-2026) ---------- */
 {
 const T46={loc:'en-GB',
 elige:'All 29 areas (summary)',
@@ -1739,7 +1740,7 @@ fueramb:'The area is outside the scope you are viewing: choose the Canary Island
 n3:(n,z)=>`Pasea tu clima trees in ${z} ${z>1?'areas':'area'} (${n}): LiDAR, with the crown position corrected with the orthophoto; palms and dragon trees shown apart.`,
 med:['árboles adultos','árboles recién plantados','toldos 12 x 6 m','pérgolas vegetales 8 x 6 m','pavimento claro'],
 medn:['Mature trees','Newly planted trees','Awnings, 12 × 6 m','Green pergolas, 8 × 6 m','Light paving'],
-fuente:'«Pasea tu clima» v17 (29-12-2026; idea and prototype v1-v7: Francisco J. Armas Castellano; v8-v17: PENSARes, ULL) and «Sombra primero» v5 (29-12-2026, PENSARes). Catastro, LiDAR and GRAFCAN orthophoto (no commercial use), OpenStreetMap (ODbL), REGCESS, Canary Islands Government school directory, 2017 basic health zones (Zenodo 1256149, CC BY-SA 4.0), Cabildo de Tenerife origin-destination matrix (CC BY).',
+fuente:'«Pasea tu clima» v20 (30-12-2026; idea and prototype v1-v7: Francisco J. Armas Castellano; v8-v20: PENSARes, ULL) and «Sombra primero» v8 (30-12-2026, PENSARes). Catastro, LiDAR and GRAFCAN orthophoto (no commercial use), OpenStreetMap (ODbL), REGCESS, Canary Islands Government school directory, 2017 basic health zones (Zenodo 1256149, CC BY-SA 4.0), Cabildo de Tenerife origin-destination matrix (CC BY).',
 sup:['Health centre: people aged 65 or over, to their own centre, at noon in August.','School: under 18, to the nearest public primary school, at 2 pm in September.','Bus stops (Tenerife only): weekday trips from 2 to 3 pm, November 2026.','Fastest route; dirt paths count double (Pasea assumption).','Simulated trees: mature Indian laurels every 8 m; whether they fit has not been checked.','Model values, not validated on the street; residents only (visitors are missing).'],
 nsec:'Walking figures are for the whole area (average per trip); a section only «has an area nearby» if part of it falls inside its 1.6 km square. There are no values per section.',
 metodo:'UTCI estimated at a typical street point (half the sky visible, asphalt) in the sun and in the shade, with the AEMET hourly forecast for the municipality and the Pasea tu clima physics; cloud cover is applied approximately. A guide, not a measurement.'};

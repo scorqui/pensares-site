@@ -9,8 +9,8 @@
   "relieve": true,
   "suelo": true,
   "lidar": true,
-  "edificios": 66286,
-  "mb": 10.9,
+  "edificios": 69918,
+  "mb": 11.7,
   "osm3d": true,
   "pasea": true
  },
@@ -21,8 +21,8 @@
   "municipios": [
    "38001"
   ],
-  "edificios": 9512,
-  "mb": 2.1,
+  "edificios": 10977,
+  "mb": 2.4,
   "origen_lonlat": [
    -16.742452,
    28.11477
@@ -42,7 +42,7 @@
   "municipios": [
    "38004"
   ],
-  "edificios": 4434,
+  "edificios": 4653,
   "mb": 0.7,
   "origen_lonlat": [
    -16.412586,
@@ -63,8 +63,8 @@
   "municipios": [
    "38005"
   ],
-  "edificios": 7251,
-  "mb": 1.0,
+  "edificios": 7362,
+  "mb": 1.1,
   "origen_lonlat": [
    -16.473965,
    28.157254
@@ -84,8 +84,8 @@
   "municipios": [
    "38006"
   ],
-  "edificios": 13679,
-  "mb": 2.5,
+  "edificios": 14999,
+  "mb": 2.8,
   "origen_lonlat": [
    -16.675726,
    28.057572
@@ -106,7 +106,7 @@
   "municipios": [
    "38010"
   ],
-  "edificios": 3328,
+  "edificios": 3436,
   "mb": 0.5,
   "origen_lonlat": [
    -16.851137,
@@ -127,8 +127,8 @@
   "municipios": [
    "38011"
   ],
-  "edificios": 7129,
-  "mb": 1.1,
+  "edificios": 7519,
+  "mb": 1.2,
   "origen_lonlat": [
    -16.373916,
    28.36983
@@ -148,7 +148,7 @@
   "municipios": [
    "38012"
   ],
-  "edificios": 2636,
+  "edificios": 2652,
   "mb": 0.4,
   "origen_lonlat": [
    -16.444964,
@@ -169,7 +169,7 @@
   "municipios": [
    "38015"
   ],
-  "edificios": 2635,
+  "edificios": 2743,
   "mb": 0.4,
   "origen_lonlat": [
    -16.762422,
@@ -190,8 +190,8 @@
   "municipios": [
    "38017"
   ],
-  "edificios": 11997,
-  "mb": 1.9,
+  "edificios": 12454,
+  "mb": 2.0,
   "origen_lonlat": [
    -16.56578,
    28.093528
@@ -211,7 +211,7 @@
   "municipios": [
    "38018"
   ],
-  "edificios": 2695,
+  "edificios": 2805,
   "mb": 0.4,
   "origen_lonlat": [
    -16.658764,
@@ -232,8 +232,8 @@
   "municipios": [
    "38019"
   ],
-  "edificios": 8200,
-  "mb": 1.3,
+  "edificios": 8741,
+  "mb": 1.4,
   "origen_lonlat": [
    -16.792101,
    28.204267
@@ -253,8 +253,8 @@
   "municipios": [
    "38020"
   ],
-  "edificios": 10252,
-  "mb": 1.5,
+  "edificios": 10675,
+  "mb": 1.6,
   "origen_lonlat": [
    -16.40893,
    28.302715
@@ -274,7 +274,7 @@
   "municipios": [
    "38022"
   ],
-  "edificios": 11330,
+  "edificios": 11683,
   "mb": 1.7,
   "origen_lonlat": [
    -16.707045,
@@ -295,7 +295,7 @@
   "municipios": [
    "38025"
   ],
-  "edificios": 3565,
+  "edificios": 3657,
   "mb": 0.5,
   "origen_lonlat": [
    -16.452475,
@@ -316,8 +316,8 @@
   "municipios": [
    "38026"
   ],
-  "edificios": 15109,
-  "mb": 2.2,
+  "edificios": 15624,
+  "mb": 2.3,
   "origen_lonlat": [
    -16.525947,
    28.384729
@@ -338,7 +338,7 @@
   "municipios": [
    "38028"
   ],
-  "edificios": 5562,
+  "edificios": 5747,
   "mb": 1.0,
   "origen_lonlat": [
    -16.549877,
@@ -360,8 +360,8 @@
   "municipios": [
    "38031"
   ],
-  "edificios": 11396,
-  "mb": 1.7,
+  "edificios": 11876,
+  "mb": 1.8,
   "origen_lonlat": [
    -16.582654,
    28.382053
@@ -381,8 +381,8 @@
   "municipios": [
    "38032"
   ],
-  "edificios": 6566,
-  "mb": 1.1,
+  "edificios": 6899,
+  "mb": 1.2,
   "origen_lonlat": [
    -16.348554,
    28.43159
@@ -402,7 +402,7 @@
   "municipios": [
    "38034"
   ],
-  "edificios": 2343,
+  "edificios": 2443,
   "mb": 0.4,
   "origen_lonlat": [
    -16.641189,
@@ -423,8 +423,8 @@
   "municipios": [
    "38035"
   ],
-  "edificios": 5432,
-  "mb": 1.0,
+  "edificios": 5911,
+  "mb": 1.1,
   "origen_lonlat": [
    -16.619937,
    28.071584
@@ -444,7 +444,7 @@
   "municipios": [
    "38039"
   ],
-  "edificios": 4496,
+  "edificios": 4709,
   "mb": 0.7,
   "origen_lonlat": [
    -16.492685,
@@ -465,7 +465,7 @@
   "municipios": [
    "38040"
   ],
-  "edificios": 3168,
+  "edificios": 3364,
   "mb": 0.6,
   "origen_lonlat": [
    -16.825546,
@@ -486,7 +486,7 @@
   "municipios": [
    "38041"
   ],
-  "edificios": 4035,
+  "edificios": 4179,
   "mb": 0.6,
   "origen_lonlat": [
    -16.432157,
@@ -507,7 +507,7 @@
   "municipios": [
    "38042"
   ],
-  "edificios": 2520,
+  "edificios": 2591,
   "mb": 0.4,
   "origen_lonlat": [
    -16.814661,
@@ -528,7 +528,7 @@
   "municipios": [
    "38043"
   ],
-  "edificios": 10368,
+  "edificios": 10677,
   "mb": 1.6,
   "origen_lonlat": [
    -16.402899,
@@ -549,7 +549,7 @@
   "municipios": [
    "38044"
   ],
-  "edificios": 1984,
+  "edificios": 2037,
   "mb": 0.3,
   "origen_lonlat": [
    -16.784097,
@@ -570,7 +570,7 @@
   "municipios": [
    "38046"
   ],
-  "edificios": 4747,
+  "edificios": 4919,
   "mb": 0.7,
   "origen_lonlat": [
    -16.342366,
@@ -591,7 +591,7 @@
   "municipios": [
    "38051"
   ],
-  "edificios": 3398,
+  "edificios": 3555,
   "mb": 0.5,
   "origen_lonlat": [
    -16.468152,
@@ -612,7 +612,7 @@
   "municipios": [
    "38052"
   ],
-  "edificios": 1717,
+  "edificios": 1767,
   "mb": 0.3,
   "origen_lonlat": [
    -16.650319,
@@ -634,7 +634,7 @@
   "municipios": [
    "35001"
   ],
-  "edificios": 2281,
+  "edificios": 2349,
   "mb": 0.4,
   "origen_lonlat": [
    -15.694487,
@@ -654,7 +654,7 @@
   "municipios": [
    "35002"
   ],
-  "edificios": 9585,
+  "edificios": 9802,
   "mb": 1.5,
   "origen_lonlat": [
    -15.42667,
@@ -674,7 +674,7 @@
   "municipios": [
    "35003"
   ],
-  "edificios": 5856,
+  "edificios": 5974,
   "mb": 1.3,
   "origen_lonlat": [
    -13.936985,
@@ -694,8 +694,8 @@
   "municipios": [
    "35004"
   ],
-  "edificios": 11296,
-  "mb": 1.8,
+  "edificios": 11671,
+  "mb": 1.9,
   "origen_lonlat": [
    -13.557323,
    28.968758
@@ -715,7 +715,7 @@
   "municipios": [
    "35005"
   ],
-  "edificios": 915,
+  "edificios": 892,
   "mb": 0.1,
   "origen_lonlat": [
    -15.65536,
@@ -735,8 +735,8 @@
   "municipios": [
    "35006"
   ],
-  "edificios": 11753,
-  "mb": 1.8,
+  "edificios": 12152,
+  "mb": 1.9,
   "origen_lonlat": [
    -15.522286,
    28.120513
@@ -756,7 +756,7 @@
   "municipios": [
    "35007"
   ],
-  "edificios": 733,
+  "edificios": 756,
   "mb": 0.1,
   "origen_lonlat": [
    -14.063198,
@@ -776,7 +776,7 @@
   "municipios": [
    "35008"
   ],
-  "edificios": 4099,
+  "edificios": 4189,
   "mb": 0.6,
   "origen_lonlat": [
    -15.557116,
@@ -796,8 +796,8 @@
   "municipios": [
    "35009"
   ],
-  "edificios": 8987,
-  "mb": 1.3,
+  "edificios": 9286,
+  "mb": 1.4,
   "origen_lonlat": [
    -15.660619,
    28.129729
@@ -816,7 +816,7 @@
   "municipios": [
    "35010"
   ],
-  "edificios": 4746,
+  "edificios": 4818,
   "mb": 0.8,
   "origen_lonlat": [
    -13.473954,
@@ -836,7 +836,7 @@
   "municipios": [
    "35011"
   ],
-  "edificios": 10845,
+  "edificios": 11177,
   "mb": 1.7,
   "origen_lonlat": [
    -15.425844,
@@ -856,8 +856,8 @@
   "municipios": [
    "35012"
   ],
-  "edificios": 6900,
-  "mb": 1.4,
+  "edificios": 7678,
+  "mb": 1.5,
   "origen_lonlat": [
    -15.707723,
    27.810382
@@ -876,7 +876,7 @@
   "municipios": [
    "35013"
   ],
-  "edificios": 4681,
+  "edificios": 4701,
   "mb": 0.7,
   "origen_lonlat": [
    -15.584537,
@@ -896,8 +896,8 @@
   "municipios": [
    "35014"
   ],
-  "edificios": 9329,
-  "mb": 2.0,
+  "edificios": 9574,
+  "mb": 2.1,
   "origen_lonlat": [
    -13.913655,
    28.671148
@@ -917,8 +917,8 @@
   "municipios": [
    "35015"
   ],
-  "edificios": 4746,
-  "mb": 1.2,
+  "edificios": 5397,
+  "mb": 1.4,
   "origen_lonlat": [
    -14.235099,
    28.175547
@@ -937,8 +937,8 @@
   "municipios": [
    "35016"
   ],
-  "edificios": 48007,
-  "mb": 8.6,
+  "edificios": 50918,
+  "mb": 9.2,
   "origen_lonlat": [
    -15.443117,
    28.103631
@@ -958,8 +958,8 @@
   "municipios": [
    "35017"
   ],
-  "edificios": 9439,
-  "mb": 1.7,
+  "edificios": 9857,
+  "mb": 1.8,
   "origen_lonlat": [
    -13.893227,
    28.503775
@@ -979,8 +979,8 @@
   "municipios": [
    "35018"
   ],
-  "edificios": 5889,
-  "mb": 1.1,
+  "edificios": 6017,
+  "mb": 1.2,
   "origen_lonlat": [
    -13.607907,
    28.980215
@@ -999,8 +999,8 @@
   "municipios": [
    "35019"
   ],
-  "edificios": 14899,
-  "mb": 3.4,
+  "edificios": 16339,
+  "mb": 3.7,
   "origen_lonlat": [
    -15.57618,
    27.794604
@@ -1020,7 +1020,7 @@
   "municipios": [
    "35020"
   ],
-  "edificios": 4456,
+  "edificios": 4534,
   "mb": 0.6,
   "origen_lonlat": [
    -15.784273,
@@ -1040,7 +1040,7 @@
   "municipios": [
    "35021"
   ],
-  "edificios": 7611,
+  "edificios": 7749,
   "mb": 1.2,
   "origen_lonlat": [
    -15.491732,
@@ -1060,7 +1060,7 @@
   "municipios": [
    "35022"
   ],
-  "edificios": 13308,
+  "edificios": 13517,
   "mb": 2.1,
   "origen_lonlat": [
    -15.454345,
@@ -1081,8 +1081,8 @@
   "municipios": [
    "35023"
   ],
-  "edificios": 6646,
-  "mb": 1.0,
+  "edificios": 6934,
+  "mb": 1.1,
   "origen_lonlat": [
    -15.621254,
    28.126684
@@ -1101,8 +1101,8 @@
   "municipios": [
    "35024"
   ],
-  "edificios": 10734,
-  "mb": 2.4,
+  "edificios": 11063,
+  "mb": 2.5,
   "origen_lonlat": [
    -13.540359,
    29.046698
@@ -1122,7 +1122,7 @@
   "municipios": [
    "35025"
   ],
-  "edificios": 2237,
+  "edificios": 2268,
   "mb": 0.3,
   "origen_lonlat": [
    -15.62584,
@@ -1142,8 +1142,8 @@
   "municipios": [
    "35026"
   ],
-  "edificios": 21251,
-  "mb": 3.4,
+  "edificios": 21837,
+  "mb": 3.5,
   "origen_lonlat": [
    -15.41199,
    27.995301
@@ -1163,7 +1163,7 @@
   "municipios": [
    "35027"
   ],
-  "edificios": 6923,
+  "edificios": 7071,
   "mb": 1.0,
   "origen_lonlat": [
    -15.542283,
@@ -1183,8 +1183,8 @@
   "municipios": [
    "35028"
   ],
-  "edificios": 9144,
-  "mb": 2.1,
+  "edificios": 9562,
+  "mb": 2.2,
   "origen_lonlat": [
    -13.661391,
    28.94191
@@ -1203,8 +1203,8 @@
   "municipios": [
    "35029"
   ],
-  "edificios": 3512,
-  "mb": 0.6,
+  "edificios": 3618,
+  "mb": 0.7,
   "origen_lonlat": [
    -13.673205,
    29.06479
@@ -1223,7 +1223,7 @@
   "municipios": [
    "35030"
   ],
-  "edificios": 6150,
+  "edificios": 6287,
   "mb": 1.1,
   "origen_lonlat": [
    -14.050598,
@@ -1243,8 +1243,8 @@
   "municipios": [
    "35031"
   ],
-  "edificios": 5142,
-  "mb": 0.7,
+  "edificios": 5274,
+  "mb": 0.8,
   "origen_lonlat": [
    -15.497946,
    27.990941
@@ -1263,7 +1263,7 @@
   "municipios": [
    "35032"
   ],
-  "edificios": 3213,
+  "edificios": 3326,
   "mb": 0.5,
   "origen_lonlat": [
    -15.575796,
@@ -1283,7 +1283,7 @@
   "municipios": [
    "35033"
   ],
-  "edificios": 5395,
+  "edificios": 5531,
   "mb": 0.8,
   "origen_lonlat": [
    -15.551749,
@@ -1303,8 +1303,8 @@
   "municipios": [
    "35034"
   ],
-  "edificios": 7484,
-  "mb": 2.0,
+  "edificios": 7750,
+  "mb": 2.1,
   "origen_lonlat": [
    -13.79861,
    28.900423
@@ -1324,7 +1324,7 @@
   "municipios": [
    "38002"
   ],
-  "edificios": 1220,
+  "edificios": 1236,
   "mb": 0.2,
   "origen_lonlat": [
    -17.21056,
@@ -1344,7 +1344,7 @@
   "municipios": [
    "38003"
   ],
-  "edificios": 1287,
+  "edificios": 1349,
   "mb": 0.2,
   "origen_lonlat": [
    -17.229792,
@@ -1364,7 +1364,7 @@
   "municipios": [
    "38007"
   ],
-  "edificios": 1622,
+  "edificios": 1635,
   "mb": 0.2,
   "origen_lonlat": [
    -17.801821,
@@ -1384,7 +1384,7 @@
   "municipios": [
    "38008"
   ],
-  "edificios": 4446,
+  "edificios": 4579,
   "mb": 0.7,
   "origen_lonlat": [
    -17.786979,
@@ -1404,8 +1404,8 @@
   "municipios": [
    "38009"
   ],
-  "edificios": 2808,
-  "mb": 0.4,
+  "edificios": 2935,
+  "mb": 0.5,
   "origen_lonlat": [
    -17.772749,
    28.643494
@@ -1424,7 +1424,7 @@
   "municipios": [
    "38013"
   ],
-  "edificios": 3415,
+  "edificios": 3427,
   "mb": 0.5,
   "origen_lonlat": [
    -18.02215,
@@ -1444,7 +1444,7 @@
   "municipios": [
    "38014"
   ],
-  "edificios": 1998,
+  "edificios": 2045,
   "mb": 0.3,
   "origen_lonlat": [
    -17.850733,
@@ -1464,7 +1464,7 @@
   "municipios": [
    "38016"
   ],
-  "edificios": 2889,
+  "edificios": 2933,
   "mb": 0.4,
   "origen_lonlat": [
    -17.924129,
@@ -1484,7 +1484,7 @@
   "municipios": [
    "38021"
   ],
-  "edificios": 1791,
+  "edificios": 1795,
   "mb": 0.2,
   "origen_lonlat": [
    -17.198045,
@@ -1504,7 +1504,7 @@
   "municipios": [
    "38024"
   ],
-  "edificios": 8588,
+  "edificios": 8826,
   "mb": 1.3,
   "origen_lonlat": [
    -17.907722,
@@ -1525,7 +1525,7 @@
   "municipios": [
    "38027"
   ],
-  "edificios": 6815,
+  "edificios": 6895,
   "mb": 1.0,
   "origen_lonlat": [
    -17.881202,
@@ -1545,7 +1545,7 @@
   "municipios": [
    "38029"
   ],
-  "edificios": 2059,
+  "edificios": 2086,
   "mb": 0.3,
   "origen_lonlat": [
    -17.977424,
@@ -1565,7 +1565,7 @@
   "municipios": [
    "38030"
   ],
-  "edificios": 2150,
+  "edificios": 2185,
   "mb": 0.3,
   "origen_lonlat": [
    -17.751763,
@@ -1585,8 +1585,8 @@
   "municipios": [
    "38033"
   ],
-  "edificios": 2474,
-  "mb": 0.3,
+  "edificios": 2525,
+  "mb": 0.4,
   "origen_lonlat": [
    -17.771512,
    28.799258
@@ -1605,7 +1605,7 @@
   "municipios": [
    "38036"
   ],
-  "edificios": 3816,
+  "edificios": 3918,
   "mb": 0.6,
   "origen_lonlat": [
    -17.139235,
@@ -1626,7 +1626,7 @@
   "municipios": [
    "38037"
   ],
-  "edificios": 3893,
+  "edificios": 4059,
   "mb": 0.6,
   "origen_lonlat": [
    -17.769034,
@@ -1647,7 +1647,7 @@
   "municipios": [
    "38045"
   ],
-  "edificios": 1957,
+  "edificios": 2067,
   "mb": 0.3,
   "origen_lonlat": [
    -17.927793,
@@ -1667,7 +1667,7 @@
   "municipios": [
    "38047"
   ],
-  "edificios": 3158,
+  "edificios": 3179,
   "mb": 0.5,
   "origen_lonlat": [
    -17.951947,
@@ -1687,7 +1687,7 @@
   "municipios": [
    "38048"
   ],
-  "edificios": 4899,
+  "edificios": 4903,
   "mb": 0.7,
   "origen_lonlat": [
    -17.933308,
@@ -1708,7 +1708,7 @@
   "municipios": [
    "38049"
   ],
-  "edificios": 2677,
+  "edificios": 2698,
   "mb": 0.4,
   "origen_lonlat": [
    -17.322485,
@@ -1728,7 +1728,7 @@
   "municipios": [
    "38050"
   ],
-  "edificios": 3986,
+  "edificios": 4036,
   "mb": 0.6,
   "origen_lonlat": [
    -17.281662,
@@ -1748,7 +1748,7 @@
   "municipios": [
    "38053"
   ],
-  "edificios": 5101,
+  "edificios": 5173,
   "mb": 0.8,
   "origen_lonlat": [
    -17.780329,
@@ -1768,7 +1768,7 @@
   "municipios": [
    "38901"
   ],
-  "edificios": 1666,
+  "edificios": 1687,
   "mb": 0.2,
   "origen_lonlat": [
    -17.980988,
